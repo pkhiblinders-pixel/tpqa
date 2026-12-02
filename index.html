@@ -1002,7 +1002,7 @@ $('#insp').addEventListener('click',async e=>{const t=e.target.closest('button')
 
 /* 3D villa model */
 let M3=null,M3p=null;
-const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('could not load '+src));document.head.appendChild(s)});
 function getModel(){return M3p||(M3p=(async()=>{if(!window.THREE)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');if(!THREE.OrbitControls)await loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');return(M3=buildModel($('#stage3')))})().catch(()=>{$('#stage3').insertAdjacentHTML('beforeend','<div class="fb3">3D model could not load. The error list works normally.</div>');return null}))}
 function buildModel(stage){const T=THREE,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,500);cam.position.set(24,17,26);
@@ -1276,7 +1276,7 @@ const PIX='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.or
 function spPhoto(id){const u=SPURL.get(id);if(u)return u;SP?.resolve(id);return PIX}
 async function spInit(cfg){
  const G='https://graph.microsoft.com/v1.0',SCOPES=['User.Read','Sites.ReadWrite.All'];
- if(!window.msal)await loadScript('https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js');
+ if(!window.msal){try{await loadScript('msal-browser.min.js')}catch(e){}}if(!window.msal){try{await loadScript('https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js')}catch(e){}}if(!window.msal)throw new Error('the Microsoft sign-in library could not load. Check that msal-browser.min.js is uploaded next to index.html.');
  const app=new msal.PublicClientApplication({auth:{clientId:cfg.clientId,authority:'https://login.microsoftonline.com/'+(cfg.tenantId||'organizations'),redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
  await app.initialize?.();const red=await app.handleRedirectPromise().catch(e=>{console.warn(e);return null});
  let acct=red?.account||app.getAllAccounts()[0];
@@ -1358,7 +1358,7 @@ compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requ
  const CFG=window.AKQ_CONFIG;const inClaude=!!window.claude?.use;
  if(!inClaude&&CFG){clearTimeout(tmr);
   if(!CFG.clientId||!CFG.siteHost||!CFG.sitePath){gate('config');return}
-  gate('loading');let r;try{r=await spInit(CFG)}catch(e){gate('error',{msg:(navigator.onLine?'SharePoint: '+(e.message||e):'You are offline. Connect to the internet and try again.')});return}
+  gate('loading');let r;try{r=await spInit(CFG)}catch(e){gate('error',{msg:(navigator.onLine?'Sign-in / SharePoint error: '+(e&&(e.errorMessage||e.message)||(e&&e.type?'network error ('+e.type+')':String(e))):'You are offline. Connect to the internet and try again.')});return}
   if(r.signIn){gate('signin',{signIn:r.signIn});return}
   if(r.denied){gate('denied',r);return}
   SP=r;db=r.db;assets=r.assets;user=r.user;dls=r.dls;banner('');unlock();r.user.me().then(m=>$('#spWho').textContent=m.name||'Signed in');
