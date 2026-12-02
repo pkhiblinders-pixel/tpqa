@@ -48,9 +48,37 @@ window.AKQ_CONFIG = {
   clientId: "<Application (client) ID>",
   siteHost: "yourcompany.sharepoint.com",
   sitePath: "/sites/APRQuality",
-  folder:   "AK Quality"
+  folder:   "AK Quality",
+  allowedUsers:   ["you@yourcompany.com"],   // only these accounts may open the app
+  allowedDomains: []                          // or e.g. ["yourcompany.com"] for the whole company
 };
 ```
+
+### Sign-in: Microsoft accounts only
+
+The app shows nothing but a "Sign in with Microsoft" screen until someone signs in. There is no other way in.
+
+- **Who can sign in:** the app checks `tenantId`, `allowedUsers` and `allowedDomains`. Anyone else sees "This account does not have access" and must sign out.
+- **Hard enforcement (recommended):** go to Entra admin centre → **Enterprise applications** → *AK Quality* → **Properties**. Set **Assignment required** to **Yes**. Then go to **Users and groups** and add only the people allowed in. Microsoft will refuse everyone else before the app even loads. `config.js` is public on GitHub Pages, so treat the allowlist there as a second layer, not the only one.
+- Use a work or school (Microsoft 365) account, because SharePoint does not work with personal outlook.com accounts.
+- The data itself is protected by SharePoint permissions. Even if someone got past the screen, Graph would refuse them unless they were members of the site.
+
+## Install on your phone
+
+The app is a Progressive Web App (PWA). It installs like a normal app, with its own icon and full screen, and it opens offline to the last loaded records.
+
+**iPhone / iPad**
+1. Open the GitHub Pages link in **Safari**. Chrome on iOS cannot install apps.
+2. Tap **Share** (the square with an arrow), then **Add to Home Screen**, then **Add**.
+3. Open *AK Quality* from the home screen and sign in once.
+
+**Android**
+1. Open the link in **Chrome**.
+2. Tap **Install app** when it pops up, or open the menu ⋮ and tap **Install app** / **Add to Home screen**.
+
+**Desktop (optional):** Chrome or Edge show an install icon in the address bar.
+
+**App Store / Play Store (optional):** paste your GitHub Pages URL into [PWABuilder](https://www.pwabuilder.com). It packages the app for the Play Store (Trusted Web Activity) and for the App Store (this needs an Apple developer account, $99/yr). Most teams don't need this, because Add to Home Screen gives the same app.
 
 These values are identifiers, not secrets, so they are safe in a public repository.
 

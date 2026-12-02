@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
+<meta name="theme-color" content="#150e0a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AK Quality">
+<script src="config.js"></script>
+<script>if(window.AKQ_CONFIG&&!window.claude)document.documentElement.classList.add('locked')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..750&family=Outfit:wght@200..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -429,6 +436,33 @@ tbody tr:hover{background:rgba(255,235,210,.05)}
 .spgate h2{margin:0;font-family:var(--fd);font-weight:500;font-size:26px}.spgate p{margin:0;line-height:1.55;color:rgba(246,235,221,.85)}.spgate code{font-family:var(--fm);font-size:13px;background:rgba(255,246,234,.1);padding:1px 6px;border-radius:6px}
 .spgate .btn{align-self:flex-start;height:46px;padding:0 20px}
 .spm,.spm.lg{position:fixed;right:16px;top:70px;z-index:60;display:flex;flex-direction:column;gap:10px;padding:16px;width:250px;background:rgba(30,21,14,.92)}.spm[hidden]{display:none}.spm a{color:var(--acc)}
+#gate{display:none}
+html.locked body>*:not(#gate):not(#iosHow):not(script):not(datalist){display:none!important}
+html.locked #gate{display:flex}
+#gate{position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 28%,#5e3d22,#25170e 58%,#120b07);overflow:hidden}
+.gbg{position:absolute;left:50%;top:50%;width:min(92vw,78vh);height:min(118vw,100vh);transform:translate(-50%,-52%);opacity:.5;pointer-events:none}
+.gbg .gs1{fill:rgba(255,236,210,.05);stroke:#f0a45a;stroke-width:3;stroke-dasharray:14 9}
+.gbg .gr{fill:rgba(0,0,0,.25)}
+.gbg circle{fill:#ff6a4a;animation:gl 2.2s ease-in-out infinite}.gbg circle.y{fill:#ffd26a;animation-duration:3s}
+.gcard{position:relative;z-index:1;width:min(420px,100%);padding:28px 26px 26px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.gcard .word.gword{display:block!important;font-size:38px;padding:0;text-shadow:none;font-family:var(--fd);font-weight:600}
+.gtag{margin:-8px 0 4px;font-family:var(--fm);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,235,221,.7)}
+#gbody{display:flex;flex-direction:column;gap:12px}#gbody p{margin:0;line-height:1.55;color:rgba(246,235,221,.88)}
+#gbody code{font-family:var(--fm);font-size:13px;background:rgba(255,246,234,.1);padding:1px 6px;border-radius:6px}
+.gnote{font-size:13px;color:rgba(246,235,221,.7);margin:0}.gerr{color:#ffb3a2!important}
+.gs{display:flex;align-items:center;gap:10px}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,246,234,.25);border-top-color:var(--cream);animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
+.msbtn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:48px;padding:0 20px;border:1px solid #8c8c8c;border-radius:6px;background:#fff;color:#5e5e5e;font:600 15px "Segoe UI",Inter,system-ui,sans-serif;cursor:pointer;transition:transform .1s}
+.msbtn:active{transform:scale(.97)}.msl{width:21px;height:21px}
+#ginst{position:relative;z-index:1}
+.lp.inst{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px}.lp.inst svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.ioshow,.ioshow.lg{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:110;padding:20px;display:flex;flex-direction:column;gap:12px;background:rgba(32,22,15,.95);max-width:480px;margin:0 auto}
+.ioshow[hidden]{display:none}.ioshow h3{margin:0;font-family:var(--fd);font-weight:500;font-size:21px}
+.ioshow ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}.ioshow li{display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+.ioshow .n{width:26px;height:26px;border-radius:50%;background:var(--cream);color:#24170d;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.ioshow li svg{width:17px;height:17px;vertical-align:-3px;fill:none;stroke:var(--acc);stroke-width:2}
+.spm .gnote{font-size:12.5px}#spInst:empty{display:none}
+@media(min-width:901px){.top{top:calc(env(safe-area-inset-top,0px) + 14px)}}
 /* ===== Liquid glass + type roles ===== */
 :root{--fd:"Outfit",Inter,system-ui,sans-serif;--fu:Inter,system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 body{font-family:var(--fu)}
@@ -500,6 +534,14 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gWord"><svg class="gbg" id="gbg" aria-hidden="true"></svg>
+ <div class="gcard glass lg"><div class="word gword" id="gWord">AK Quality<b>.</b></div><p class="gtag">Third-party quality · APR township</p><div id="gbody"><p class="gs"><i class="spin"></i>Loading…</p></div></div>
+ <div id="ginst"></div></div>
+<div class="ioshow glass lg" id="iosHow" hidden role="dialog" aria-labelledby="iosT"><h3 id="iosT">Add AK Quality to your Home Screen</h3>
+ <ol><li><span class="n">1</span><span>Open this page in <b>Safari</b> and tap <b>Share</b> <svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg> in the toolbar.</span></li>
+ <li><span class="n">2</span><span>Scroll down and tap <b>Add to Home Screen</b> <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>.</span></li>
+ <li><span class="n">3</span><span>Tap <b>Add</b>. Open AK Quality from your Home Screen and sign in once.</span></li></ol>
+ <button class="btn pri" id="iosClose">Done</button></div>
 <div id="world">
  <svg id="map" role="img" aria-label="Site layout plan with villa status" preserveAspectRatio="xMidYMid meet"></svg>
  <div id="map3d" aria-label="3D site view"></div>
@@ -531,7 +573,7 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
  <button class="nav" id="navImport" aria-label="Import RFI Excel" title="Import RFI Excel"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button>
 </nav>
 <div class="banner glass" id="banner" hidden></div>
-<div class="spm glass lg" id="spm" hidden><b>Data stored in SharePoint</b><a href="#" target="_blank" rel="noopener">Open the SharePoint site</a><button class="btn sm" id="spOut">Sign out</button></div>
+<div class="spm glass lg" id="spm" hidden><b id="spWho">Signed in</b><span class="gnote">Records are stored in SharePoint.</span><a href="#" target="_blank" rel="noopener">Open the SharePoint site</a><div id="spInst"></div><button class="btn sm" id="spOut">Sign out</button></div>
 <button class="fab" id="fab" aria-label="New RFI, DPR or import"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
  <div class="lpop glass" id="lpop" hidden><h4>Map view</h4><div class="seg2"><button class="lp" data-mode="2d" aria-pressed="true">Flat plan</button><button class="lp" data-mode="3d" aria-pressed="false">3D site</button></div>
   <div class="row2"><span>Alerts</span><button class="lp" data-layer="pins" aria-pressed="true">On</button></div><div class="row2"><span>Villa numbers</span><button class="lp" data-layer="nos" aria-pressed="true">On</button></div></div>
@@ -656,7 +698,6 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
 </div>
 <div class="toast glass" id="toast" role="status"></div>
 
-<script src="config.js"></script>
 <script src="checklists.js"></script>
 <datalist id="dlCat"></datalist><datalist id="dlStage"></datalist><datalist id="dlCon"></datalist><datalist id="dlEng"></datalist><datalist id="dlIns"></datalist><datalist id="dlDept"></datalist><datalist id="dlType"></datalist>
 
@@ -1239,7 +1280,10 @@ async function spInit(cfg){
  const app=new msal.PublicClientApplication({auth:{clientId:cfg.clientId,authority:'https://login.microsoftonline.com/'+(cfg.tenantId||'organizations'),redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
  await app.initialize?.();const red=await app.handleRedirectPromise().catch(e=>{console.warn(e);return null});
  let acct=red?.account||app.getAllAccounts()[0];
- if(!acct){return{signIn:()=>app.loginRedirect({scopes:SCOPES})}}
+ if(!acct){return{signIn:()=>app.loginRedirect({scopes:SCOPES,prompt:'select_account'})}}
+ {const em=String(acct.username||'').toLowerCase(),au=(cfg.allowedUsers||[]).map(s=>String(s).toLowerCase().trim()).filter(Boolean),ad=(cfg.allowedDomains||[]).map(s=>String(s).toLowerCase().replace(/^@/,'').trim()).filter(Boolean);
+  const wrongTenant=cfg.tenantId&&acct.tenantId&&acct.tenantId!==cfg.tenantId;
+  if(wrongTenant||((au.length||ad.length)&&!au.includes(em)&&!ad.includes(em.split('@')[1])))return{denied:true,email:em,signOut:()=>app.logoutRedirect({account:acct})}}
  app.setActiveAccount(acct);
  const token=async()=>{try{return(await app.acquireTokenSilent({scopes:SCOPES,account:acct})).accessToken}catch(e){await app.acquireTokenRedirect({scopes:SCOPES,account:acct});throw e}};
  const gx=async(path,opt={})=>{const t=await token();for(let i=0;i<4;i++){const r=await fetch(path.startsWith('http')?path:G+path,{...opt,headers:{Authorization:'Bearer '+t,...(opt.body&&!(opt.body instanceof Blob)?{'Content-Type':'application/json'}:{}),...(opt.headers||{})}});
@@ -1262,7 +1306,7 @@ async function spInit(cfg){
   while(url){const r=await gx(url);for(const it of r.value){const f=it.fields||{};if(!f.DocId)continue;let d={};try{d=JSON.parse(f.Payload||'{}')}catch{}im.set(f.DocId,it.id);dm.set(f.DocId,d)}url=r['@odata.nextLink']}
   ITEM[col]=im;DATA[col]=dm;emit(col)}
  function emit(col){const docs=[...DATA[col]].map(([id,d])=>({id,exists:true,data:()=>d,metadata:{fromCache:false}}));const snap={docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false},docChanges:()=>[]};SUBS[col].forEach(([n])=>n(snap))}
- let poll=0;const refreshAll=()=>Promise.all(Object.keys(LID).map(c=>load(c).catch(e=>SUBS[c].forEach(([,er])=>er?.(e)))));
+ let poll=0,offline=false;const refreshAll=()=>Promise.all(Object.keys(LID).map(c=>load(c).then(()=>{if(offline){offline=false;banner('')}}).catch(()=>{offline=true;banner('Connection lost — showing the last loaded records. Retrying…')})));
  const startPoll=()=>{if(poll)return;poll=setInterval(()=>{if(!document.hidden)refreshAll()},30000)};document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAll()});
  const db={collection:col=>({onSnapshot(next,err){SUBS[col].push([next,err]);if(DATA[col].size)setTimeout(()=>emit(col));load(col).catch(e=>err?.(e));startPoll();return()=>{SUBS[col]=SUBS[col].filter(x=>x[0]!==next)}},
   doc:id=>({async set(d){const f=fieldsOf(col,id,d);const iid=ITEM[col].get(id);if(iid)await gx(`${S}/lists/${LID[col]}/items/${iid}/fields`,{method:'PATCH',body:JSON.stringify(f)});else{const it=await gx(`${S}/lists/${LID[col]}/items`,{method:'POST',body:JSON.stringify({fields:f})});ITEM[col].set(id,it.id)}DATA[col].set(id,JSON.parse(JSON.stringify(d)));emit(col)},
@@ -1276,10 +1320,29 @@ async function spInit(cfg){
   if(/\.xlsx$/i.test(filename)&&!/template/i.test(filename))put('Exports/'+filename,b,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').then(()=>toast('Saved to SharePoint › '+base+' › Exports')).catch(e=>toast('Download saved; SharePoint copy failed: '+e.message));return{status:'saved'}}};
  let rT=0;const resolve=id=>{if(SPPEND.has(id))return;SPPEND.add(id);gx(`${S}/drive/items/${id.slice(3)}?$select=id,@microsoft.graph.downloadUrl`).then(r=>{SPURL.set(id,r['@microsoft.graph.downloadUrl']);clearTimeout(rT);rT=setTimeout(()=>{refresh();if(ED){renderPts();renderG()}if(DE)renderDph()},150)}).catch(()=>{}).finally(()=>SPPEND.delete(id))};
  return{db,assets,user,dls,resolve,site,signOut:()=>app.logoutRedirect({account:acct}),webUrl:site.webUrl}}
-function spSetupScreen(kind,cfg,signIn){const el=document.createElement('div');el.className='spgate glass lg';
- el.innerHTML=kind==='config'?`<h2>Connect to SharePoint</h2><p>This copy of AK Quality stores its RFIs, DPR log and photos in your SharePoint site. Fill in <code>config.js</code> in the GitHub repository (tenant ID, app client ID, SharePoint host and site path), commit, and reload this page.</p><p class="note">Setup steps are in the README.</p>`
- :`<h2>Sign in to continue</h2><p>AK Quality keeps its records in SharePoint · <b>${esc(cfg.siteHost+cfg.sitePath)}</b>. Sign in with your work Microsoft account to load them.</p><button class="btn pri" id="spIn">Sign in with Microsoft</button>`;
- document.body.appendChild(el);el.querySelector('#spIn')?.addEventListener('click',signIn)}
+/* ---------- sign-in gate (Microsoft only) + install as an app ---------- */
+$('#gbg').setAttribute('viewBox',`${SB.x-30} ${SB.y-30} ${SB.w+60} ${SB.h+60}`);$('#gbg').innerHTML=`<path class="gs1" d="${ring(GEO.site)}"/><path class="gr" fill-rule="evenodd" d="${GEO.roads.map(r=>ring(r.o)+r.h.map(ring).join('')).join('')}"/>`+[120,198,356,7,3,378].map((p,i)=>{const g=GP[p];return g?`<circle class="${i>3?'y':''}" cx="${g[0]+g[2]/2}" cy="${g[1]+g[3]/2}" r="9" style="animation-delay:${i*.35}s"/>`:''}).join('');
+const MSL='<svg class="msl" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>';
+function gate(state,o={}){document.documentElement.classList.add('locked');const b=$('#gbody');
+ b.innerHTML=state==='loading'?`<p class="gs"><i class="spin"></i>${esc(o.msg||'Checking your sign-in…')}</p>`
+ :state==='signin'?`<p>Sign in with your Microsoft work account to open the site map, RFIs and DPR log.</p><button class="msbtn" id="gIn">${MSL}<span>Sign in with Microsoft</span></button>`
+ :state==='denied'?`<p><b>${esc(o.email||'This account')}</b> does not have access to AK Quality.</p><p class="gnote">Ask the owner to add your account, or sign in with a different one.</p><button class="msbtn" id="gOut">${MSL}<span>Use a different account</span></button>`
+ :state==='config'?`<p>This copy is not connected to SharePoint yet. Fill in <code>config.js</code> in the GitHub repository and reload.</p><p class="gnote">The steps are in README.md.</p>`
+ :`<p class="gerr">${esc(o.msg||'Something went wrong.')}</p><button class="btn" id="gRetry">Try again</button>`;
+ $('#gIn')?.addEventListener('click',()=>{gate('loading',{msg:'Opening Microsoft sign-in…'});o.signIn()});$('#gOut')?.addEventListener('click',o.signOut);$('#gRetry')?.addEventListener('click',()=>location.reload());renderInstall()}
+function unlock(){document.documentElement.classList.remove('locked');requestAnimationFrame(()=>{layoutPhone();introSheet();fit();renderDash()})}
+let dInst=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dInst=e;renderInstall()});
+addEventListener('appinstalled',()=>{dInst=null;renderInstall();toast('AK Quality is on your home screen.')});
+const DLI='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',SHI='<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+function installHTML(){if(window.claude||!window.AKQ_CONFIG||isStandalone())return'';if(dInst)return`<button class="lp inst" data-inst>${DLI}<span>Install app</span></button>`;
+ if(isIOS)return`<button class="lp inst" data-ios>${SHI}<span>Add to Home Screen</span></button>`;if(/android/i.test(navigator.userAgent))return`<p class="gnote">To install: open the browser menu ⋮ and tap “Install app” or “Add to Home screen”.</p>`;return''}
+function renderInstall(){for(const el of [$('#ginst'),$('#spInst')])if(el)el.innerHTML=installHTML()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-inst],[data-ios]');if(!b)return;if('inst' in b.dataset&&dInst){dInst.prompt();try{await dInst.userChoice}catch{}dInst=null;renderInstall()}else if('ios' in b.dataset){$('#iosHow').hidden=false}});
+$('#iosClose').onclick=()=>$('#iosHow').hidden=true;
+if(!window.claude&&window.AKQ_CONFIG&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderInstall();
 /* ---------- shell ---------- */
 function closeAll(){const opened=$$('.drawer.on,.modal.on'),had=opened.length,ip=$('#insp').classList.contains('on');const shut=!(had&&ip);const list=[...opened,...(shut&&ip?[$('#insp')]:[])];if(shut)$('#scrim').classList.remove('on');
  exitSheets(list,()=>{opened.forEach(x=>x.classList.remove('on'));if(shut){$('#insp').classList.remove('on');M3?.pause();if(ip&&!had){sel=null;paint()}}})}
@@ -1294,10 +1357,11 @@ compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requ
 (async()=>{const tmr=setTimeout(()=>banner('Still connecting to the shared QC records… the map will light up as soon as they load.'),10000);
  const CFG=window.AKQ_CONFIG;const inClaude=!!window.claude?.use;
  if(!inClaude&&CFG){clearTimeout(tmr);
-  if(!CFG.clientId||!CFG.siteHost||!CFG.sitePath){spSetupScreen('config',CFG);canWrite=false;applyWrite();return}
-  banner('Connecting to SharePoint…');let r;try{r=await spInit(CFG)}catch(e){banner('SharePoint: '+(e.message||e));canWrite=false;applyWrite();return}
-  if(r.signIn){banner('');canWrite=false;applyWrite();spSetupScreen('signin',CFG,r.signIn);return}
-  SP=r;db=r.db;assets=r.assets;user=r.user;dls=r.dls;banner('');
+  if(!CFG.clientId||!CFG.siteHost||!CFG.sitePath){gate('config');return}
+  gate('loading');let r;try{r=await spInit(CFG)}catch(e){gate('error',{msg:(navigator.onLine?'SharePoint: '+(e.message||e):'You are offline. Connect to the internet and try again.')});return}
+  if(r.signIn){gate('signin',{signIn:r.signIn});return}
+  if(r.denied){gate('denied',r);return}
+  SP=r;db=r.db;assets=r.assets;user=r.user;dls=r.dls;banner('');unlock();r.user.me().then(m=>$('#spWho').textContent=m.name||'Signed in');
   $('#who').title='SharePoint · '+(r.webUrl||'');$('#who').style.cursor='pointer';$('#who').onclick=()=>{const m=$('#spm');m.hidden=!m.hidden};
   $('#spm a').href=r.webUrl||'#';$('#spOut').onclick=()=>r.signOut();
  }else [db,assets,user,dls]=await Promise.all(['db','assets','user','downloads'].map(n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):null));
