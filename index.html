@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="akq-build" content="2026-12-03.2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -689,6 +690,32 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
  :root[data-theme=light] :is(.drawer .dh,.modal .dh,.insp .dh)::before{background:rgba(90,55,25,.3)}
 }
 @media (prefers-reduced-transparency:reduce){:root[data-theme=light] :is(.lg,.sbody .lg,.segtab,.glass,.search,.who,.chip,.lp){background:#fbf6ef!important}:root[data-theme=light] main{background:#f4ede4!important}}
+
+/* ===== defects ===== */
+.sevseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:16px;background:var(--track);margin-bottom:12px}
+.sevseg button{height:42px;border-radius:12px;border:0;background:none;color:var(--mute);font:600 15px var(--fu);cursor:pointer}
+.sevseg [data-sev=Major][aria-checked=true]{background:var(--red);color:#fff;box-shadow:0 6px 16px -8px rgba(255,90,60,.8)}
+.sevseg [data-sev=Minor][aria-checked=true]{background:#ffc94a;color:#2a1a0a;box-shadow:0 6px 16px -8px rgba(255,201,74,.8)}
+#defPh .addph{display:inline-flex;align-items:center;gap:8px}
+#lDefClosed[hidden]{display:none}
+.rth{flex:none;align-self:flex-start;width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid var(--line)}
+.repbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 12px;padding:14px 16px;border-radius:22px}
+.repbar .rpi{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--track);flex:none}.repbar .rpi svg{width:20px;height:20px;fill:none;stroke:var(--acc);stroke-width:1.8}
+.repbar .rpt{flex:1 1 240px;display:flex;flex-direction:column;gap:2px}.repbar .rpt b{font:500 17px var(--fd);letter-spacing:-.01em}.repbar .rpt span{font-size:12.5px;color:var(--mute);line-height:1.4}
+.repbar .rpf{display:flex;gap:8px;flex:0 1 auto}.repbar input{width:110px;height:42px;border-radius:14px;padding:0 12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font:500 16px var(--fu)}
+.repbar .btn{height:42px;white-space:nowrap}
+.rail .nav svg,.segtab svg,.fabm svg{overflow:visible}
+@media(max-width:900px){.repbar{padding:12px}.repbar .rpf{flex:1 1 100%}.repbar input{flex:1;width:auto}
+ #v-defects>.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px}#v-defects>.bar input[type=search]{flex:1 1 100%;height:44px;border-radius:14px}
+ #v-defects>.bar select{flex:1 1 calc(33% - 6px);min-width:0;height:40px;border-radius:12px;font-size:14px}#v-defects>.bar .btn{flex:1 1 calc(50% - 4px);height:38px;min-height:38px}
+ .segtab button{min-width:0}}
+#v-defects{container:reg/inline-size}
+:root[data-theme=light] .repbar input{background:#fff}
+
+/* five sections: the tab bar stays on one line, the current tab widens to show its name */
+.segtab{display:flex!important;flex-wrap:nowrap}.segtab button{flex:1 1 0;min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;transition:flex-grow .3s cubic-bezier(.2,.8,.2,1),background-color .15s}
+.segtab [aria-current=page]{flex-grow:2.6}
+@media(max-width:900px){#defM .df{flex-wrap:nowrap;gap:8px}#defM .df [data-close],#defM .df .sp,#defM .df .note:empty{display:none}#defM .df .btn{flex:1;min-width:0;padding:0 10px}#defM .df #defDel{flex:0 0 auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -718,6 +745,7 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
  <div class="word">AK Quality<b>.</b></div>
  <form class="search" id="findF" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="findI" placeholder="Search villa no. or RFI ID…" aria-label="Search villa number or RFI ID" autocomplete="off"></form>
  <div class="sp"></div>
+ <button class="btn" id="bDef"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Log defect</span></button>
  <button class="btn" id="bDpr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>DPR update</span></button>
  <button class="btn pri" id="bRfi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Raise RFI</span></button>
  <button class="thb" id="thBtn" aria-label="Switch light or dark mode" title="Light / dark"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -727,19 +755,20 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
  <button class="nav" data-v="map" aria-current="page" aria-label="Site map" title="Site map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
  <button class="nav" data-v="register" aria-label="RFI register" title="RFI register"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button>
  <button class="nav" data-v="dpr" aria-label="DPR log" title="DPR log"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+ <button class="nav" data-v="defects" aria-label="Defects" title="Defects"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg></button>
  <button class="nav" data-v="insights" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg></button>
  <i class="navsep"></i>
  <button class="nav" id="navImport" aria-label="Import RFI Excel" title="Import RFI Excel"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button>
 </nav>
 <div class="banner glass" id="banner" hidden></div>
 <div class="spm glass lg" id="spm" hidden><b id="spWho">Signed in</b><span class="gnote">Records are stored in SharePoint.</span><a href="#" target="_blank" rel="noopener">Open the SharePoint site</a><div id="spInst"></div><button class="btn sm" id="spOut">Sign out</button></div>
-<button class="fab" id="fab" aria-label="New RFI, DPR or import"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="fab" id="fab" aria-label="New RFI, defect, DPR or import"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
  <div class="lpop glass" id="lpop" hidden><h4>Map view</h4><div class="seg2"><button class="lp" data-mode="2d" aria-pressed="true">Flat plan</button><button class="lp" data-mode="3d" aria-pressed="false">3D site</button></div>
   <div class="row2"><span>Alerts</span><button class="lp" data-layer="pins" aria-pressed="true">On</button></div><div class="row2"><span>Villa numbers</span><button class="lp" data-layer="nos" aria-pressed="true">On</button></div><h4>Appearance</h4><div class="seg3t" id="thSeg"><button class="lp" data-th="auto">Auto</button><button class="lp" data-th="light">Light</button><button class="lp" data-th="dark">Dark</button></div></div>
-<div class="fabm glass" id="fabm" hidden><button data-a="rfi"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/></svg>Raise RFI</button><button data-a="dpr"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>DPR update</button><button data-a="imp"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Import RFI Excel</button></div>
+<div class="fabm glass" id="fabm" hidden><button data-a="rfi"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/></svg>Raise RFI</button><button data-a="dpr"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>DPR update</button><button data-a="def"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg>Log defect</button><button data-a="imp"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Import RFI Excel</button></div>
 <div class="demo glass" id="demoBar" hidden><span class="dl">Sample data preview — nothing here is saved.</span><span class="ds">Sample data</span><button class="btn sm pri" id="demoOff">Exit preview</button></div>
 <main>
-<div class="shead"><span class="grab" aria-hidden="true"></span><nav class="segtab" aria-label="Sections"><button data-v="map" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Overview</span></button><button data-v="register"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg><span>RFIs</span></button><button data-v="dpr"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>DPR</span></button><button data-v="insights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 4.5"/></svg><span>Insights</span></button></nav></div>
+<div class="shead"><span class="grab" aria-hidden="true"></span><nav class="segtab" aria-label="Sections"><button data-v="map" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Overview</span></button><button data-v="register"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg><span>RFIs</span></button><button data-v="dpr"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>DPR</span></button><button data-v="defects"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg><span>Defects</span></button><button data-v="insights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 4.5"/></svg><span>Insights</span></button></nav></div>
 <div class="sbody">
 <section class="view on" id="v-map">
  <aside class="rcol" id="rcol"></aside>
@@ -765,6 +794,20 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
 <section class="view" id="v-dpr">
  <div class="bar glass"><input type="search" id="dq" placeholder="Search villa, activity, engineer…"><span class="note">A DPR entry lights its villas amber until QC raises an RFI or marks it reviewed.</span></div>
  <div class="tbl glass"><table class="stack"><thead><tr><th>Date</th><th>Villas</th><th>Category · stage</th><th>Activity</th><th>Engineer / team</th><th>Progress</th><th>QC</th><th>Photos</th></tr></thead><tbody id="dBody"></tbody></table><div class="cards" id="dCards"></div></div>
+</section>
+
+<section class="view" id="v-defects">
+ <div class="bar glass">
+  <input type="search" id="fq" placeholder="Search villa, defect, activity, contractor…">
+  <select id="fdSt"><option value="">All statuses</option><option value="open">Open / rectified</option><option>Open</option><option>Rectified</option><option>Verified</option></select>
+  <select id="fdSev"><option value="">All severities</option><option>Major</option><option>Minor</option></select>
+  <select id="fdCat"><option value="">All activities</option></select>
+  <button class="btn" id="bDefImp" type="button">Import Excel</button><button class="btn" id="bDefExp" type="button">Export Excel</button>
+  <input type="file" id="defFile" accept=".xlsx,.xls,.csv" hidden>
+ </div>
+ <div class="repbar glass lg"><span class="rpi"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg></span><span class="rpt"><b>Villa report</b><span>Every defect, RFI point, checklist result and DPR for one villa, with photos, as a PDF.</span></span><span class="rpf"><input id="repV" inputmode="numeric" placeholder="Villa no." aria-label="Villa number for report"><button class="btn pri" id="bRep" type="button">Download PDF</button></span></div>
+ <div class="tbl glass"><table class="stack"><thead><tr><th>Date</th><th>Villa</th><th>Severity</th><th>Defect</th><th>Activity</th><th>Location</th><th>Contractor</th><th>Found by</th><th>Status</th><th>Days</th><th>Photos</th></tr></thead><tbody id="fBody"></tbody></table><div class="cards" id="fCards"></div>
+ <button class="btn more" id="fMore" hidden>Show more</button></div>
 </section>
 
 <section class="view" id="v-insights"><div class="ins" id="ins"></div></section>
@@ -830,6 +873,29 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
  <div class="ipR" id="ipR"></div></div>
 </div>
 <!-- DPR modal -->
+<div class="modal glass" id="defM" role="dialog" aria-modal="true" aria-labelledby="defT">
+ <div class="dh"><h2 id="defT">Log defect</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <form class="db" id="defF" autocomplete="off">
+  <div class="sevseg" id="defSev" role="radiogroup" aria-label="Severity"><button type="button" role="radio" data-sev="Major">Major</button><button type="button" role="radio" data-sev="Minor">Minor</button></div>
+  <label class="f"><span>Defect</span><textarea name="desc" rows="3" placeholder="What is wrong and exactly where. e.g. Plumb out 8 mm on north wall, 3 hollow tiles near door"></textarea></label>
+  <div class="thumbs" id="defPh" style="margin-top:10px"></div>
+  <div class="fg" style="margin-top:12px">
+   <label class="f"><span>Villa no.</span><input name="plot" inputmode="numeric" placeholder="1–489"></label>
+   <label class="f"><span>Date found</span><input type="date" name="date"></label>
+   <label class="f"><span>Activity</span><select name="actId" id="defAct"></select></label>
+   <label class="f"><span>Floor / location</span><input name="floor" list="dlFloor" placeholder="GF, FF, Terrace, External…"></label>
+   <label class="f"><span>Room / area</span><input name="area" placeholder="e.g. Master bedroom, kitchen sink wall"></label>
+   <label class="f"><span>Contractor</span><input name="contractor" list="dlCon"></label>
+   <label class="f"><span>Found by</span><input name="raisedBy" list="dlEng"></label>
+   <label class="f"><span>Status</span><select name="status"><option>Open</option><option>Rectified</option><option>Verified</option></select></label>
+   <label class="f" id="lDefClosed"><span>Verified on</span><input type="date" name="closedDate"></label>
+  </div>
+  <label class="f" style="margin-top:10px"><span>Action required / remarks</span><input name="remarks"></label>
+  <p class="note" id="defMeta" style="margin:10px 0 0"></p>
+ </form>
+ <div class="df"><button class="btn" id="defDel" type="button" hidden>Delete</button><span class="sp"></span><span class="note" id="defBusy"></span><button class="btn" data-close type="button">Cancel</button><button class="btn" id="defMore" type="button">Save &amp; add another</button><button class="btn pri" id="defSave" type="button">Save defect</button></div>
+</div>
+
 <div class="modal glass" id="dprM" role="dialog" aria-modal="true" aria-labelledby="dprT">
  <div class="dh"><h2 id="dprT">DPR update</h2><button class="x" data-close aria-label="Close">×</button></div>
  <form class="db" id="dprF" autocomplete="off"><div class="fg">
@@ -860,6 +926,7 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
 <div class="toast glass" id="toast" role="status"></div>
 
 <script src="checklists.js"></script>
+<datalist id="dlFloor"><option value="Plinth"><option value="GF"><option value="FF"><option value="SF"><option value="Terrace"><option value="Staircase"><option value="External"><option value="Compound"></datalist>
 <datalist id="dlCat"></datalist><datalist id="dlStage"></datalist><datalist id="dlCon"></datalist><datalist id="dlEng"></datalist><datalist id="dlIns"></datalist><datalist id="dlDept"></datalist><datalist id="dlType"></datalist>
 
 <script>
@@ -893,7 +960,7 @@ function errs(r){if(isClosed(r.status))return[];const o=[];for(const p of r.poin
 const REQ=['rfiNo','date','plot','actId','subId','stage','prePost','activity','contractor','raisedBy','dprRaised','status'];
 const LBL={rfiNo:'RFI ID',date:'Date',plot:'Villa',actId:'Activity',subId:'Sub-stage',stage:'Floor / stage',prePost:'Pre/Post',activity:'Inspected activity',contractor:'Contractor',raisedBy:'Raised by',dprRaised:'DPR raised',status:'Status',closedDate:'Closed date'};
 let db=null,assets=null,user=null,dls=null,canWrite=true;
-const RFIS=new Map(),DPRS=new Map();
+const RFIS=new Map(),DPRS=new Map(),DEFS=new Map();
 let V={},sel=null,show={red:1,yellow:1,green:1,none:1};
 const toast=(m,ms=2600)=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',ms)};
 const banner=m=>{const b=$('#banner');b.hidden=!m;b.textContent=m||''};
@@ -902,16 +969,21 @@ const banner=m=>{const b=$('#banner');b.hidden=!m;b.textContent=m||''};
 const rDate=r=>r.date||(r.createdAt||'').slice(0,10);
 const missing=r=>{const m=REQ.filter(k=>k==='actId'?!actOf(r):(r[k]==null||String(r[k]).trim()===''));if(isClosed(r.status)&&!r.closedDate)m.push('closedDate');return m};
 const ttk=r=>{const d=rDate(r);if(r.closedDate&&d)return{n:dayDiff(d,r.closedDate),open:false};if(isClosed(r.status)&&r.daysToClose!==''&&r.daysToClose!=null&&!isNaN(+r.daysToClose))return{n:+r.daysToClose,open:false};if(d&&!isClosed(r.status))return{n:dayDiff(d,today()),open:true};return null};
+const defOpen=d=>!/verif|clos|accept|done/i.test(d.status||'');
+const dDate=d=>d.date||(d.createdAt||'').slice(0,10);
+const dttk=d=>{const a=dDate(d);if(!a)return null;if(!defOpen(d))return d.closedDate?{n:dayDiff(a,d.closedDate),open:false}:null;return{n:dayDiff(a,today()),open:true}};
+function derrs(d){if(!defOpen(d))return[];return[{sev:d.sev==='Major'?'Major':'Minor',text:d.desc||'(no description)',rm:[d.floor,d.area,d.status==='Rectified'?'rectified, to verify':''].filter(Boolean).join(' · '),photos:d.photos||[],def:d}]}
 const cnt=(r,s)=>(r.points||[]).filter(p=>p.sev===s).length;
 function compute(){
- V={};for(let p=1;p<=N;p++)V[p]={p,rfis:[],dprs:[],open:0,lastR:'',pend:[],state:'none'};
+ V={};for(let p=1;p<=N;p++)V[p]={p,rfis:[],dprs:[],defs:[],open:0,openD:0,lastR:'',pend:[],state:'none'};
  for(const r of RFIS.values()){const v=V[r.plot];if(!v)continue;v.rfis.push(r);if(!isClosed(r.status))v.open++;const d=rDate(r);if(d>v.lastR)v.lastR=d}
  for(const d of DPRS.values())for(const p of d.plots||[]){if(V[p])V[p].dprs.push(d)}
+ for(const d of DEFS.values()){const v=V[d.plot];if(!v)continue;v.defs.push(d);if(defOpen(d))v.openD++}
  for(const v of Object.values(V)){v.pend=v.dprs.filter(d=>!d.reviewed&&(d.date||'')>v.lastR);
-  v.state=v.open?'red':v.pend.length?'yellow':v.rfis.length?'green':'none';
+  v.state=v.open||v.openD?'red':v.pend.length?'yellow':v.rfis.length||v.defs.length?'green':'none';v.defs.sort((a,b)=>dDate(b).localeCompare(dDate(a)));
   v.rfis.sort((a,b)=>rDate(b).localeCompare(rDate(a)));v.dprs.sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
 }
-const stName={red:'RFI open',yellow:'DPR awaiting QC',green:'Verified / closed',none:'No activity'};
+const stName={red:'Open RFI / defect',yellow:'DPR awaiting QC',green:'Verified / closed',none:'No activity'};
 
 /* ---------- site map: flat vector plan ---------- */
 const GP=GEO.plots,RECTS=GP;
@@ -1041,11 +1113,12 @@ const RANK={Major:0,NC:1,Minor:2};
 function classify(v){const cats={};let M=0,m=0,nc=0;const kp=[];let photo=null;
  for(const r of v.rfis){const a=actOf(r),k=a?a.id:'_';for(const e of errs(r)){const c=cats[k]??={id:k,name:a?a.name:(r.category||'Unclassified'),M:0,m:0,nc:0};if(e.sev==='Major'){c.M++;M++}else if(e.sev==='NC'){c.nc++;nc++}else{c.m++;m++}kp.push({...e,cat:c.name});if(!photo&&e.photos?.length)photo=e.photos[0]}
   if(!photo&&!isClosed(r.status)&&r.photos?.length)photo=r.photos[0]}
+ for(const d of v.defs){const a=ACT[d.actId]||null,k=a?a.id:'_';for(const e of derrs(d)){const c=cats[k]??={id:k,name:a?a.name:'Unclassified',M:0,m:0,nc:0};if(e.sev==='Major'){c.M++;M++}else{c.m++;m++}kp.push({...e,cat:c.name});if(!photo&&e.photos.length)photo=e.photos[0]}}
  if(!photo)for(const d of v.pend)if(d.photos?.length){photo=d.photos[0];break}
  kp.sort((a,b)=>RANK[a.sev]-RANK[b.sev]);return{cats,M,m,nc,kp,photo}}
 const clsTable=c=>{const e=Object.values(c.cats);return e.length?`<div class="cls"><span class="h">Activity</span><span class="h">Maj</span><span class="h">Min</span><span class="h">NC</span>${e.map(x=>`<span>${esc(x.name)}</span><span>${x.M}</span><span>${x.m}</span><span>${x.nc}</span>`).join('')}</div>`:''};
 function tipHTML(v){const c=classify(v);const o=v.rfis.filter(r=>!isClosed(r.status));
- let h=`<h4>Villa ${v.p}<span class="st"><i class="dot d-${v.state}"></i>${stName[v.state]}</span></h4><div class="note">${v.rfis.length} RFI${v.rfis.length==1?'':'s'} · ${o.length} open · ${c.M} major · ${c.m} minor · ${c.nc} checklist NC</div>`+clsTable(c);
+ let h=`<h4>Villa ${v.p}<span class="st"><i class="dot d-${v.state}"></i>${stName[v.state]}</span></h4><div class="note">${v.rfis.length} RFI${v.rfis.length==1?'':'s'} · ${o.length} open${v.defs.length?` · ${v.openD} open defect${v.openD==1?'':'s'}`:''} · ${c.M} major · ${c.m} minor · ${c.nc} checklist NC</div>`+clsTable(c);
  if(c.kp.length)h+=`<ul class="kpl">${c.kp.slice(0,3).map(p=>`<li><span class="sev ${p.sev}">${p.sev}</span><span>${esc(p.text)}</span></li>`).join('')}</ul>`;
  else if(o.length)h+=`<ul class="kpl">${o.slice(0,2).map(r=>`<li><span class="sev Major" style="background:var(--mute)">${esc(r.rfiNo||'RFI')}</span><span>${esc(r.activity||r.category||'Details pending')}</span></li>`).join('')}</ul>`;
  if(v.pend.length){const d=v.pend[0];h+=`<div class="note" style="margin-top:6px">DPR ${fmtD(d.date)}: ${esc(d.activity||d.category||'update')}${d.engineer?' · '+esc(d.engineer):''}</div>`}
@@ -1117,7 +1190,7 @@ $('#bot').onclick=e=>{if(e.target.closest('#hideBot')){botMin=true;$('#bot').cla
 $('#showBot').onclick=()=>{botMin=false;$('#bot').classList.remove('min');if(mode==='2d')fit()};
 
 /* ---------- sample data preview (in memory only) ---------- */
-let DEMO=false;const REAL={r:new Map(),d:new Map()};
+let DEMO=false;const REAL={r:new Map(),d:new Map(),f:new Map()};
 function demoData(){let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
  const cons=['Sri Sai Constructions','Vijaya Builders','Lakshmi Infra','Om Shakti Works'],eng=['Ravi Kumar','Anil Reddy','Suresh Babu','Priya Nair','Kiran Rao'],ins=['Bhaaje QC · Harish','Bhaaje QC · Meena'];
  const acts=['SUP-02','SUP-01','FIN-02','FIN-03','FIN-04','FIN-05','FIN-06','FIN-08','SUB-03','SUB-05','FIN-10','EXT-01'];const R=new Map(),D=new Map();const td=today();
@@ -1126,8 +1199,10 @@ function demoData(){let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/214
   const pts=closedP?[]:[...Array(Math.floor(rnd()*3))].map(()=>({id:'p'+i+Math.floor(rnd()*1e4),sev:rnd()<.35?'Major':'Minor',text:pick(['Cover blocks missing at edge beam','Honeycomb at column base','Plumb out 8 mm at wall','Hollow sound at 3 tiles','Conduit exposed above plaster line','Pipe joint sweating at manifold','Shuttering gap > 3 mm at beam bottom','Curing log not maintained']),photos:[],done:false}));
   const id='r-DEMO-'+(1000+i);R.set(id,{_id:id,rfiNo:'RFI-'+(1000+i),date,plot,actId:a.id,subId:s.id,subName:s.name,category:a.name,stage:pick(['Ground floor','First floor','Terrace','Plinth']),prePost:ph,activity:s.name+' check',contractor:pick(cons),raisedBy:pick(eng),inspector:pick(ins),dprRaised:rnd()<.8?'Yes':'No',status:closedP?pick(['Closed','Verified']):pick(['Open','Open','Re-inspection']),closedDate:closedP?addDays(date,1+Math.floor(rnd()*5)):'',points:pts,checklist:cl,photos:[],forced:{on:closedP&&rnd()<.08,by:'PM'},createdAt:date+'T10:00:00Z',updatedAt:(closedP?addDays(date,2):date)+'T1'+Math.floor(rnd()*9)+':00:00Z'})}
  for(let i=0;i<10;i++){const p=1+Math.floor(rnd()*N),date=addDays(td,-Math.floor(rnd()*3));const id='d-DEMO-'+i;D.set(id,{_id:id,date,plots:[p,p+1].filter(x=>x<=N),category:pick(['Blockwork / masonry','Beams & slab','Internal plastering']),activity:pick(['GF blockwork 60%','FF slab shuttering done','Internal plaster bedroom 1']),engineer:pick(eng),progress:Math.floor(rnd()*90)+10,photos:[],createdAt:date+'T08:00:00Z'})}
- return{R,D}}
-function syncData(){RFIS.clear();DPRS.clear();if(DEMO){const d=DEMO;d.R.forEach((v,k)=>RFIS.set(k,v));d.D.forEach((v,k)=>DPRS.set(k,v))}else{REAL.r.forEach((v,k)=>RFIS.set(k,v));REAL.d.forEach((v,k)=>DPRS.set(k,v))}}
+ const F=new Map(),dtx=['Hollow sound at 3 floor tiles near door','Paint patch and brush marks on living room wall','Gap between door frame and wall, 6 mm','Skirting tile lipping 2 mm','Water stagnation on terrace near outlet','Window sash not closing fully','Switch board not in level','Grout missing at shower wall joints','Plaster crack above lintel, bedroom 2','Sealant missing around WC base'],fl=['GF','FF','Terrace','External'],ar=['Living','Master bedroom','Kitchen','Bedroom 2','Toilet 1','Balcony'],da=['FIN-02','FIN-03','FIN-04','FIN-05','FIN-06','FIN-08','EXT-01'];
+ for(let i=0;i<26;i++){const date=addDays(td,-Math.floor(rnd()*40)),st=rnd()<.5?'Open':rnd()<.5?'Rectified':'Verified';const id='f-DEMO-'+i;F.set(id,{_id:id,plot:1+Math.floor(rnd()*N),date,actId:ACT[pick(da)]?.id||'',sev:rnd()<.3?'Major':'Minor',desc:pick(dtx),floor:pick(fl),area:pick(ar),contractor:pick(cons),raisedBy:pick(eng),status:st,closedDate:st==='Verified'?addDays(date,2+Math.floor(rnd()*6)):'',remarks:'',photos:[],createdAt:date+'T11:00:00Z'})}
+ return{R,D,F}}
+function syncData(){RFIS.clear();DPRS.clear();DEFS.clear();const S=DEMO||{R:REAL.r,D:REAL.d,F:REAL.f};S.R.forEach((v,k)=>RFIS.set(k,v));S.D.forEach((v,k)=>DPRS.set(k,v));(S.F||new Map()).forEach((v,k)=>DEFS.set(k,v))}
 let wasWrite=true;function setDemo(on){if(on){DEMO=demoData();wasWrite=canWrite;canWrite=false}else{DEMO=false;canWrite=wasWrite}$('#demoBar').hidden=!on;applyWrite();syncData();refresh()}
 $('#demoOff').onclick=()=>setDemo(false);
 
@@ -1138,25 +1213,29 @@ function renderVilla(){buildPins()}
 let ipAct=null,ipScope='act';
 function villaActs(v){const m=new Map();const get=a=>{const id=a?a.id:'_';if(!m.has(id))m.set(id,{a,id,M:0,m:0,nc:0,open:0,n:0,dpr:0,last:''});return m.get(id)};
  for(const r of v.rfis){const x=get(actOf(r));x.n++;if(!isClosed(r.status))x.open++;for(const e of errs(r))e.sev==='Major'?x.M++:e.sev==='NC'?x.nc++:x.m++;const d=rDate(r);if(d>x.last)x.last=d}
+ for(const d of v.defs){const x=get(ACT[d.actId]||null);x.n++;if(defOpen(d)){x.open++;d.sev==='Major'?x.M++:x.m++}const t=dDate(d);if(t>x.last)x.last=t}
  for(const d of v.pend){const x=get(guessAct([d.category,d.activity].join(' ')));x.dpr++;if((d.date||'')>x.last)x.last=d.date||''}
  const sc=x=>x.M*100+x.nc*10+x.m;return[...m.values()].sort((a,b)=>sc(b)-sc(a)||b.open-a.open||b.last.localeCompare(a.last))}
 function openInsp(p){const va=villaActs(V[p]);ipAct=va[0]?.id||null;ipScope='act';$('#insp').classList.add('on');$('#scrim').classList.add('on');renderInsp();
  getModel().then(m=>{if(m&&$('#insp').classList.contains('on')){m.start();renderInsp()}})}
 const elsOf=(actId,v)=>{const a=ACT[actId];if(!a)return[];const s=new Set(a.el);if(v)for(const r of v.rfis)if(r.actId===actId&&SUB[r.subId]&&errs(r).length)SUB[r.subId].el.forEach(x=>s.add(x));return[...s]};
-function errCard(e){return`<button class="err" data-edit="${esc(e.r._id)}"><span class="sev ${e.sev}">${e.sev}</span><span>${esc(e.text)}${e.h?' <span class="hold">HOLD</span>':''}</span>${e.rm||e.ref?`<span class="m">${esc([e.rm,e.ref].filter(Boolean).join(' · '))}</span>`:''}${e.photos?.length?`<span class="thumbs">${e.photos.map(id=>`<img src="${blob(id)}" alt="">`).join('')}</span>`:''}</button>`}
+function errCard(e){return`<button class="err" ${e.def?`data-def="${esc(e.def._id)}"`:`data-edit="${esc(e.r._id)}"`}><span class="sev ${e.sev}">${e.sev}</span><span>${esc(e.text)}${e.h?' <span class="hold">HOLD</span>':''}</span>${e.rm||e.ref?`<span class="m">${esc([e.rm,e.ref].filter(Boolean).join(' · '))}</span>`:''}${e.photos?.length?`<span class="thumbs">${e.photos.map(id=>`<img src="${blob(id)}" alt="">`).join('')}</span>`:''}</button>`}
 function rfiErrBlock(r){const E=errs(r);if(!E.length)return'';const s=SUB[r.subId];E.sort((a,b)=>RANK[a.sev]-RANK[b.sev]);
  return`<div class="eg"><span class="tag o">${esc(r.status||'Open')}</span><span>${esc(r.rfiNo||'RFI')}</span><span class="note">${esc([s?s.id+' '+s.name:(r.category||''),r.prePost,r.stage,fmtD(rDate(r))].filter(Boolean).join(' · '))}</span></div>${E.map(errCard).join('')}`}
+function defErrBlock(list){const E=list.flatMap(derrs);if(!E.length)return'';E.sort((a,b)=>RANK[a.sev]-RANK[b.sev]);return`<div class="eg"><span class="tag o">Defects</span><span>${E.length} open</span><span class="note">logged directly, no RFI</span></div>${E.map(errCard).join('')}`}
 function renderInsp(){if(!sel||!$('#insp').classList.contains('on'))return;const v=V[sel],va=villaActs(v),c=classify(v);
  $('#ipT').innerHTML=`Villa ${v.p} <span class="st"><i class="dot d-${v.state}"></i>${stName[v.state]}</span>`;
- $('#ipBtns').innerHTML=canWrite?`<button class="btn pri sm" data-new="${v.p}">+ RFI</button><button class="btn sm" data-ndpr="${v.p}">+ DPR</button>${v.pend.length?`<button class="btn sm" data-rev="${v.p}">Mark DPR reviewed</button>`:''}`:'';
+ $('#ipBtns').innerHTML=(canWrite?`<button class="btn pri sm" data-new="${v.p}">+ RFI</button><button class="btn sm" data-ndef="${v.p}">+ Defect</button><button class="btn sm" data-ndpr="${v.p}">+ DPR</button>${v.pend.length?`<button class="btn sm" data-rev="${v.p}">Mark DPR reviewed</button>`:''}`:'')+`<button class="btn sm" data-rep="${v.p}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Report PDF</button>`;
  $('#ipActs').innerHTML=va.length?va.map(x=>`<button class="actb" data-act="${x.id}" aria-pressed="${x.id===ipAct}"><i class="dot d-${x.M+x.m+x.nc?'red':x.dpr?'yellow':'green'}"></i><span><span class="id">${x.a?x.a.id+' · '+esc(x.a.g):'Unclassified'}</span><br>${esc(x.a?x.a.name:'Activity not identified')}</span><span class="cnts">${x.M?`<span class="sev Major">${x.M}</span>`:''}${x.nc?`<span class="sev NC">${x.nc}</span>`:''}${x.m?`<span class="sev Minor">${x.m}</span>`:''}${!(x.M+x.m+x.nc)?`<span class="tag ${x.open?'o':x.dpr?'f':'c'}">${x.open?'open':x.dpr?'DPR':'closed'}</span>`:''}</span></button>`).join(''):'<p class="empty">No RFIs or DPR updates on this villa yet.</p>';
  const A=ACT[ipAct],tot=c.M+c.m+c.nc;let h='';
- if(A||ipAct==='_'){const mine=v.rfis.filter(r=>(actOf(r)?.id||'_')===ipAct);const ec=mine.reduce((n,r)=>n+errs(r).length,0);
+ if(A||ipAct==='_'){const mine=v.rfis.filter(r=>(actOf(r)?.id||'_')===ipAct);const ec=mine.reduce((n,r)=>n+errs(r).length,0)+v.defs.filter(d=>(ACT[d.actId]?.id||'_')===ipAct).reduce((n,d)=>n+derrs(d).length,0);
   h+=`<p class="note" style="margin:0">${A?esc(A.g)+' · '+A.id:'Unclassified'}</p><h2 class="big3">${esc(A?A.name:'Activity not identified')}</h2>
   <div class="tabs3"><button class="chip" data-scope="act" aria-pressed="${ipScope==='act'}">This activity · ${ec}</button><button class="chip" data-scope="all" aria-pressed="${ipScope==='all'}">All errors on villa · ${tot}</button></div>`;
-  if(ipScope==='act'){h+=mine.map(rfiErrBlock).join('')||`<p class="empty">No open errors for this activity.${mine.length?' '+mine.length+' RFI'+(mine.length>1?'s':'')+' recorded — see below.':''}</p>`}
-  else h+=va.filter(x=>x.M+x.m+x.nc).map(x=>`<h3>${esc(x.a?x.a.id+' · '+x.a.name:'Unclassified')}</h3>`+v.rfis.filter(r=>(actOf(r)?.id||'_')===x.id).map(rfiErrBlock).join('')).join('')||'<p class="empty">No open errors on this villa.</p>'}
+  const myD=v.defs.filter(d=>(ACT[d.actId]?.id||'_')===ipAct);
+  if(ipScope==='act'){h+=(mine.map(rfiErrBlock).join('')+defErrBlock(myD))||`<p class="empty">No open errors for this activity.${mine.length?' '+mine.length+' RFI'+(mine.length>1?'s':'')+' recorded — see below.':''}</p>`}
+  else h+=va.filter(x=>x.M+x.m+x.nc).map(x=>`<h3>${esc(x.a?x.a.id+' · '+x.a.name:'Unclassified')}</h3>`+v.rfis.filter(r=>(actOf(r)?.id||'_')===x.id).map(rfiErrBlock).join('')+defErrBlock(v.defs.filter(d=>(ACT[d.actId]?.id||'_')===x.id))).join('')||'<p class="empty">No open errors on this villa.</p>'}
  else h+=`<h2 class="big3">No inspections yet</h2><p class="note">Raise an RFI on this villa to start its quality record.</p>`;
+ if(v.defs.length)h+=`<h3>Defects (${v.defs.length})</h3>${v.defs.map(d=>`<button class="card" data-def="${esc(d._id)}"><span class="t"><span><span class="sev ${d.sev==='Major'?'Major':'Minor'}">${d.sev==='Major'?'Major':'Minor'}</span> ${esc(d.desc||'Defect')}</span><span class="tag ${defOpen(d)?'o':'c'}">${esc(d.status||'Open')}</span></span><span class="note">${esc([fmtD(dDate(d)),ACT[d.actId]?.name,d.floor,d.area].filter(Boolean).join(' · '))}</span></button>`).join('')}`;
  h+=`<h3>All RFIs (${v.rfis.length})</h3>${v.rfis.map(r=>`<button class="card" data-edit="${esc(r._id)}"><span class="t"><span>${esc(r.rfiNo||'No RFI ID')}</span><span class="tag ${isClosed(r.status)?'c':'o'}">${esc(r.status||'Open')}</span></span><span class="m" style="display:block">${fmtD(rDate(r))} · ${esc([actOf(r)?.name||r.category,SUB[r.subId]?.name,r.prePost].filter(Boolean).join(' · ')||'Activity pending')}</span>${missing(r).length?`<span class="m bad" style="display:block">${missing(r).length} details missing</span>`:''}</button>`).join('')||'<p class="empty">None.</p>'}
  <h3>DPR updates (${v.dprs.length})</h3>${v.dprs.slice(0,8).map(d=>`<button class="card" data-dpr="${esc(d._id)}"><span class="t"><span>${fmtD(d.date)} · ${esc(d.activity||d.category||'Update')}</span>${d.reviewed?'<span class="tag c">Reviewed</span>':v.pend.includes(d)?'<span class="tag f">Awaiting QC</span>':''}</span><span class="m" style="display:block">${esc([d.category,d.stage,d.engineer,d.progress!==''&&d.progress!=null?d.progress+'%':''].filter(Boolean).join(' · '))}</span>${d.photos?.length?`<span class="thumbs">${d.photos.slice(0,4).map(id=>`<img src="${blob(id)}" alt="">`).join('')}</span>`:''}</button>`).join('')||'<p class="empty">None.</p>'}`;
  $('#ipR').innerHTML=h;
@@ -1165,6 +1244,7 @@ function renderInsp(){if(!sel||!$('#insp').classList.contains('on'))return;const
   M3.focus(focus,err,ipScope==='all'?`Villa ${v.p} · all activities with errors`:A?`${A.id} · ${A.name}`:`Villa ${v.p}`)}}
 $('#insp').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.act){ipAct=t.dataset.act;ipScope='act';renderInsp()}else if(t.dataset.scope){ipScope=t.dataset.scope;renderInsp()}
+ else if(t.dataset.def)openDef(t.dataset.def);else if(t.dataset.ndef)openDef(null,+t.dataset.ndef,ipAct);else if(t.dataset.rep)villaReport(+t.dataset.rep,t);
  else if(t.dataset.edit)openRFI(t.dataset.edit);else if(t.dataset.dpr)openDPR(t.dataset.dpr);else if(t.dataset.new)openRFI(null,+t.dataset.new,ipAct);else if(t.dataset.ndpr)openDPR(null,t.dataset.ndpr);
  else if(t.dataset.rev){t.disabled=true;for(const d of V[+t.dataset.rev].pend)await write('dpr',d._id,{...strip(d),reviewed:true,reviewedAt:today()});toast('DPR marked reviewed.')}});
 
@@ -1224,10 +1304,10 @@ function buildModel(stage){const T=THREE,reduce=matchMedia('(prefers-reduced-mot
 
 /* ---------- register ---------- */
 let rLim=150;
-function fillLists(){const all=[...RFIS.values()],dp=[...DPRS.values()];const u=(a)=>[...new Set(a.filter(Boolean).map(s=>String(s).trim()))].sort();
+function fillLists(){const all=[...RFIS.values()],dp=[...DPRS.values()],df=[...DEFS.values()];{const s=$('#fdCat'),cur=s.value,ids=new Set(df.map(d=>d.actId).filter(Boolean));s.innerHTML='<option value="">All activities</option>'+QC.acts.filter(a=>ids.has(a.id)).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');s.value=cur}const u=(a)=>[...new Set(a.filter(Boolean).map(s=>String(s).trim()))].sort();
  const set=(id,arr)=>$('#'+id).innerHTML=arr.map(x=>`<option value="${esc(x)}">`).join('');
- set('dlCat',u([...QC.acts.map(a=>a.name),...dp.map(d=>d.category)]));set('dlStage',u([...STAGES,...all.map(r=>r.stage)]));set('dlCon',u(all.map(r=>r.contractor)));
- set('dlEng',u([...all.map(r=>r.raisedBy),...dp.map(d=>d.engineer)]));set('dlIns',u(all.map(r=>r.inspector)));set('dlDept',u(['Civil','MEP','Finishing',...all.map(r=>r.department)]));set('dlType',u(['Visual','Measurement','Test',...all.map(r=>r.checkType)]));
+ set('dlCat',u([...QC.acts.map(a=>a.name),...dp.map(d=>d.category)]));set('dlStage',u([...STAGES,...all.map(r=>r.stage)]));set('dlCon',u([...all.map(r=>r.contractor),...df.map(d=>d.contractor)]));
+ set('dlEng',u([...all.map(r=>r.raisedBy),...dp.map(d=>d.engineer),...df.map(d=>d.raisedBy)]));set('dlIns',u(all.map(r=>r.inspector)));set('dlDept',u(['Civil','MEP','Finishing',...all.map(r=>r.department)]));set('dlType',u(['Visual','Measurement','Test',...all.map(r=>r.checkType)]));
  const opt=(id,arr,lab)=>{const s=$('#'+id),cur=s.value;s.innerHTML=`<option value="">${lab}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join('');s.value=cur};
  opt('fCat',u(all.map(r=>actOf(r)?.name||r.category)),'All activities');opt('fCon',u(all.map(r=>r.contractor)),'All contractors')}
 function filtered(){const q=$('#q').value.trim().toLowerCase(),st=$('#fSt').value,ca=$('#fCat').value,co=$('#fCon').value,mi=$('#fMiss').checked,fo=$('#fForce').checked;
@@ -1320,7 +1400,7 @@ function renderG(){$('#gph').innerHTML=ED.photos.map((id,j)=>`<span class="ph"><
 $('#gph').addEventListener('click',e=>{if(e.target.dataset.rmg){ED.photos.splice(+e.target.dataset.rmg,1);renderG()}});
 $('#gph').addEventListener('change',async e=>{if(e.target.id==='gIn'){await uploadInto(e.target.files,ED.photos);renderG()}});
 async function shrink(file){try{const bm=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.82))}catch{return file}}
-async function uploadInto(files,arr){if(!assets)return;busy++;const st=$('#edBusy'),sd=$('#dprBusy');for(const f of files){st.textContent=sd.textContent='Uploading photo…';try{const r=await assets.upload(await shrink(f));arr.push(r.id)}catch(e){toast('Photo upload failed: '+(e?.message||e?.code||'error'))}}busy--;st.textContent=sd.textContent=''}
+async function uploadInto(files,arr){if(!assets)return;busy++;const st=$('#edBusy'),sd=$('#dprBusy'),sf=$('#defBusy');for(const f of files){st.textContent=sd.textContent=sf.textContent='Uploading photo…';try{const r=await assets.upload(await shrink(f));arr.push(r.id)}catch(e){toast('Photo upload failed: '+(e?.message||e?.code||'error'))}}busy--;st.textContent=sd.textContent=sf.textContent=''}
 const setVal=(el,v)=>{v=v??'';if(el.tagName==='SELECT'&&v!==''&&![...el.options].some(o=>o.value===String(v))){const o=document.createElement('option');o.textContent=v;el.appendChild(o)}el.value=v};
 const strip=o=>{const c={...o};delete c._id;return c};
 const docId=s=>'r-'+String(s).trim().replace(/[^A-Za-z0-9_\-.~:@+]/g,'-').slice(0,120);
@@ -1334,6 +1414,145 @@ $('#edSave').onclick=async()=>{if(busy){toast('Wait for the photo upload to fini
 $('#edDel').onclick=async e=>{const b=e.currentTarget;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';b.classList.add('red');setTimeout(()=>{b.dataset.arm='';b.textContent='Delete';b.classList.remove('red')},3500);return}
  try{await db.collection('rfis').doc(ED._id).delete();closeAll();toast('RFI deleted.')}catch(err){toast('Could not delete: '+(err?.message||err?.code))}};
 
+/* ---------- defects: logged straight against a villa, no RFI or DPR ---------- */
+let FE=null;const FF=$('#defF');
+$('#defAct').innerHTML='<option value="">Activity (optional)</option>'+QC.groups.map(g=>`<optgroup label="${esc(g)}">${QC.acts.filter(a=>a.g===g).map(a=>`<option value="${a.id}">${a.id} · ${esc(a.name)}</option>`).join('')}</optgroup>`).join('');
+const blankDef=(plot,act,keep)=>({plot:plot||'',date:today(),actId:act&&ACT[act]?act:'',sev:'Minor',desc:'',floor:'',area:'',contractor:'',raisedBy:'',status:'Open',closedDate:'',remarks:'',photos:[],...(keep||{})});
+function openDef(id,plot,act,keep){if(!canWrite&&!id)return;const d=id?DEFS.get(id):null;FE=structuredClone(d?strip(d):blankDef(plot,act,keep));FE._id=id||null;FE.photos??=[];
+ for(const el of FF.elements)if(el.name)el.value=FE[el.name]??'';
+ $('#defT').textContent=id?'Defect · Villa '+(FE.plot||''):'Log defect';$('#defDel').hidden=!id||!canWrite;$('#defSave').hidden=$('#defMore').hidden=!canWrite;$('#defMore').hidden=!canWrite||!!id;
+ $('#defMeta').textContent=d?`Logged ${fmtD((d.createdAt||'').slice(0,10))}${d.updatedAt?' · last saved '+new Date(d.updatedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):''}${d.source==='excel'?' · from Excel':''}`:'';
+ syncDefF();renderDefPh();$('#defM').classList.add('on');$('#scrim').classList.add('on');FF.scrollTop=0;setTimeout(()=>FF.elements[FE.plot?'desc':'plot'].focus(),60)}
+function syncDefF(){$$('#defSev [data-sev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.sev===FE.sev));$('#lDefClosed').hidden=FF.elements.status.value!=='Verified'}
+function renderDefPh(){$('#defPh').innerHTML=FE.photos.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmf="${j}" aria-label="Remove photo">×</button></span>`).join('')+(assets&&canWrite?`<label class="addph"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add photos<input type="file" accept="image/*" multiple hidden id="fIn"></label>`:'')}
+$('#defSev').onclick=e=>{const b=e.target.closest('[data-sev]');if(b){FE.sev=b.dataset.sev;syncDefF()}};
+FF.addEventListener('change',e=>{if(e.target.name==='status'){if(e.target.value==='Verified'&&!FF.elements.closedDate.value)FF.elements.closedDate.value=today();syncDefF()}});
+$('#defPh').addEventListener('click',e=>{if(e.target.dataset.rmf){FE.photos.splice(+e.target.dataset.rmf,1);renderDefPh()}});
+$('#defPh').addEventListener('change',async e=>{if(e.target.id==='fIn'){await uploadInto(e.target.files,FE.photos);renderDefPh()}});
+async function saveDef(again){if(busy){toast('Wait for the photo upload to finish.');return}
+ for(const el of FF.elements)if(el.name)FE[el.name]=el.tagName==='TEXTAREA'?el.value.trim():el.value.trim();
+ const p=parseInt(FE.plot);if(!(p>=1&&p<=N)){toast('Enter the villa number (1–'+N+').');FF.elements.plot.focus();return}FE.plot=p;
+ if(!FE.desc&&!FE.photos.length){toast('Describe the defect or add a photo.');FF.elements.desc.focus();return}
+ if(FE.status!=='Verified')FE.closedDate='';
+ const id=FE._id||'f-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const prev=DEFS.get(id);
+ const data={...strip(FE),createdAt:prev?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+ const b=again?$('#defMore'):$('#defSave');b.disabled=true;
+ try{await write('defects',id,data);toast((prev?'Defect updated':'Defect logged')+' on villa '+p+'.');
+  if(again){const keep={date:data.date,actId:data.actId,floor:data.floor,contractor:data.contractor,raisedBy:data.raisedBy,sev:data.sev};$('#defM').classList.remove('on');openDef(null,p,null,keep)}else closeAll()}
+ catch(e){toast('Could not save: '+(e?.message||e?.code))}b.disabled=false}
+$('#defSave').onclick=()=>saveDef(false);$('#defMore').onclick=()=>saveDef(true);
+$('#defDel').onclick=async e=>{const b=e.currentTarget;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';b.classList.add('red');setTimeout(()=>{b.dataset.arm='';b.textContent='Delete';b.classList.remove('red')},3500);return}
+ try{await db.collection('defects').doc(FE._id).delete();closeAll();toast('Defect deleted.')}catch(err){toast('Could not delete: '+(err?.message||err?.code))}};
+
+let fLim=150;
+function filteredDefs(){const q=$('#fq').value.trim().toLowerCase(),st=$('#fdSt').value,sv=$('#fdSev').value,ca=$('#fdCat').value;
+ return[...DEFS.values()].filter(d=>{if(st==='open'?!defOpen(d):st&&(d.status||'Open')!==st)return false;if(sv&&(d.sev==='Major'?'Major':'Minor')!==sv)return false;if(ca&&(ACT[d.actId]?.id||'')!==ca)return false;
+  if(q){const t=[d.plot,d.desc,ACT[d.actId]?.name,d.floor,d.area,d.contractor,d.raisedBy,d.status,d.remarks].join(' ').toLowerCase();if(!q.split(/\s+/).every(w=>t.includes(w)))return false}return true})
+  .sort((a,b)=>dDate(b).localeCompare(dDate(a))||(b.createdAt||'').localeCompare(a.createdAt||''))}
+function renderDef(){const rows=filteredDefs(),sl=rows.slice(0,fLim);
+ const sevT=d=>`<span class="sev ${d.sev==='Major'?'Major':'Minor'}">${d.sev==='Major'?'Major':'Minor'}</span>`,stT=d=>`<span class="tag ${defOpen(d)?(d.status==='Rectified'?'f':'o'):'c'}">${esc(d.status||'Open')}</span>`;
+ $('#fBody').innerHTML=sl.map(d=>{const t=dttk(d);return`<tr data-def="${esc(d._id)}"><td>${fmtD(dDate(d))}</td><td class="num">${esc(d.plot)}</td><td>${sevT(d)}</td><td style="max-width:320px">${esc(d.desc||'—')}</td><td>${esc(ACT[d.actId]?.name||'')}</td><td>${esc([d.floor,d.area].filter(Boolean).join(' · '))}</td><td>${esc(d.contractor||'')}</td><td>${esc(d.raisedBy||'')}</td><td>${stT(d)}</td><td class="num">${t?t.n+(t.open?' open':''):''}</td><td class="num">${d.photos?.length||''}</td></tr>`}).join('')||`<tr><td colspan="11" class="empty">${DEFS.size?'No defects match these filters.':'No defects yet. Use Log defect, or Import Excel for a snag list.'}</td></tr>`;
+ $('#fCards').innerHTML=sl.map(d=>{const t=dttk(d),st=V[d.plot]?.state||'none',ph=d.photos?.[0];
+  return`<button class="rc glass" data-def="${esc(d._id)}"><span class="rv s-${st}"><small>Villa</small><b>${esc(d.plot)}</b></span><span class="rm"><span class="rt">${sevT(d)}<span class="rdt">${fmtD(dDate(d))}${d.floor?' · '+esc(d.floor):''}</span>${stT(d)}</span>
+  <span class="ra">${esc(d.desc||'No description')}</span><span class="rs">${esc([ACT[d.actId]?.name,d.area].filter(Boolean).join(' · ')||'Activity not set')}</span>
+  <span class="rf">${d.raisedBy?`<span class="who2"><i class="av xs">${esc(initials(d.raisedBy))}</i>${esc(d.raisedBy)}</span>`:''}${d.contractor?`<span>${esc(d.contractor)}</span>`:''}${t?`<span>${t.n} day${t.n==1?'':'s'}${t.open?' open':' to verify'}</span>`:''}${d.photos?.length>1?`<span>${d.photos.length} photos</span>`:''}</span></span>${ph?`<img class="rth" src="${blob(ph)}" alt="">`:''}</button>`}).join('')||`<p class="empty2">${DEFS.size?'No defects match these filters.':'No defects yet. Use Log defect, or Import Excel for a snag list.'}</p>`;
+ $('#fMore').hidden=rows.length<=fLim}
+['fq','fdSt','fdSev','fdCat'].forEach(id=>$('#'+id).addEventListener('input',()=>{fLim=150;renderDef()}));
+$('#fMore').onclick=()=>{fLim+=150;renderDef()};
+$('#fBody').onclick=$('#fCards').onclick=e=>{const b=e.target.closest('[data-def]');if(b)openDef(b.dataset.def)};
+$('#bDef').onclick=()=>openDef(null,sel);
+/* Excel in and out */
+const DEFCOLS=[['date','Date'],['plot','Villa'],['sev','Severity'],['desc','Defect'],['act','Activity'],['floor','Floor / location'],['area','Room / area'],['contractor','Contractor'],['raisedBy','Found by'],['status','Status'],['closedDate','Verified on'],['remarks','Remarks'],['photos','Photos']];
+$('#bDefExp').onclick=()=>saveXlsx('Defects_'+today()+'.xlsx',[DEFCOLS.map(c=>c[1]),...filteredDefs().map(d=>{const o={...d,date:dDate(d),sev:d.sev==='Major'?'Major':'Minor',act:ACT[d.actId]?.name||'',photos:(d.photos||[]).length||''};return DEFCOLS.map(c=>o[c[0]]??'')})],'Defects');
+$('#bDefImp').onclick=()=>{if(!canWrite){toast('Importing needs edit access.');return}$('#defFile').click()};
+const hk=h=>String(h||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const DEFH={plot:['villa','villano','villanumber','plot','plotno','unit','unitno','flatvilla','flat'],date:['date','datefound','dateofinspection','inspectiondate','raisedon'],sev:['severity','sev','category','type','class','classification','majorminor'],desc:['defect','defects','description','defectdescription','observation','observations','snag','issue','point','points','remarks1'],
+ act:['activity','activitycategory','trade','work','stage'],floor:['floor','location','level','floorlocation'],area:['room','area','roomarea','space','location2'],contractor:['contractor','contractorname','agency','vendor'],raisedBy:['foundby','raisedby','engineer','inspector','checkedby'],status:['status','defectstatus'],closedDate:['verifiedon','closeddate','closedon','rectifiedon'],remarks:['remarks','action','actionrequired','comments']};
+$('#defFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const X=await loadXL();const wb=X.read(await f.arrayBuffer(),{cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];const aoa=X.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
+  let hi=aoa.findIndex(r=>r.some(c=>DEFH.desc.includes(hk(c)))&&r.some(c=>DEFH.plot.includes(hk(c))));if(hi<0){toast('Could not find “Villa” and “Defect” columns in the first sheet.');return}
+  const H=aoa[hi].map(hk),col={};for(const [k,al] of Object.entries(DEFH)){const i=H.findIndex(h=>al.includes(h));if(i>=0)col[k]=i}
+  const out=[];for(const r of aoa.slice(hi+1)){const g=k=>col[k]!=null?r[col[k]]:'';const p=parseInt(g('plot'));const desc=String(g('desc')||'').trim();if(!(p>=1&&p<=N)||!desc)continue;
+   const sv=String(g('sev')).toLowerCase();const st=String(g('status')).toLowerCase();const act=String(g('act')||'');
+   const d={plot:p,date:fixDM(toYMD(g('date'),X))||today(),sev:/maj|high|crit/.test(sv)?'Major':'Minor',desc,actId:(ACT[act.trim().toUpperCase()]||guessAct(act+' '+desc))?.id||'',floor:String(g('floor')||'').trim(),area:String(g('area')||'').trim(),contractor:String(g('contractor')||'').trim(),raisedBy:String(g('raisedBy')||'').trim(),
+    status:/verif|clos|done|ok/.test(st)?'Verified':/rect|fix/.test(st)?'Rectified':'Open',closedDate:fixDM(toYMD(g('closedDate'),X))||'',remarks:String(g('remarks')||'').trim(),photos:[],source:'excel'};
+   let h=0;for(const ch of p+'|'+d.date+'|'+desc.toLowerCase())h=(h*31+ch.charCodeAt(0))|0;out.push(['f-x'+(h>>>0).toString(36),d])}
+  if(!out.length){toast('No rows with a villa number and a defect were found.');return}
+  toast(`Importing ${out.length} defects…`);let ok=0,fail=0;const now=new Date().toISOString();
+  const q=[...out];const worker=async()=>{while(q.length){const [id,d]=q.shift();const prev=DEFS.get(id);try{await write('defects',id,{...(prev?strip(prev):{}),...d,photos:prev?.photos||[],status:prev&&d.status==='Open'?prev.status:d.status,createdAt:prev?.createdAt||now,updatedAt:now});ok++}catch(e){fail++}}};
+  await Promise.all([worker(),worker(),worker()]);toast(`${ok} defects imported${fail?`, ${fail} failed`:''}. Re-importing the same file updates rows instead of duplicating them.`)}
+ catch(err){toast('Import failed: '+(err?.message||err))}};
+/* ---------- villa report: one PDF with every defect, RFI point, checklist result and DPR, with photos ---------- */
+let JP=null;const loadPDF=()=>JP||(JP=(window.jspdf?Promise.resolve():loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')).then(()=>window.jspdf.jsPDF).catch(e=>{JP=null;throw new Error('the PDF library did not load. Check the connection and try again.')}));
+async function photoJpeg(id){let b;if(String(id).startsWith('sp:')){if(!SP)return null;b=await SP.photoBlob(id)}else{const r=await fetch(blob(id));if(!r.ok)return null;b=await r.blob()}
+ const bm=await createImageBitmap(b);const k=Math.min(1,1100/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close?.();return{data:c.toDataURL('image/jpeg',.72),w:c.width,h:c.height}}
+async function villaReport(p,btn){p=parseInt(p);if(!(p>=1&&p<=N)){toast('Enter a villa number between 1 and '+N+'.');return}
+ const v=V[p];if(!v.rfis.length&&!v.defs.length&&!v.dprs.length){toast(`Villa ${p} has nothing recorded yet.`);return}
+ const lab=btn?.innerHTML;const say=t=>{if(btn)btn.textContent=t};if(btn)btn.disabled=true;
+ try{say('Preparing…');const jsPDF=await loadPDF();
+  const ids=[...new Set([...v.defs.flatMap(d=>d.photos||[]),...v.rfis.flatMap(r=>[...(r.points||[]).flatMap(x=>x.photos||[]),...(r.photos||[])]),...v.dprs.flatMap(d=>d.photos||[])])];
+  const IMG=new Map();let done=0,miss=0;const q=[...ids];
+  const wk=async()=>{while(q.length){const id=q.shift();try{const im=await photoJpeg(id);if(im)IMG.set(id,im);else miss++}catch(e){miss++}done++;say(`Photos ${done}/${ids.length}`)}};
+  await Promise.all([wk(),wk(),wk(),wk()]);say('Building PDF…');
+  const doc=new jsPDF({unit:'mm',format:'a4',compress:true});const W=210,Hp=297,M=14,CW=W-2*M;let y=M;
+  const T=x=>String(x??'').replace(/[≥]/g,'>=').replace(/[≤]/g,'<=').replace(/[×]/g,'x').replace(/[→]/g,'->').replace(/[✓✔]/g,'OK').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF–—‘’“”•…]/g,'');
+  const C={ink:[35,23,14],mute:[122,100,82],line:[226,214,198],acc:[192,96,26],red:[200,52,30],amb:[176,120,0],grn:[61,122,46],soft:[248,242,234]};
+  const col=c=>doc.setTextColor(...c);const font=(st,sz)=>{doc.setFont('helvetica',st);doc.setFontSize(sz)};
+  const need=h=>{if(y+h>Hp-M-6){doc.addPage();y=M+2;return true}return false};
+  const para=(txt,{x=M,w=CW,sz=9.5,st='normal',c=C.ink,lh=1.32}={})=>{font(st,sz);col(c);const L=doc.splitTextToSize(T(txt),w);const h=sz*.3528*lh;for(const l of L){need(h);doc.text(l,x,y+h*.78);y+=h}};
+  const chip=(txt,x,yy,c)=>{font('bold',7.5);const w=doc.getTextWidth(T(txt))+4;doc.setFillColor(...c);doc.roundedRect(x,yy-3.3,w,4.6,1.2,1.2,'F');doc.setTextColor(255,255,255);doc.text(T(txt),x+2,yy);return w};
+  const sevC=s=>s==='Major'?C.red:s==='NC'?C.acc:C.amb;
+  const photos=(list)=>{const L=(list||[]).map(id=>IMG.get(id)).filter(Boolean);if(!L.length)return;const n=3,g=3,cw=(CW-g*(n-1))/n;y+=1.5;
+   for(let i=0;i<L.length;i+=n){const row=L.slice(i,i+n);const hh=Math.min(52,Math.max(...row.map(im=>cw*im.h/im.w)));need(hh+2);
+    row.forEach((im,j)=>{let w=cw,h=cw*im.h/im.w;if(h>hh){h=hh;w=hh*im.w/im.h}const x=M+j*(cw+g)+(cw-w)/2;doc.addImage(im.data,'JPEG',x,y,w,h,undefined,'FAST');doc.setDrawColor(...C.line);doc.rect(x,y,w,h)});y+=hh+2}};
+  const head=(n,t,sub)=>{need(20);y+=4;font('bold',13);col(C.ink);doc.text(T(n+'  '+t),M,y+5);if(sub){font('normal',8.5);col(C.mute);doc.text(T(sub),W-M,y+5,{align:'right'})}y+=8;doc.setDrawColor(...C.acc);doc.setLineWidth(.5);doc.line(M,y,M+18,y);doc.setDrawColor(...C.line);doc.setLineWidth(.2);doc.line(M+18,y,W-M,y);y+=4};
+  const rule=()=>{y+=2;need(3);doc.setDrawColor(...C.line);doc.setLineWidth(.2);doc.line(M,y,W-M,y);y+=3};
+  const kv=pairs=>{const P=pairs.filter(([,v])=>v!==''&&v!=null&&v!==false);if(!P.length)return;font('normal',8.5);const L=doc.splitTextToSize(T(P.map(([k,v])=>k+': '+v).join('   ·   ')),CW);for(const l of L){need(4.2);col(C.mute);doc.text(l,M,y+3.2);y+=4.2}};
+  // cover band
+  const c=classify(v);const openR=v.rfis.filter(r=>!isClosed(r.status)).length;const stCol={red:C.red,yellow:C.amb,green:C.grn,none:C.mute}[v.state];
+  doc.setFillColor(...C.soft);doc.rect(0,0,W,58,'F');font('bold',9);col(C.acc);doc.text('AK QUALITY  ·  THIRD-PARTY QUALITY  ·  VILLA RECORD',M,14);
+  font('bold',30);col(C.ink);doc.text('Villa '+p,M,30);const vw=doc.getTextWidth('Villa '+p);chip(stName[v.state],M+vw+5,28,stCol);
+  font('normal',9);col(C.mute);let who='';try{who=$('#whoN')?.textContent||$('#spWho')?.textContent||''}catch(e){}
+  doc.text(T(`Generated ${new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}${who&&!/^(site qc|signed in)$/i.test(who)?' by '+who:''}${DEMO?'  ·  SAMPLE DATA':''}`),M,38);
+  const stats=[['Open defects',v.openD+' / '+v.defs.length],['Open RFIs',openR+' / '+v.rfis.length],['Major open',c.M],['Minor open',c.m],['Checklist NC',c.nc],['DPR entries',v.dprs.length]];
+  const sw=CW/stats.length;stats.forEach(([k,val],i)=>{const x=M+i*sw;font('bold',14);col(C.ink);doc.text(String(val),x,49);font('normal',7.5);col(C.mute);doc.text(k.toUpperCase(),x,54)});
+  y=66;
+  // where things stand, by activity
+  const va=villaActs(v);if(va.length){head('','Where things stand by activity');
+   font('bold',7.5);col(C.mute);const cx=[M,M+96,M+116,M+136,M+156];['ACTIVITY','OPEN','MAJOR','MINOR','NC'].forEach((h,i)=>doc.text(h,cx[i],y+3));y+=5;
+   for(const x of va){need(5.5);font('normal',9);col(C.ink);doc.text(T(doc.splitTextToSize(x.a?x.a.id+' · '+x.a.name:'Unclassified',92)[0]),cx[0],y+3.6);[x.open,x.M,x.m,x.nc].forEach((n,i)=>{col(n&&i?sevC(['','Major','Minor','NC'][i]):C.ink);font(n&&i?'bold':'normal',9);doc.text(String(n||'–'),cx[i+1],y+3.6)});y+=5.2;doc.setDrawColor(...C.line);doc.line(M,y,W-M,y)}}
+  // defects
+  if(v.defs.length){head('1','Defects',`${v.openD} open of ${v.defs.length}`);
+   v.defs.forEach((d,i)=>{need(22);const sv=d.sev==='Major'?'Major':'Minor';let x=M;x+=chip(sv,x,y+3.6,sevC(sv))+2;x+=chip(d.status||'Open',x,y+3.6,defOpen(d)?(d.status==='Rectified'?C.amb:C.red):C.grn)+3;
+    font('bold',9);col(C.ink);doc.text(T(`D${i+1}  ·  ${fmtD(dDate(d))}`),x,y+3.6);y+=6.5;
+    para(d.desc||'(no description)',{sz:10.5,st:'bold'});
+    kv([['Activity',ACT[d.actId]?.name||''],['Location',[d.floor,d.area].filter(Boolean).join(', ')],['Contractor',d.contractor],['Found by',d.raisedBy],['Verified on',d.closedDate?fmtD(d.closedDate):''],['Days',(t=>t?t.n+(t.open?' open':''):'')(dttk(d))]]);
+    if(d.remarks)para('Action: '+d.remarks,{sz:9,c:C.ink});photos(d.photos);rule()})}
+  // RFIs
+  if(v.rfis.length){head(v.defs.length?'2':'1','RFIs and points checked',`${openR} open of ${v.rfis.length}`);
+   v.rfis.forEach(r=>{need(26);let x=M;x+=chip(r.status||'Open',x,y+3.6,isClosed(r.status)?C.grn:C.red)+3;font('bold',10.5);col(C.ink);doc.text(T((r.rfiNo||'RFI')+'  ·  '+fmtD(rDate(r))),x,y+3.8);y+=7;
+    const s=SUB[r.subId];para([actOf(r)?.name||r.category,s?s.id+' '+s.name:r.subName,r.prePost?r.prePost+'-check':'',r.stage].filter(Boolean).join('  ·  '),{sz:10,st:'bold'});
+    if(r.activity)para(r.activity,{sz:9.5,c:C.mute});
+    const t=ttk(r);kv([['Contractor',r.contractor],['Raised by',r.raisedBy],['Inspector',r.inspector],['Inspected',r.inspDate?fmtD(r.inspDate):''],['Closed',r.closedDate?fmtD(r.closedDate):''],['Days',t?t.n+(t.open?' open':''):''],['DPR raised',r.dprRaised],['Forced to complete',r.forced?.on?[r.forced.by,r.forced.name,r.forced.reason].filter(Boolean).join(', ')||'Yes':'']]);
+    const pts=r.points||[];if(pts.length){y+=1.5;font('bold',8);col(C.mute);need(5);doc.text('POINTS GIVEN',M,y+3);y+=5;
+     pts.forEach(pt=>{need(7);const sv=pt.sev==='Major'?'Major':'Minor';const w=chip(sv,M,y+3.4,sevC(sv));const y0=y;para((pt.text||'(no text)')+(pt.done?'  (resolved)':''),{x:M+w+3,w:CW-w-3,sz:9.5,c:pt.done?C.mute:C.ink});if(y-y0<5)y=y0+5;photos(pt.photos)})}
+    const cl=r.checklist||[];if(cl.length){y+=1.5;need(10);font('bold',8);col(C.mute);doc.text(`CHECKLIST  (${cl.filter(c=>normRes(c.res)==='OK').length} OK · ${cl.filter(c=>resNC(c.res)).length} NC · ${cl.filter(c=>!c.res).length} pending)`,M,y+3);y+=5;
+     cl.forEach(it=>{const res=normRes(it.res)||'Pending',nc=resNC(it.res);font('normal',8.8);const L=doc.splitTextToSize(T((it.h?'[HOLD] ':'')+it.text+(it.rm?'  — '+it.rm:'')),CW-24);const h=L.length*3.9+1.2;need(h);
+      doc.setFillColor(...(nc?[253,232,226]:res==='OK'?[233,244,228]:[244,238,230]));doc.roundedRect(M,y+.3,20,4.4,1,1,'F');font('bold',7.5);col(nc?C.red:res==='OK'?C.grn:C.mute);doc.text(res.toUpperCase().slice(0,9),M+10,y+3.4,{align:'center'});
+      font('normal',8.8);col(nc?C.ink:[70,56,45]);L.forEach((l,k)=>doc.text(l,M+24,y+3.4+k*3.9));y+=h})}
+    photos(r.photos);rule()})}
+  // DPR
+  if(v.dprs.length){head(String(1+!!v.defs.length+!!v.rfis.length),'DPR updates',`${v.dprs.length} entr${v.dprs.length==1?'y':'ies'}`);
+   v.dprs.forEach(d=>{need(14);let x=M;x+=chip(d.reviewed?'Reviewed':v.pend.includes(d)?'Awaiting QC':'RFI raised',x,y+3.6,d.reviewed?C.grn:v.pend.includes(d)?C.amb:C.mute)+3;font('bold',10);col(C.ink);doc.text(T(fmtD(d.date)+'  ·  '+([d.category,d.stage].filter(Boolean).join(' · ')||'Update')),x,y+3.8);y+=7;
+    if(d.activity)para(d.activity,{sz:9.5});kv([['Villas',rangeStr(d.plots||[])],['Engineer',d.engineer],['Progress',d.progress!==''&&d.progress!=null?d.progress+'%':''],['Remarks',d.remarks]]);photos(d.photos);rule()})}
+  if(miss){need(8);para(`${miss} photo${miss==1?'':'s'} could not be downloaded and ${miss==1?'is':'are'} not in this report.`,{sz:8.5,c:C.mute})}
+  const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);font('normal',7.5);col(C.mute);doc.text(T(`AK Quality  ·  Villa ${p} quality record`),M,Hp-7);doc.text(`Page ${i} of ${np}`,W-M,Hp-7,{align:'right'})}
+  const fn=`Villa_${p}_QC_report_${today()}.pdf`,data=doc.output('blob');
+  if(dls){await dls.save({filename:fn,data})}else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  toast(`Villa ${p} report ready${ids.length?` with ${IMG.size} photo${IMG.size==1?'':'s'}`:''}.`)}
+ catch(e){if(e?.code!=='cancelled')toast('Report not completed: '+(e?.message||e?.code||e))}
+ finally{if(btn){btn.disabled=false;btn.innerHTML=lab}}}
+$('#bRep').onclick=e=>villaReport($('#repV').value||sel,e.currentTarget);
+$('#repV').addEventListener('keydown',e=>{if(e.key==='Enter')villaReport(e.target.value,$('#bRep'))});
 /* ---------- DPR editor ---------- */
 let DE=null;const DF=$('#dprF');
 function openDPR(id,plots){if(!canWrite&&!id)return;const d=id?DPRS.get(id):null;DE=d?structuredClone(strip(d)):{date:today(),plots:plots?parsePlots(plots):[],category:'',stage:'',engineer:'',progress:'',activity:'',remarks:'',photos:[]};DE._id=id||null;DE.photos??=[];
@@ -1394,7 +1613,7 @@ $('#impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#impO
 $('#impGo').onclick=async()=>{if(!IMP)return;const b=$('#impGo');b.disabled=true;const pg=$('#impOut .prog'),bar=pg.firstElementChild,st=$('#impSt');pg.hidden=false;let done=0,fail=0;const q=[...IMP.recs];
  const worker=async()=>{while(q.length){const r=q.shift();try{await write('rfis',r._id,merge(RFIS.get(r._id),r))}catch(e){fail++;if(e?.code==='quota_exceeded'){q.length=0;st.textContent='Storage is full: delete old records before importing more.'}}done++;bar.style.width=done/IMP.recs.length*100+'%';st.textContent=`${done} of ${IMP.recs.length} saved${fail?' · '+fail+' failed':''}`}};
  await Promise.all([worker(),worker(),worker()]);st.innerHTML=fail?`<span class="bad">${fail} rows failed.</span> Try importing the file again.`:'<span class="ok">Import complete.</span> Open the register and filter “Missing details” to complete records.';IMP=null};
-async function saveXlsx(name,aoa){try{const X=await loadXL();const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=aoa[0].map(h=>({wch:Math.max(10,String(h).length+2)}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'RFI list');
+async function saveXlsx(name,aoa,sheet){try{const X=await loadXL();const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=aoa[0].map(h=>({wch:Math.max(10,String(h).length+2)}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,sheet||'RFI list');
  const data=new Blob([X.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});if(!dls){toast('Downloads are not available in this view.');return}await dls.save({filename:name,data});}catch(e){if(e?.code!=='cancelled')toast('Download not completed: '+(e?.message||e?.code||e))}}
 $('#bTpl').onclick=()=>saveXlsx('RFI_list_template.xlsx',[COLS.map(c=>c[1])]);
 $('#bExport').onclick=()=>{const rows=filtered();saveXlsx('RFI_register_'+today()+'.xlsx',[COLS.map(c=>c[1]),...rows.map((r,i)=>{const t=ttk(r);const o={...r,sno:r.sno||i+1,plotRaw:r.plot||r.plotRaw||'',majorPts:(r.points||[]).filter(p=>p.sev==='Major').map(p=>p.text).join('\n'),minorPts:(r.points||[]).filter(p=>p.sev==='Minor').map(p=>p.text).join('\n'),actId:actOf(r)?.id||'',category:actOf(r)?.name||r.category||'',subName:SUB[r.subId]?.name||r.subName||'',checklistPts:(r.checklist||[]).map(c=>c.text+' - '+(normRes(c.res)||'Pending')+(c.rm?' ('+c.rm+')':'')).join('\n'),forcedTxt:r.forced?.on?['Yes',r.forced.by,r.forced.name,r.forced.reason].filter(Boolean).join(' · '):'',ttkDays:t&&!t.open?t.n:''};return COLS.map(c=>o[c[0]]??'')})])};
@@ -1429,7 +1648,7 @@ sheetEl.addEventListener('click',e=>{if(sdMoved){e.stopPropagation();e.preventDe
 // FAB: menu grows from the button it came from
 fab.onclick=()=>{const m=$('#fabm');if(!m.hidden){closeFab();return}m.hidden=false;m.style.top=(SH.x-70-m.offsetHeight-10)+'px';m.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:RM.matches?0:220,easing:'cubic-bezier(.2,.9,.3,1)'})};
 function closeFab(){const m=$('#fabm');if(m.hidden)return;const a=m.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:RM.matches?0:160,easing:'ease-in'});a.onfinish=()=>m.hidden=true}
-$('#fabm').onclick=e=>{const b=e.target.closest('button');if(!b)return;closeFab();if(b.dataset.a==='rfi')openRFI(null,sel);else if(b.dataset.a==='dpr')openDPR(null,sel?String(sel):'');else openImport()};
+$('#fabm').onclick=e=>{const b=e.target.closest('button');if(!b)return;closeFab();if(b.dataset.a==='rfi')openRFI(null,sel);else if(b.dataset.a==='dpr')openDPR(null,sel?String(sel):'');else if(b.dataset.a==='def')openDef(null,sel);else openImport()};
 // layers popover from its button
 $('#mLayers').onclick=()=>{const p=$('#lpop');if(p.hidden){p.hidden=false;p.animate([{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'scale(1)'}],{duration:RM.matches?0:200,easing:'cubic-bezier(.2,.9,.3,1)'})}else p.hidden=true};
 $('#mFit').onclick=()=>mode==='3d'?S3?.home():fit();
@@ -1477,16 +1696,17 @@ async function spInit(cfg){
  const [sHost,sPath]=(()=>{let h=String(cfg.siteHost||'').trim(),pa=String(cfg.sitePath||'').trim();const full=/^https?:\/\//i.test(pa)?pa:/^https?:\/\//i.test(h)?h:'';if(full){try{const u=new URL(full);h=u.hostname;if(!pa||/^https?:/i.test(pa)||pa===full)pa=u.pathname}catch(e){}}h=h.replace(/^https?:\/\//i,'').replace(/\/.*$/,'');pa=pa.replace(/^https?:\/\/[^/]+/i,'');const m=pa.match(/\/(sites|teams)\/[^/?#]+/i);pa=m?m[0]:('/'+pa.replace(/^\/+|\/+$/g,''));return[h,pa]})();
  let site;try{site=await gx(sPath==='/'?`/sites/${sHost}`:`/sites/${sHost}:${sPath}`)}catch(e){throw new Error(`could not find the SharePoint site ${sHost}${sPath}. In config.js set siteHost to "${sHost}" and sitePath to the part after it, like "/sites/YourSite". (${e.message||e})`)}const S=`/sites/${site.id}`;
  const COLS={rfis:{name:'AKQ RFIs',cols:[['DocId','text'],['Villa','number'],['RFIDate','dateTime'],['Activity','text'],['SubStage','text'],['PrePost','text'],['Floor','text'],['Status','text'],['Contractor','text'],['RaisedBy','text'],['Major','number'],['Minor','number'],['NC','number'],['ClosedDate','dateTime'],['Forced','boolean'],['Payload','note']]},
-  dpr:{name:'AKQ DPR',cols:[['DocId','text'],['DPRDate','dateTime'],['Villas','text'],['Activity','text'],['Engineer','text'],['Progress','number'],['Reviewed','boolean'],['Payload','note']]}};
+  dpr:{name:'AKQ DPR',cols:[['DocId','text'],['DPRDate','dateTime'],['Villas','text'],['Activity','text'],['Engineer','text'],['Progress','number'],['Reviewed','boolean'],['Payload','note']]},
+  defects:{name:'AKQ Defects',cols:[['DocId','text'],['Villa','number'],['DefectDate','dateTime'],['Severity','text'],['Defect','note'],['Activity','text'],['Floor','text'],['Area','text'],['Contractor','text'],['FoundBy','text'],['Status','text'],['VerifiedOn','dateTime'],['Photos','number'],['Payload','note']]}};
  const colDef=([n,t])=>({name:n,...(t==='text'?{text:{}}:t==='note'?{text:{allowMultipleLines:true,linesForEditing:4}}:t==='number'?{number:{}}:t==='boolean'?{boolean:{}}:{dateTime:{format:'dateOnly'}})});
  const lists=(await gx(`${S}/lists?$select=id,displayName&$top=200`)).value;const LID={};
  for(const [k,d] of Object.entries(COLS)){let l=lists.find(x=>x.displayName===d.name);
   if(!l)l=await gx(`${S}/lists`,{method:'POST',body:JSON.stringify({displayName:d.name,columns:d.cols.map(colDef),list:{template:'genericList'}})});LID[k]=l.id}
  const dt=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s+'T00:00:00Z':null;const t255=s=>String(s??'').slice(0,255);
- const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==null&&v!==undefined));const fieldsOf=(col,id,d)=>clean(col==='rfis'?{Title:t255(d.rfiNo||id),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,RFIDate:dt(d.date),Activity:t255(d.category),SubStage:t255(d.subName),PrePost:t255(d.prePost),Floor:t255(d.stage),Status:t255(d.status),Contractor:t255(d.contractor),RaisedBy:t255(d.raisedBy),
+ const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==null&&v!==undefined));const fieldsOf=(col,id,d)=>clean(col==='defects'?{Title:t255('Villa '+d.plot+' · '+(d.desc||'').slice(0,200)),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,DefectDate:dt(d.date),Severity:t255(d.sev),Defect:String(d.desc||''),Activity:t255(ACT[d.actId]?.name||''),Floor:t255(d.floor),Area:t255(d.area),Contractor:t255(d.contractor),FoundBy:t255(d.raisedBy),Status:t255(d.status),VerifiedOn:dt(d.closedDate),Photos:(d.photos||[]).length,Payload:JSON.stringify(d)}:col==='rfis'?{Title:t255(d.rfiNo||id),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,RFIDate:dt(d.date),Activity:t255(d.category),SubStage:t255(d.subName),PrePost:t255(d.prePost),Floor:t255(d.stage),Status:t255(d.status),Contractor:t255(d.contractor),RaisedBy:t255(d.raisedBy),
    Major:(d.points||[]).filter(p=>p.sev==='Major').length,Minor:(d.points||[]).filter(p=>p.sev!=='Major').length,NC:(d.checklist||[]).filter(c=>/^(nc|not ?ok)/i.test(c.res||'')).length,ClosedDate:dt(d.closedDate),Forced:!!d.forced?.on,Payload:JSON.stringify(d)}
   :{Title:t255((d.plots||[]).join(', ')||id),DocId:id,DPRDate:dt(d.date),Villas:t255((d.plots||[]).join(', ')),Activity:t255(d.activity||d.category),Engineer:t255(d.engineer),Progress:d.progress===''||d.progress==null?null:+d.progress,Reviewed:!!d.reviewed,Payload:JSON.stringify(d)});
- const ITEM={rfis:new Map(),dpr:new Map()},DATA={rfis:new Map(),dpr:new Map()},SUBS={rfis:[],dpr:[]};
+ const ITEM={rfis:new Map(),dpr:new Map(),defects:new Map()},DATA={rfis:new Map(),dpr:new Map(),defects:new Map()},SUBS={rfis:[],dpr:[],defects:[]};
  async function load(col){let url=`${S}/lists/${LID[col]}/items?$expand=fields($select=DocId,Payload)&$top=999`;const im=new Map(),dm=new Map();
   while(url){const r=await gx(url);for(const it of r.value){const f=it.fields||{};if(!f.DocId)continue;let d={};try{d=JSON.parse(f.Payload||'{}')}catch{}im.set(f.DocId,it.id);dm.set(f.DocId,d)}url=r['@odata.nextLink']}
   ITEM[col]=im;DATA[col]=dm;emit(col)}
@@ -1503,8 +1723,9 @@ async function spInit(cfg){
  const user={can:async()=>true,id:async()=>me.id||acct.localAccountId,me:async()=>({name:me.displayName||acct.name||''})};
  const dls={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   if(/\.xlsx$/i.test(filename)&&!/template/i.test(filename))put('Exports/'+filename,b,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').then(()=>toast('Saved to SharePoint › '+base+' › Exports')).catch(e=>toast('Download saved; SharePoint copy failed: '+e.message));return{status:'saved'}}};
- let rT=0;const resolve=id=>{if(SPPEND.has(id))return;SPPEND.add(id);gx(`${S}/drive/items/${id.slice(3)}?$select=id,@microsoft.graph.downloadUrl`).then(r=>{SPURL.set(id,r['@microsoft.graph.downloadUrl']);clearTimeout(rT);rT=setTimeout(()=>{refresh();if(ED){renderPts();renderG()}if(DE)renderDph()},150)}).catch(()=>{}).finally(()=>SPPEND.delete(id))};
- return{db,assets,user,dls,resolve,site,signOut:()=>app.logoutRedirect({account:acct}),webUrl:site.webUrl}}
+ let rT=0;const resolve=id=>{if(SPPEND.has(id))return;SPPEND.add(id);gx(`${S}/drive/items/${id.slice(3)}?$select=id,@microsoft.graph.downloadUrl`).then(r=>{SPURL.set(id,r['@microsoft.graph.downloadUrl']);clearTimeout(rT);rT=setTimeout(()=>{refresh();if(ED){renderPts();renderG()}if(DE)renderDph();if(FE&&$('#defM').classList.contains('on'))renderDefPh()},150)}).catch(()=>{}).finally(()=>SPPEND.delete(id))};
+ const photoBlob=async id=>{const t=await token();const r=await fetch(`${G}${S}/drive/items/${id.slice(3)}/content`,{headers:{Authorization:'Bearer '+t}});if(!r.ok)throw new Error('photo '+r.status);return r.blob()};
+ return{db,assets,user,dls,resolve,photoBlob,site,signOut:()=>app.logoutRedirect({account:acct}),webUrl:site.webUrl}}
 /* ---------- sign-in gate (Microsoft only) + install as an app ---------- */
 $('#gbg').setAttribute('viewBox',`${SB.x-30} ${SB.y-30} ${SB.w+60} ${SB.h+60}`);$('#gbg').innerHTML=`<path class="gs1" d="${ring(GEO.site)}"/><path class="gr" fill-rule="evenodd" d="${GEO.roads.map(r=>ring(r.o)+r.h.map(ring).join('')).join('')}"/>`+[120,198,356,7,3,378].map((p,i)=>{const g=GP[p];return g?`<circle class="${i>3?'y':''}" cx="${g[0]+g[2]/2}" cy="${g[1]+g[3]/2}" r="9" style="animation-delay:${i*.35}s"/>`:''}).join('');
 const MSL='<svg class="msl" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>';
@@ -1526,7 +1747,19 @@ function installHTML(){if(window.claude||!window.AKQ_CONFIG||isStandalone())retu
 function renderInstall(){for(const el of [$('#ginst'),$('#spInst')])if(el)el.innerHTML=installHTML()}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-inst],[data-ios]');if(!b)return;if('inst' in b.dataset&&dInst){dInst.prompt();try{await dInst.userChoice}catch{}dInst=null;renderInstall()}else if('ios' in b.dataset){$('#iosHow').hidden=false}});
 $('#iosClose').onclick=()=>$('#iosHow').hidden=true;
-if(!window.claude&&window.AKQ_CONFIG&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* updates: the installed app checks for a newer index.html whenever it is opened or comes back to the front, and every 10 minutes.
+   A new version loads by itself when nothing is open; if a form is open it waits and offers a banner instead. */
+const BUILD=document.querySelector('meta[name=akq-build]')?.content||'';let updReady=false;
+const swOK=!window.claude&&window.AKQ_CONFIG&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost');
+if(swOK)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+const appIdle=()=>!document.querySelector('.drawer.on,.modal.on,#insp.on')&&!busy;
+function reloadNow(){try{const t=+sessionStorage.getItem('akq-rl')||0;if(Date.now()-t<60000)return;sessionStorage.setItem('akq-rl',Date.now())}catch(e){}location.reload()}
+function updateFound(){if(!updReady){updReady=true;navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}
+ if(appIdle()||document.documentElement.classList.contains('locked'))return reloadNow();
+ const b=$('#banner');b.hidden=false;b.innerHTML='A new version of the app is ready. <button class="btn sm pri" type="button">Update now</button>';b.querySelector('button').onclick=reloadNow}
+async function checkUpdate(){if(!swOK||!BUILD||!navigator.onLine)return;try{const r=await fetch('index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/name="akq-build" content="([^"]+)"/);if(m&&m[1]!==BUILD)updateFound()}catch(e){}}
+if(swOK){setTimeout(checkUpdate,1500);setInterval(()=>{if(!document.hidden)checkUpdate()},600000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(updReady&&appIdle())reloadNow();else checkUpdate()}});addEventListener('focus',()=>{if(updReady&&appIdle())reloadNow()})}
 renderInstall();
 /* ---------- shell ---------- */
 
@@ -1545,11 +1778,11 @@ function closeAll(){const opened=$$('.drawer.on,.modal.on'),had=opened.length,ip
  exitSheets(list,()=>{opened.forEach(x=>x.classList.remove('on'));if(shut){$('#insp').classList.remove('on');M3?.pause();if(ip&&!had){sel=null;paint()}}})}
 $$('[data-close]').forEach(b=>b.onclick=closeAll);$('#scrim').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lpop').hidden||!$('#fabm').hidden){$('#lpop').hidden=true;closeFab()}else closeAll()}});
 $('#bRfi').onclick=()=>openRFI(null,sel);$('#bDpr').onclick=()=>openDPR(null,sel?String(sel):'');$('#navImport').onclick=openImport;
-const VIEWS=['map','register','dpr','insights'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.nav[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='insights')renderIns();if(v==='register')renderReg();if(v==='dpr')renderDpr();world.classList.toggle('dim',v!=='map'&&!isM());$$('.segtab [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(isM()&&v!=='map'&&SH.det!=='full'&&location.hash.slice(1)===v)setDetent('full');if(v==='map'){if(mode==='3d')S3?.start();else requestAnimationFrame(fit)}else{S3?.pause();hideTip()}}
+const VIEWS=['map','register','dpr','defects','insights'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.nav[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='insights')renderIns();if(v==='register')renderReg();if(v==='dpr')renderDpr();if(v==='defects')renderDef();world.classList.toggle('dim',v!=='map'&&!isM());$$('.segtab [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(isM()&&v!=='map'&&SH.det!=='full'&&location.hash.slice(1)===v)setDetent('full');if(v==='map'){if(mode==='3d')S3?.start();else requestAnimationFrame(fit)}else{S3?.pause();hideTip()}}
 $$('.nav[data-v],.segtab [data-v]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v==='map'?'':b.dataset.v;if(b.dataset.v==='map')route();if(isM())$('.sbody').scrollTop=0});addEventListener('hashchange',route);
-function applyWrite(){$('#bRfi').hidden=$('#bDpr').hidden=$('#navImport').hidden=$('#fab').hidden=!canWrite;renderVilla()}
-let raf=0;function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{compute();paint();legend();renderVilla();fillLists();const v=location.hash.slice(1);if(v==='register')renderReg();else if(v==='dpr')renderDpr();else if(v==='insights')renderIns();if(tipP)tip.innerHTML=tipHTML(V[tipP]);renderInsp()})}
+function applyWrite(){$('#bRfi').hidden=$('#bDpr').hidden=$('#bDef').hidden=$('#bDefImp').hidden=$('#navImport').hidden=$('#fab').hidden=!canWrite;renderVilla()}
+let raf=0;function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{compute();paint();legend();renderVilla();fillLists();const v=location.hash.slice(1);if(v==='register')renderReg();else if(v==='dpr')renderDpr();else if(v==='defects')renderDef();else if(v==='insights')renderIns();if(tipP)tip.innerHTML=tipHTML(V[tipP]);renderInsp()})}
 compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requestAnimationFrame(fit);
 (async()=>{const tmr=setTimeout(()=>banner('Still connecting to the shared QC records… the map will light up as soon as they load.'),10000);
  const CFG=window.AKQ_CONFIG;const inClaude=!!window.claude?.use;
@@ -1566,7 +1799,7 @@ compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requ
  if(user){const c=await user.can('data.write').catch(()=>null);if(c===false){canWrite=false;applyWrite()}Promise.resolve(user.me?.()).then(me=>{const n=me?.name||'';if(n){$('#whoN').textContent=n;$('#whoAv').textContent=initials(n)}}).catch(()=>{})}
  let got={r:0,d:0};const ok=()=>{if(got.r&&got.d){clearTimeout(tmr);banner('')}};
  const sub=(col,map,k)=>db.collection(col).onSnapshot(s=>{map.clear();s.docs.forEach(d=>map.set(d.id,{...d.data(),_id:d.id}));syncData();if(!s.metadata.fromCache){got[k]=1;ok()}refresh()},e=>{clearTimeout(tmr);banner('Live updates stopped ('+(e?.code||'error')+'). Reload the page to reconnect.')});
- sub('rfis',REAL.r,'r');sub('dpr',REAL.d,'d')})();
+ sub('rfis',REAL.r,'r');sub('dpr',REAL.d,'d');sub('defects',REAL.f,'f')})();
 }
 </script>
 </body></html>

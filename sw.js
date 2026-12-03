@@ -1,8 +1,8 @@
 /* AK Quality service worker: makes the app installable and opens instantly.
-   App files: network first (so updates arrive), cached copy when offline.
+   App files: network first, revalidated every time (so updates arrive), cached copy when offline.
    Libraries and fonts from CDNs: cached after first use.
    Microsoft sign-in, Graph and SharePoint are never cached. */
-const V = 'akq-v3';
+const V = 'akq-v4';
 const SHELL = ['./', './index.html', './checklists.js', './msal-browser.min.js', './config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
@@ -18,7 +18,8 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (/(^|\.)(graph\.microsoft\.com|login\.microsoftonline\.com|login\.live\.com|sharepoint\.com|sharepointonline\.com)$/.test(u.hostname)) return;
   if (u.origin === self.location.origin) {
-    e.respondWith(fetch(req).then(r => {
+    // always ask the server (bypass the browser's 10-minute GitHub Pages cache) so a new version arrives on the next open
+    e.respondWith(fetch(u.href, { cache: 'no-cache', credentials: 'same-origin' }).then(r => {
       if (r.ok) { const c = r.clone(); caches.open(V).then(x => x.put(req, c)); }
       return r;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html'))));
