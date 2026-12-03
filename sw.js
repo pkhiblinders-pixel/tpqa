@@ -2,7 +2,7 @@
    App files: network first (so updates arrive), cached copy when offline.
    Libraries and fonts from CDNs: cached after first use.
    Microsoft sign-in, Graph and SharePoint are never cached. */
-const V = 'akq-v2';
+const V = 'akq-v3';
 const SHELL = ['./', './index.html', './checklists.js', './msal-browser.min.js', './config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
