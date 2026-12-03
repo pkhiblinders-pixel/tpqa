@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-03.4">
+<meta name="akq-build" content="2026-12-03.7">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -601,7 +601,7 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
 /* text that sat on cream pills */
 :root[data-theme=light] :is(.btn.pri,.nav[aria-current=page],.lp[aria-pressed=true],.av,.ib3:not(.sm),.fab,.ioshow .n,.lpop .lp[aria-pressed=true],.top .btn.pri){color:#fffaf3}
 :root[data-theme=light] .btn:not(.pri):not(.red){background:rgba(90,55,25,.05)}
-:root[data-theme=light] :is(.f input,.f select,.f textarea,.pt input,.pt select,.cl input,.cl select,.bar input[type=search],.bar select,.seg3 button){background:#fff;color:var(--ink)}
+:root[data-theme=light] :is(.f input,.f select,.f textarea,.pt input,.pt select,.cl input,.cl select,.bar input[type=search],.bar select,.seg3 button:not([aria-pressed=true])){background:#fff;color:var(--ink)}
 :root[data-theme=light] .tag.f{color:#8a5d00}
 /* map */
 :root[data-theme=light] #world{background:radial-gradient(120% 90% at 45% 35%,#fbf5ec,#efe3d3 55%,#e4d3be)}
@@ -738,6 +738,95 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
 :root[data-theme=light] .selmode tbody tr.on{background:rgba(192,96,26,.1)}
 :root[data-theme=light] :is(.snack,.selbar){background:rgba(255,252,247,.95)}
 @media(max-width:900px){#confM{height:auto!important;max-height:80vh;top:auto!important}}
+
+.clg{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:16px 0 6px;padding:0 2px 6px;border-bottom:1px solid var(--line);font-size:13px}
+.clg:first-child{margin-top:4px}.clg b{font:600 13.5px var(--fu)}.clg span{font:500 11px var(--fm);color:var(--mute);white-space:nowrap}.clg em{font-style:normal;color:var(--red)}
+.cl .clph{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.cl .clph .addph{display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.cl.nc .clph .addph{border-color:rgba(255,90,60,.55);color:var(--red)}
+
+.cl .clph{grid-column:1/-1}
+@media(max-width:700px){.cl{grid-template-columns:minmax(0,1fr) 34px}.cl .clt{grid-column:1/-1}.cl .seg3{grid-column:1}.cl .seg3 button{flex:1}.cl .seg3{display:flex}}
+
+/* ===== progress ===== */
+.mseg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(30,20,13,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--edge);gap:2px}
+.mseg button{height:30px;padding:0 13px;border-radius:999px;border:0;background:none;color:var(--mute);font:600 13px var(--fu);cursor:pointer}
+.mseg [aria-pressed=true]{background:var(--cream);color:var(--onc)}
+.p.pm{stroke:rgba(20,12,6,.35);stroke-width:.5;transition:fill .25s,opacity .2s}.p.pm.prio{stroke:#fff;stroke-width:1.3}
+body.pmode #pins,body.pmode #glows{display:none}
+.pgcol{display:flex;flex-direction:column;gap:12px}
+@media(min-width:901px){.pgcol{position:fixed;right:16px;top:76px;bottom:16px;width:420px;overflow:auto;z-index:12;scrollbar-width:none;padding-bottom:8px}
+ body.pv-progress .layers,body.pv-progress .zoom2{right:452px}body.pv-progress .chiprow{max-width:calc(100vw - 560px)}}
+@media(min-width:901px) and (max-width:1180px){.pgcol{width:360px}body.pv-progress .layers,body.pv-progress .zoom2{right:392px}}
+.pgcol .card2{display:block;width:auto}
+.pgh{font:500 16px var(--fd);letter-spacing:-.01em;margin:0 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pgh .note{font:400 12px var(--fu)}
+.pgtop{display:flex;align-items:center;gap:8px}.pgtop .sp{flex:1}
+.pgsel{display:flex;flex-direction:column;gap:4px;margin:10px 0 14px}.pgsel span{font:500 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pgsel select{height:42px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font:500 15px var(--fu);padding:0 12px}
+.pgk{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.pgring{--p:0;flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--track) 0);position:relative}
+.pgring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--glass2)}
+.pgring b{position:relative;font:300 34px/1 var(--fd);letter-spacing:-.03em}.pgring small{font-size:15px;color:var(--mute);margin-left:1px}
+.pgks{display:flex;flex-direction:column;gap:9px;min-width:0}.pgks div{display:flex;align-items:baseline;gap:8px}.pgks b{font:500 20px var(--fd);min-width:42px}.pgks b.up{color:var(--grn)}.pgks span{font-size:12.5px;color:var(--mute);line-height:1.35}
+.sbar{display:flex;height:9px;border-radius:5px;overflow:hidden;gap:1.5px;background:var(--track)}.sbar i{display:block;min-width:2px}
+.pgfil{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;font-size:13.5px;position:sticky;top:0;z-index:2}.pgfil span{flex:1}
+.pgcol3{display:flex}.pgcol3 button{flex:1}
+.ramp{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px;font:500 10.5px var(--fm);color:var(--mute)}.ramp i{grid-column:1/-1;height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(96,66,45),rgb(170,98,52) 20%,rgb(214,138,58) 40%,rgb(228,178,62) 55%,rgb(150,192,88) 70%,rgb(72,170,120) 85%,rgb(40,150,165));margin-bottom:4px}.ramp span:nth-child(3){text-align:center}.ramp span:nth-child(4){text-align:right}
+.inclg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px}.inclg span{display:inline-flex;align-items:center;gap:6px}.inclg i{width:10px;height:10px;border-radius:3px}
+.incl{display:flex;flex-direction:column;gap:8px}
+.incr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"d n a" "b b b";align-items:center;gap:6px 10px;padding:11px 12px;border-radius:16px;border:1px solid var(--line);background:var(--track);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.incr .dot{grid-area:d;width:11px;height:11px}.incr .in{grid-area:n;display:flex;flex-direction:column;min-width:0}.incr .in b{font:600 14px var(--fu)}.incr .in span{font-size:12px;color:var(--mute)}
+.incr .ia{grid-area:a;font:400 24px var(--fd);letter-spacing:-.02em}.incr .ia small{font-size:12px;color:var(--mute)}.incr .sbar{grid-area:b;height:7px}
+.incr[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px rgba(240,164,90,.35)}
+.actchips{display:flex;flex-wrap:wrap;gap:7px}
+.chip2{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--track);color:var(--ink);font:500 13px var(--fu);cursor:pointer}
+.chip2 b{font:600 12px var(--fm)}.chip2 .nx{font:500 10.5px var(--fm);color:var(--mute)}.chip2[aria-pressed=true]{background:var(--cream);color:var(--onc);border-color:transparent}.chip2[aria-pressed=true] .nx{color:inherit;opacity:.7}
+.pgnx{margin-top:10px;font-size:13px;display:inline-flex;align-items:center;gap:8px}.pgnx input{width:16px;height:16px;accent-color:var(--acc)}
+.stl{display:flex;flex-direction:column;gap:2px}
+.str{display:grid;grid-template-columns:12px 1fr auto;grid-template-areas:"i n c" ". w w";gap:3px 10px;align-items:center;padding:8px 6px;border:0;border-radius:12px;background:none;color:var(--ink);font:500 13.5px var(--fu);text-align:left;cursor:pointer}
+.str>i{grid-area:i;width:12px;height:12px;border-radius:4px}.str>span:first-of-type{grid-area:n}.str b{grid-area:c;font:600 13px var(--fm)}.str .sbw{grid-area:w;height:5px;border-radius:3px;background:var(--track);overflow:hidden}.str .sbw span{display:block;height:100%}
+.str:hover{background:var(--track)}.str[aria-pressed=false]{opacity:.4}
+.sim{display:flex;flex-direction:column;gap:8px}
+.simr{display:flex;gap:6px;align-items:flex-start}.simb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--track);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.simr.on .simb{border-color:var(--acc);box-shadow:0 0 0 2px rgba(240,164,90,.35)}
+.simt{display:flex;align-items:center;gap:8px}.simt i{flex:none;width:10px;height:10px;border-radius:3px}.simt b{font:600 13.5px/1.3 var(--fu)}
+.simn{font:500 11px var(--fm);color:var(--mute)}.simn em{font-style:normal;color:var(--acc)}.simv{font-size:12px;color:var(--mute);line-height:1.45}.simno{font-size:11.5px;color:var(--amb);line-height:1.4}
+.ib2.sm{width:34px;height:34px;flex:none}
+#pgQ{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);padding:0 12px;font:15px var(--fu);margin-bottom:8px}
+.pvl{display:flex;flex-direction:column}
+.pvr{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pvr:hover{background:var(--track)}.pvn{font:500 18px var(--fd);text-align:center}.pvm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pvt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}.pvt i{width:9px;height:9px;border-radius:3px;flex:none}.pvt .tag{font-size:9.5px;padding:1px 6px}
+.pvs{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvp{display:flex;flex-direction:column;align-items:flex-end}.pvp b{font:500 15px var(--fd)}.pvp small{font:600 10.5px var(--fm)}.up{color:var(--grn)}.down{color:var(--red)}
+.pgempty h3{font:400 24px var(--fd);letter-spacing:-.02em;margin:6px 0 8px}.pgempty p{line-height:1.55;margin:0 0 14px}
+/* hover card */
+.pt1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pv{font:400 15px var(--fu)}.pv b{font:500 19px var(--fd)}.pinc{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:600 10.5px var(--fm);letter-spacing:.04em;color:var(--mute)}.pinc i{width:9px;height:9px;border-radius:50%}
+.pt2{display:flex;align-items:center;gap:12px;margin:8px 0 6px}.pp{font:300 36px/1 var(--fd);letter-spacing:-.03em}.pp small{font-size:15px;color:var(--mute)}.pbar2{flex:1;height:8px;border-radius:4px;background:var(--track);overflow:hidden}.pbar2 i{display:block;height:100%;border-radius:4px}
+.pt3{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.stc{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 7px;border-radius:999px;font:600 11.5px var(--fu);background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}.stc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.acc{padding:2px 8px;border-radius:999px;font:500 11px var(--fu);background:var(--track);color:var(--ink)}
+.pread{margin:0 0 6px;font-size:13px;line-height:1.45}.praw{margin:0 0 6px;font:500 12px/1.4 var(--fm);color:var(--ink);opacity:.85}.praw span{display:block;font:500 9.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.pdelta{margin:0 0 6px;font-size:12.5px;color:var(--mute)}.pdelta.up{color:var(--grn)}.pdelta.down{color:var(--red)}
+.pgst{cursor:pointer;border:1px solid var(--line);background:var(--track);color:var(--ink);font:inherit}
+.pvars{display:flex;flex-wrap:wrap;gap:6px}.pvar{font:500 12px var(--fm);padding:4px 9px;border-radius:8px;background:var(--track)}
+.pvread{margin:8px 0 12px;font-size:13.5px;line-height:1.5}.pvh{font:600 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+.pvhist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}.pvhist li{display:grid;grid-template-columns:90px 44px 1fr;gap:8px}.pvhist span:last-child{color:var(--mute);font:12px var(--fm)}
+:root[data-theme=light] .mseg{background:rgba(255,252,247,.85)}
+:root[data-theme=light] :is(.pgsel select,#pgQ){background:#fff}
+:root[data-theme=light] .p.pm{stroke:rgba(60,35,15,.3)}
+@media(max-width:900px){.pgring{width:90px;height:90px}.pgring b{font-size:28px}.mseg button{height:28px;padding:0 11px;font-size:12.5px}}
+
+.pleg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;padding:3px;border-radius:18px;background:rgba(30,20,13,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--edge)}
+.pleg button{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 12px var(--fu);cursor:pointer;white-space:nowrap}
+.pleg button b{font:500 10.5px var(--fm);color:var(--mute)}.pleg i{width:9px;height:9px;border-radius:3px}.pleg i.nd{border:1.5px solid var(--mute);border-radius:50%}
+.pleg button[aria-pressed=false]{opacity:.38}.pleg button:hover{background:var(--track)}
+:root[data-theme=light] .pleg{background:rgba(255,252,247,.85)}
+.pgcol3 [aria-pressed=true]{background:var(--cream)!important;color:var(--onc)!important}
+.palt{display:block;margin:4px 0 6px;font-size:12px;line-height:1.4;color:var(--amb)}
+@media(max-width:900px){.pleg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}}
+.mseg,.pleg button,.mseg button{flex:none}.pleg{flex:0 1 auto;min-width:0}
+@media(max-width:900px){.chiprow:has(.pleg){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pleg{flex:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -778,6 +867,7 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
  <button class="nav" data-v="register" aria-label="RFI register" title="RFI register"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button>
  <button class="nav" data-v="dpr" aria-label="DPR log" title="DPR log"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
  <button class="nav" data-v="defects" aria-label="Defects" title="Defects"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg></button>
+ <button class="nav" data-v="progress" aria-label="Progress" title="Progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
  <button class="nav" data-v="insights" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg></button>
  <i class="navsep"></i>
  <button class="nav" id="navImport" aria-label="Import RFI Excel" title="Import RFI Excel"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button>
@@ -790,7 +880,7 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
 <div class="fabm glass" id="fabm" hidden><button data-a="rfi"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/></svg>Raise RFI</button><button data-a="dpr"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>DPR update</button><button data-a="def"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg>Log defect</button><button data-a="imp"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Import RFI Excel</button></div>
 <div class="demo glass" id="demoBar" hidden><span class="dl">Sample data preview — nothing here is saved.</span><span class="ds">Sample data</span><button class="btn sm pri" id="demoOff">Exit preview</button></div>
 <main>
-<div class="shead"><span class="grab" aria-hidden="true"></span><nav class="segtab" aria-label="Sections"><button data-v="map" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Overview</span></button><button data-v="register"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg><span>RFIs</span></button><button data-v="dpr"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>DPR</span></button><button data-v="defects"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg><span>Defects</span></button><button data-v="insights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 4.5"/></svg><span>Insights</span></button></nav></div>
+<div class="shead"><span class="grab" aria-hidden="true"></span><nav class="segtab" aria-label="Sections"><button data-v="map" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Overview</span></button><button data-v="register"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg><span>RFIs</span></button><button data-v="dpr"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>DPR</span></button><button data-v="defects"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg><span>Defects</span></button><button data-v="progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button><button data-v="insights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 4.5"/></svg><span>Insights</span></button></nav></div>
 <div class="sbody">
 <section class="view on" id="v-map">
  <aside class="rcol" id="rcol"></aside>
@@ -833,6 +923,8 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
  <div class="tbl glass"><table class="stack"><thead><tr><th>Date</th><th>Villa</th><th>Severity</th><th>Defect</th><th>Activity</th><th>Location</th><th>Contractor</th><th>Found by</th><th>Status</th><th>Days</th><th>Photos</th></tr></thead><tbody id="fBody"></tbody></table><div class="cards" id="fCards"></div>
  <button class="btn more" id="fMore" hidden>Show more</button></div>
 </section>
+
+<section class="view" id="v-progress"><aside class="pgcol" id="pgcol"></aside><input type="file" id="pgFile" accept=".xlsx,.xls" hidden></section>
 
 <section class="view" id="v-insights"><div class="ins" id="ins"></div></section>
 </div>
@@ -920,6 +1012,20 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
  <div class="df"><button class="btn" id="defDel" type="button" hidden>Delete</button><span class="sp"></span><span class="note" id="defBusy"></span><button class="btn" data-close type="button">Cancel</button><button class="btn" id="defMore" type="button">Save &amp; add another</button><button class="btn pri" id="defSave" type="button">Save defect</button></div>
 </div>
 
+<div class="modal glass cfm" id="prM" role="dialog" aria-modal="true" aria-labelledby="prT"><div class="dh"><h2 id="prT">How this status is read</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="db"><p class="note" style="margin:0 0 8px">Applies to every villa whose status is written like this:</p><div class="pvars" id="prVars"></div>
+  <p class="note" id="prAuto" style="margin:12px 0"></p>
+  <div class="fg"><label class="f"><span>Stage</span><select id="prStage"></select></label><label class="f"><span>% complete</span><input id="prPct" type="number" min="0" max="100" inputmode="numeric"></label></div>
+  <label class="f" style="margin-top:10px"><span>Read as (optional wording)</span><input id="prLbl"></label></div>
+ <div class="df"><button class="btn" id="prReset" type="button">Use automatic reading</button><span class="sp"></span><button class="btn" data-close type="button">Cancel</button><button class="btn pri" id="prSave" type="button">Save</button></div></div>
+<div class="modal glass cfm" id="pvM" role="dialog" aria-modal="true" aria-labelledby="pvT"><div class="dh"><h2 id="pvT">Villa</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="db"><label class="f"><span>Status on <span id="pvDate"></span>, as written</span><input id="pvSt" list="dlPgSt" autocomplete="off"></label><p class="pvread" id="pvRead"></p>
+  <div class="fg"><label class="f"><span>Incharge</span><input id="pvInc" list="dlInc"></label><label class="f"><span>Remarks</span><input id="pvRm"></label></div>
+  <label class="ck" style="margin-top:10px"><input type="checkbox" id="pvPr"> Priority unit</label>
+  <h4 class="pvh">Earlier reports</h4><ul class="pvhist" id="pvHist"></ul></div>
+ <div class="df"><button class="btn" id="pvOpen" type="button">Open villa</button><span class="sp"></span><button class="btn" data-close type="button">Close</button><button class="btn pri" id="pvSave" type="button">Save</button></div></div>
+<datalist id="dlPgSt"></datalist><datalist id="dlInc"></datalist>
+
 <div class="modal glass" id="dprM" role="dialog" aria-modal="true" aria-labelledby="dprT">
  <div class="dh"><h2 id="dprT">DPR update</h2><button class="x" data-close aria-label="Close">×</button></div>
  <form class="db" id="dprF" autocomplete="off"><div class="fg">
@@ -973,7 +1079,9 @@ const STAGES=['Footing','Plinth','Ground floor','First floor','Second floor','Te
 const QC=window.QC||{groups:[],acts:[]};const ACT={},SUB={};
 for(const a of QC.acts){ACT[a.id]=a;a.subs=a.subs.map(s=>Array.isArray(s)?{id:s[0],name:s[1],method:s[2],code:s[3],tol:s[4],pre:s[5],post:s[6],el:s[7]||a.el}:s);a.subs.forEach(s=>{s.act=a;SUB[s.id]=s})}
 const parseItem=x=>{const h=x[0]==='!';const [t,r]=(h?x.slice(1):x).split('|');return{text:t,ref:r||'',h,res:'',rm:''}};
-const tpl=(sid,ph)=>{const s=SUB[sid];return s?(ph==='Post'?s.post:s.pre).map(parseItem):[]};
+const tpl=(sid,ph)=>{const s=SUB[sid];return s?(ph==='Post'?s.post:s.pre).map(parseItem).map(c=>({...c,sg:s.id})):[]};
+const tplAct=(aid,ph)=>(ACT[aid]?.subs||[]).flatMap(s=>tpl(s.id||s[0],ph));
+const clTpl=(aid,sid,ph)=>sid?tpl(sid,ph):tplAct(aid,ph);
 const GUESS=[[/anti.?termite/,'SUB-02'],[/setting.?out|cent(re|er).?line|site clear|benchmark|grid mark/,'SUB-01'],[/compound.*plaster/,'EXT-05'],[/compound/,'EXT-04'],[/excavat/,'SUB-02'],[/neck col/,'SUB-04'],[/plinth|\bdpc\b|damp.?proof/,'SUB-05'],[/back.?fill|grade slab|sub.?floor/,'SUB-06'],[/footing|\bpcc\b|foundation/,'SUB-03'],
  [/hack|laitance|bonding/,'FIN-01'],[/groove|chas(e|ing)|conduit|chicken mesh/,'FIN-03'],[/wiring|switch|\bdb\b|megger|earthing|\bmcb|electrical/,'FIN-11'],[/underground|hdpe|water main/,'EXT-07'],[/vertical line|stack|rain.?water|\brwp\b/,'EXT-03'],[/terrace|parapet/,'SUP-04'],[/waterproof|ponding|coving|fillet/,'FIN-06'],
  [/sanitary|cp fit|\bwc\b|basin|faucet|commode/,'FIN-15'],[/bore pack|core cut|sleeve|cpvc|upvc pipe|pressure test|plumbing/,'FIN-05'],[/texture/,'EXT-02'],[/(ext(ernal|erior)?\b.*paint)|(paint.*\bext(ernal|erior)?\b)/,'EXT-10'],[/(ext(ernal|erior)?\b.*plaster)|(plaster.*\bext(ernal|erior)?\b)/,'EXT-01'],[/plaster/,'FIN-04'],[/putty/,'FIN-07'],[/paint|emulsion/,'FIN-12'],
@@ -982,8 +1090,8 @@ const guessAct=t=>{t=String(t||'').toLowerCase();if(!t.trim())return null;for(co
 const actOf=r=>ACT[r.actId]||guessAct([r.category,r.activity].join(' '));
 const resNC=x=>/^(nc|not ?ok|nok|non)/i.test(x||'');
 const normRes=x=>resNC(x)?'NC':/^n\/?a$/i.test(x||'')?'N/A':/^ok$/i.test(x||'')?'OK':'';
-function errs(r){if(isClosed(r.status))return[];const o=[];for(const p of r.points||[])if(!p.done)o.push({sev:p.sev==='Major'?'Major':'Minor',text:p.text||'(no text)',photos:p.photos||[],r});for(const c of r.checklist||[])if(resNC(c.res))o.push({sev:'NC',text:c.text,rm:c.rm,ref:c.ref,h:c.h,photos:[],r});return o}
-const REQ=['rfiNo','date','plot','actId','subId','stage','prePost','activity','contractor','raisedBy','dprRaised','status'];
+function errs(r){if(isClosed(r.status))return[];const o=[];for(const p of r.points||[])if(!p.done)o.push({sev:p.sev==='Major'?'Major':'Minor',text:p.text||'(no text)',photos:p.photos||[],r});for(const c of r.checklist||[])if(resNC(c.res))o.push({sev:'NC',text:c.text,rm:c.rm,ref:c.ref,h:c.h,photos:c.photos||[],r});return o}
+const REQ=['rfiNo','date','plot','actId','stage','prePost','activity','contractor','raisedBy','dprRaised','status'];
 const LBL={rfiNo:'RFI ID',date:'Date',plot:'Villa',actId:'Activity',subId:'Sub-stage',stage:'Floor / stage',prePost:'Pre/Post',activity:'Inspected activity',contractor:'Contractor',raisedBy:'Raised by',dprRaised:'DPR raised',status:'Status',closedDate:'Closed date'};
 let db=null,assets=null,user=null,dls=null,canWrite=true;
 const RFIS=new Map(),DPRS=new Map(),DEFS=new Map();
@@ -1058,13 +1166,13 @@ $('#findF').onsubmit=e=>{e.preventDefault();const q=$('#findI').value.trim();if(
  if(/^\d+$/.test(q)){if(V[p]){focusVilla(p);selectVilla(p)}else toast('Villa '+q+' is not on this layout (1–489).');return}
  const r=[...RFIS.values()].find(r=>String(r.rfiNo||'').toLowerCase()===q.toLowerCase())||[...RFIS.values()].find(r=>String(r.rfiNo||'').toLowerCase().includes(q.toLowerCase()));
  if(r)openRFI(r._id);else toast('No villa or RFI matches “'+q+'”.')};
-function paint(){let g='';for(const [p,el] of Object.entries(RE)){const s=V[p].state;el.setAttribute('class','p s-'+s+(sel==p?' sel':'')+(show[s]?'':' dim'));TX[p].setAttribute('class',s==='green'||s==='yellow'?'dk':s==='red'?'wh':'');
+function paint(){document.body.classList.toggle('pmode',PM());if(PM()){paintP();S3?.paint();return}let g='';for(const [p,el] of Object.entries(RE)){const s=V[p].state;el.style.fill='';el.setAttribute('class','p s-'+s+(sel==p?' sel':'')+(show[s]?'':' dim'));TX[p].setAttribute('class',s==='green'||s==='yellow'?'dk':s==='red'?'wh':'');
   if(show[s]&&(s==='red'||s==='yellow')){const [x,y,w,h]=GP[p];g+=`<rect class="gl ${s[0]}" x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" rx="5" filter="url(#fGlow)"/>`}}
  $('#glows').innerHTML=g;S3?.paint()}
 
 /* ---------- pins (alerts) over both views ---------- */
 let PINS=[];const ALERT='<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>';
-function buildPins(){const red=Object.values(V).filter(v=>v.state==='red').map(v=>({v,c:classify(v)})).sort((a,b)=>(b.c.M*100+b.c.nc*10+b.c.m)-(a.c.M*100+a.c.nc*10+a.c.m)).slice(0,5);
+function buildPins(){if(PM()){$('#pins').innerHTML='';PINS=[];return}const red=Object.values(V).filter(v=>v.state==='red').map(v=>({v,c:classify(v)})).sort((a,b)=>(b.c.M*100+b.c.nc*10+b.c.m)-(a.c.M*100+a.c.nc*10+a.c.m)).slice(0,5);
  const yel=Object.values(V).filter(v=>v.state==='yellow').sort((a,b)=>(b.pend[0]?.date||'').localeCompare(a.pend[0]?.date||'')).slice(0,3);
  PINS=[...red.map(({v,c})=>({p:v.p,cls:'r',html:`${ALERT}Villa ${v.p} <i>· ${c.M?c.M+' major':c.nc?c.nc+' NC':c.m?c.m+' minor':'RFI open'}</i>`})),...yel.map(v=>({p:v.p,cls:'y',html:`Villa ${v.p} <i>· DPR to inspect</i>`}))];
  $('#pins').innerHTML=PINS.map((x,i)=>`<button class="pin ${x.cls}" data-i="${i}" data-go="${x.p}"><span class="pl">${x.html}</span><i class="stem"></i><i class="pt"></i></button>`).join('');placePins()}
@@ -1099,7 +1207,7 @@ function buildSite3D(el){const T=THREE,reduce=matchMedia('(prefers-reduced-motio
  const trees=new T.InstancedMesh(treeG,treeM,tp.length);const mx=new T.Matrix4();tp.forEach(([x,y,s],i)=>{mx.compose(new T.Vector3(x-cx,2.4+4*s,y-cz),new T.Quaternion(),new T.Vector3(s,s*1.3,s));trees.setMatrixAt(i,mx)});trees.castShadow=true;scene.add(trees);
  const am=GEO.amen;const amb=new T.Mesh(new T.BoxGeometry(am[2]*.8,9,am[3]*.7),new T.MeshLambertMaterial({color:0xc9b08e}));amb.position.set(am[0]+am[2]/2-cx,6.5,am[1]+am[3]/2-cz);amb.castShadow=amb.receiveShadow=true;scene.add(amb);
  // villas
- const M={none:new T.MeshLambertMaterial({color:0xe2cfb2}),green:new T.MeshLambertMaterial({color:0x9fd08a}),yellow:new T.MeshLambertMaterial({color:0xffc94a,emissive:0xffa000,emissiveIntensity:.4}),red:new T.MeshLambertMaterial({color:0xff5a3c,emissive:0xff2a00,emissiveIntensity:.6}),dim:new T.MeshLambertMaterial({color:0x6b4a32,transparent:true,opacity:.35})};
+ const PMAT={};const M={none:new T.MeshLambertMaterial({color:0xe2cfb2}),green:new T.MeshLambertMaterial({color:0x9fd08a}),yellow:new T.MeshLambertMaterial({color:0xffc94a,emissive:0xffa000,emissiveIntensity:.4}),red:new T.MeshLambertMaterial({color:0xff5a3c,emissive:0xff2a00,emissiveIntensity:.6}),dim:new T.MeshLambertMaterial({color:0x6b4a32,transparent:true,opacity:.35})};
  const roof=new T.MeshLambertMaterial({color:0x8d6a4c}),pad=new T.MeshLambertMaterial({color:0xa3784f});
  const B={},picks=[];const padG=new T.BoxGeometry(1,1,1);
  for(const [k,[x,y,w,h]] of Object.entries(GP)){const px=x+w/2-cx,pz=y+h/2-cz;const pd=new T.Mesh(padG,pad);pd.scale.set(w,1,h);pd.position.set(px,2.3,pz);pd.receiveShadow=true;scene.add(pd);
@@ -1129,7 +1237,7 @@ function buildSite3D(el){const T=THREE,reduce=matchMedia('(prefers-reduced-motio
   labels(on){if(on&&!labels)makeLabels();if(labels)labels.visible=on},
   theme(d){const L=d==='light',c=(m,v)=>m.color.setHex(v);scene.fog.color.setHex(L?0xeee2d2:0x2a190e);c(TH3.ground,L?0xe8dccb:0x3b2516);c(TH3.site,L?0xf2e6d6:0x8a5a31);TH3.parks.forEach(m=>c(m,L?0xc3cf92:0x5f6230));TH3.roads.forEach(m=>c(m,L?0xfffcf7:0x2a1a10));hemi.groundColor.setHex(L?0xcbb59a:0x3a2414);hemi.intensity=L?.85:.7;if(typeof treeM!=='undefined')treeM.color.setHex(L?0x8fa45a:0x6f7a35)},
   project(p){const g=GP[p];const v=new T.Vector3(g[0]+g[2]/2-cx,16,g[1]+g[3]/2-cz).project(cam);if(v.z>1)return null;const r=el.getBoundingClientRect();return{x:(v.x+1)/2*r.width,y:(1-v.y)/2*r.height}},
-  paint(){halos.forEach(h=>scene.remove(h));halos.length=0;for(const [k,b] of Object.entries(B)){const s=V[k].state;b.material=show[s]?M[s]:M.dim;
+  paint(){halos.forEach(h=>scene.remove(h));halos.length=0;const pm=PM();for(const [k,b] of Object.entries(B)){if(pm){const f=pFill(k);b.material=f&&pMatch(k)?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.dim;continue}const s=V[k].state;b.material=show[s]?M[s]:M.dim;
    if(show[s]&&(s==='red'||s==='yellow')){const h=new T.Mesh(haloG,haloM[s]);h.rotation.x=-Math.PI/2;h.position.set(b.position.x,2.9,b.position.z);h.userData.ph=Math.random();scene.add(h);halos.push(h)}}
    if(sel&&B[sel]){selRing.visible=true;selRing.position.set(B[sel].position.x,3,B[sel].position.z)}else selRing.visible=false}}}
 
@@ -1143,7 +1251,7 @@ function classify(v){const cats={};let M=0,m=0,nc=0;const kp=[];let photo=null;
  if(!photo)for(const d of v.pend)if(d.photos?.length){photo=d.photos[0];break}
  kp.sort((a,b)=>RANK[a.sev]-RANK[b.sev]);return{cats,M,m,nc,kp,photo}}
 const clsTable=c=>{const e=Object.values(c.cats);return e.length?`<div class="cls"><span class="h">Activity</span><span class="h">Maj</span><span class="h">Min</span><span class="h">NC</span>${e.map(x=>`<span>${esc(x.name)}</span><span>${x.M}</span><span>${x.m}</span><span>${x.nc}</span>`).join('')}</div>`:''};
-function tipHTML(v){const c=classify(v);const o=v.rfis.filter(r=>!isClosed(r.status));
+function tipHTML(v){if(PM())return pTipHTML(v.p);const c=classify(v);const o=v.rfis.filter(r=>!isClosed(r.status));
  let h=`<h4>Villa ${v.p}<span class="st"><i class="dot d-${v.state}"></i>${stName[v.state]}</span></h4><div class="note">${v.rfis.length} RFI${v.rfis.length==1?'':'s'} · ${o.length} open${v.defs.length?` · ${v.openD} open defect${v.openD==1?'':'s'}`:''} · ${c.M} major · ${c.m} minor · ${c.nc} checklist NC</div>`+clsTable(c);
  if(c.kp.length)h+=`<ul class="kpl">${c.kp.slice(0,3).map(p=>`<li><span class="sev ${p.sev}">${p.sev}</span><span>${esc(p.text)}</span></li>`).join('')}</ul>`;
  else if(o.length)h+=`<ul class="kpl">${o.slice(0,2).map(r=>`<li><span class="sev Major" style="background:var(--mute)">${esc(r.rfiNo||'RFI')}</span><span>${esc(r.activity||r.category||'Details pending')}</span></li>`).join('')}</ul>`;
@@ -1162,8 +1270,8 @@ const addDays=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);retu
 const weekStart=s=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
 const shortD=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 function legend(){const c={red:0,yellow:0,green:0,none:0};for(const v of Object.values(V))c[v.state]++;
- $('#legend').innerHTML=['red','yellow','green','none'].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${!!show[s]}"><i class="dot d-${s}"></i>${stName[s]} <b>· ${c[s]}</b></button>`).join('');renderDash()}
-$('#legend').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;const only=Object.keys(show).every(k=>k===s?show[k]:!show[k]);
+ $('#legend').innerHTML=modeSeg()+(PM()?pLegend():['red','yellow','green','none'].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${!!show[s]}"><i class="dot d-${s}"></i>${stName[s]} <b>· ${c[s]}</b></button>`).join(''));renderDash()}
+$('#legend').onclick=e=>{const mm=e.target.closest('[data-mm]');if(mm){setMapMode(mm.dataset.mm);return}const ps=e.target.closest('[data-ps]');if(ps){const k=ps.dataset.ps,only=Object.keys(PSHOW).every(x=>x===k?PSHOW[x]:!PSHOW[x]);for(const x in PSHOW)PSHOW[x]=only?1:x===k?1:0;paint();legend();if(location.hash==='#progress')renderProg();return}const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;const only=Object.keys(show).every(k=>k===s?show[k]:!show[k]);
  if(only)for(const k in show)show[k]=1;else if(e.shiftKey)show[s]=show[s]?0:1;else for(const k in show)show[k]=k===s?1:0;legend();paint();buildPins()};
 function spark(vals,W2=150,H2=56,fill=true){const mx=Math.max(1,...vals),n=vals.length;const pts=vals.map((v,i)=>[i/(n-1||1)*W2,H2-4-(v/mx)*(H2-12)]);const d='M'+pts.map(p=>p.map(x=>x.toFixed(1)).join(',')).join('L');const l=pts[pts.length-1];
  return`<svg viewBox="0 0 ${W2} ${H2}" preserveAspectRatio="none" style="height:${H2}px"><defs><linearGradient id="sg${W2}${H2}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a45a" stop-opacity=".45"/><stop offset="1" stop-color="#f0a45a" stop-opacity="0"/></linearGradient></defs>${fill?`<path d="${d}L${W2},${H2}L0,${H2}Z" fill="url(#sg${W2}${H2})"/>`:''}<path d="${d}" fill="none" style="stroke:var(--spark)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="3.5" style="fill:var(--ink)"/></svg>`}
@@ -1216,7 +1324,7 @@ $('#bot').onclick=e=>{if(e.target.closest('#hideBot')){botMin=true;$('#bot').cla
 $('#showBot').onclick=()=>{botMin=false;$('#bot').classList.remove('min');if(mode==='2d')fit()};
 
 /* ---------- sample data preview (in memory only) ---------- */
-let DEMO=false;const REAL={r:new Map(),d:new Map(),f:new Map()};
+let DEMO=false;const REAL={r:new Map(),d:new Map(),f:new Map(),pg:new Map(),pm:new Map()};
 function demoData(){let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
  const cons=['Sri Sai Constructions','Vijaya Builders','Lakshmi Infra','Om Shakti Works'],eng=['Ravi Kumar','Anil Reddy','Suresh Babu','Priya Nair','Kiran Rao'],ins=['Bhaaje QC · Harish','Bhaaje QC · Meena'];
  const acts=['SUP-02','SUP-01','FIN-02','FIN-03','FIN-04','FIN-05','FIN-06','FIN-08','SUB-03','SUB-05','FIN-10','EXT-01'];const R=new Map(),D=new Map();const td=today();
@@ -1227,13 +1335,17 @@ function demoData(){let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/214
  for(let i=0;i<10;i++){const p=1+Math.floor(rnd()*N),date=addDays(td,-Math.floor(rnd()*3));const id='d-DEMO-'+i;D.set(id,{_id:id,date,plots:[p,p+1].filter(x=>x<=N),category:pick(['Blockwork / masonry','Beams & slab','Internal plastering']),activity:pick(['GF blockwork 60%','FF slab shuttering done','Internal plaster bedroom 1']),engineer:pick(eng),progress:Math.floor(rnd()*90)+10,photos:[],createdAt:date+'T08:00:00Z'})}
  const F=new Map(),dtx=['Hollow sound at 3 floor tiles near door','Paint patch and brush marks on living room wall','Gap between door frame and wall, 6 mm','Skirting tile lipping 2 mm','Water stagnation on terrace near outlet','Window sash not closing fully','Switch board not in level','Grout missing at shower wall joints','Plaster crack above lintel, bedroom 2','Sealant missing around WC base'],fl=['GF','FF','Terrace','External'],ar=['Living','Master bedroom','Kitchen','Bedroom 2','Toilet 1','Balcony'],da=['FIN-02','FIN-03','FIN-04','FIN-05','FIN-06','FIN-08','EXT-01'];
  for(let i=0;i<26;i++){const date=addDays(td,-Math.floor(rnd()*40)),st=rnd()<.5?'Open':rnd()<.5?'Rectified':'Verified';const id='f-DEMO-'+i;F.set(id,{_id:id,plot:1+Math.floor(rnd()*N),date,actId:ACT[pick(da)]?.id||'',sev:rnd()<.3?'Major':'Minor',desc:pick(dtx),floor:pick(fl),area:pick(ar),contractor:pick(cons),raisedBy:pick(eng),status:st,closedDate:st==='Verified'?addDays(date,2+Math.floor(rnd()*6)):'',remarks:'',photos:[],createdAt:date+'T11:00:00Z'})}
- return{R,D,F}}
-function syncData(){RFIS.clear();DPRS.clear();DEFS.clear();const S=DEMO||{R:REAL.r,D:REAL.d,F:REAL.f};S.R.forEach((v,k)=>RFIS.set(k,v));S.D.forEach((v,k)=>DPRS.set(k,v));(S.F||new Map()).forEach((v,k)=>DEFS.set(k,v))}
+ // progress: two monthly reports written the way site engineers write them
+ const PH=['PLINTH BEAM','FLOOR PCC COMPLETED','GF SLAB','GF SLAB/GF BRICKWORK','FF SLAB','FF SLAB/GF BRICKWORK','FF SLAB/FF BRICK WORK','SF SLAB/GF BRICKWORK','STRUCTURE COMPLETED','HR SLAB/GF BRICKWORK','HD SLAB/FF BRICK WORK','SF SLAB & GF,FF Brick Work Completed','HR.SLAB/ HEAD ROOM BRICK WORK','BRICKWORK COMPLETED','Brick Work Completed','INTERNAL PLASTERING','INT.PLSTERING COMPLETED','EXT&INT PLATESRING COMPLETED','INT/EXT pastering completed','TILES WORK PROCESS','PAINTING IN PROGRESS','INT/EXT PAINTING IN PROGRESS','FINAL WORKS IN PROGRESS'];
+ const P=new Map(),mk=(date,shift)=>{const rows=[];for(let p=1;p<=N;p++){const base=p<=252?17-p/252*9:p<=416?9-(p-252)/164*6:12-(p-416)/73*7;let k=Math.round(base+(rnd()-.5)*5-shift);k=Math.max(0,Math.min(PH.length-1,k));rows.push([p,Math.round(160+rnd()*140),rnd()<.5?'EAST':'WEST',PH[k],p<=252?'ANJANEYULU':p<=416?'SREEDHAR':'ANVESH','',p%21===0?1:0])}return{_id:'pg-'+date,date,file:'MONTHLY_STATUS_sample.xlsx',rows}};
+ const d2=addDays(td,-8),d1=addDays(d2,-30);P.set('pg-'+d1,mk(d1,2.2));P.set('pg-'+d2,mk(d2,0));
+ return{R,D,F,P}}
+function syncData(){RFIS.clear();DPRS.clear();DEFS.clear();PROG.clear();const S=DEMO||{R:REAL.r,D:REAL.d,F:REAL.f,P:REAL.pg};(S.P||new Map()).forEach((v,k)=>PROG.set(k,v));PMAP=DEMO?{}:(REAL.pm.get('phrases')?.map||{});S.R.forEach((v,k)=>RFIS.set(k,v));S.D.forEach((v,k)=>DPRS.set(k,v));(S.F||new Map()).forEach((v,k)=>DEFS.set(k,v))}
 let wasWrite=true;function setDemo(on){if(on){DEMO=demoData();wasWrite=canWrite;canWrite=false}else{DEMO=false;canWrite=wasWrite}$('#demoBar').hidden=!on;applyWrite();syncData();refresh()}
 $('#demoOff').onclick=()=>setDemo(false);
 
 /* villa panel (overview) + villa inspector */
-function selectVilla(p){sel=p;paint();hideTip();openInsp(p)}
+function selectVilla(p,q){sel=p;paint();hideTip();if(PM()&&!q)openPgVilla(p);else openInsp(p)}
 function renderVilla(){buildPins()}
 
 let ipAct=null,ipScope='act';
@@ -1250,7 +1362,7 @@ function rfiErrBlock(r){const E=errs(r);if(!E.length)return'';const s=SUB[r.subI
  return`<div class="eg"><span class="tag o">${esc(r.status||'Open')}</span><span>${esc(r.rfiNo||'RFI')}</span><span class="note">${esc([s?s.id+' '+s.name:(r.category||''),r.prePost,r.stage,fmtD(rDate(r))].filter(Boolean).join(' · '))}</span></div>${E.map(errCard).join('')}`}
 function defErrBlock(list){const E=list.flatMap(derrs);if(!E.length)return'';E.sort((a,b)=>RANK[a.sev]-RANK[b.sev]);return`<div class="eg"><span class="tag o">Defects</span><span>${E.length} open</span><span class="note">logged directly, no RFI</span></div>${E.map(errCard).join('')}`}
 function renderInsp(){if(!sel||!$('#insp').classList.contains('on'))return;const v=V[sel],va=villaActs(v),c=classify(v);
- $('#ipT').innerHTML=`Villa ${v.p} <span class="st"><i class="dot d-${v.state}"></i>${stName[v.state]}</span>`;
+ const pv=PV[v.p];$('#ipT').innerHTML=`Villa ${v.p} <span class="st"><i class="dot d-${v.state}"></i>${stName[v.state]}</span>${pv?`<button class="st pgst" type="button" data-pgv="${v.p}" title="${esc(pv.o.label)}"><i class="dot" style="background:${stC(pv.o.stage)}"></i>${pv.o.pct??'–'}% · ${esc(stOf(pv.o.stage)?.n||'Status')}</button>`:''}`;
  $('#ipBtns').innerHTML=(canWrite?`<button class="btn pri sm" data-new="${v.p}">+ RFI</button><button class="btn sm" data-ndef="${v.p}">+ Defect</button><button class="btn sm" data-ndpr="${v.p}">+ DPR</button>${v.pend.length?`<button class="btn sm" data-rev="${v.p}">Mark DPR reviewed</button>`:''}`:'')+`<button class="btn sm" data-rep="${v.p}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Report PDF</button>`;
  $('#ipActs').innerHTML=va.length?va.map(x=>`<button class="actb" data-act="${x.id}" aria-pressed="${x.id===ipAct}"><i class="dot d-${x.M+x.m+x.nc?'red':x.dpr?'yellow':'green'}"></i><span><span class="id">${x.a?x.a.id+' · '+esc(x.a.g):'Unclassified'}</span><br>${esc(x.a?x.a.name:'Activity not identified')}</span><span class="cnts">${x.M?`<span class="sev Major">${x.M}</span>`:''}${x.nc?`<span class="sev NC">${x.nc}</span>`:''}${x.m?`<span class="sev Minor">${x.m}</span>`:''}${!(x.M+x.m+x.nc)?`<span class="tag ${x.open?'o':x.dpr?'f':'c'}">${x.open?'open':x.dpr?'DPR':'closed'}</span>`:''}</span></button>`).join(''):'<p class="empty">No RFIs or DPR updates on this villa yet.</p>';
  const A=ACT[ipAct],tot=c.M+c.m+c.nc;let h='';
@@ -1270,7 +1382,7 @@ function renderInsp(){if(!sel||!$('#insp').classList.contains('on'))return;const
   M3.focus(focus,err,ipScope==='all'?`Villa ${v.p} · all activities with errors`:A?`${A.id} · ${A.name}`:`Villa ${v.p}`)}}
 $('#insp').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.act){ipAct=t.dataset.act;ipScope='act';renderInsp()}else if(t.dataset.scope){ipScope=t.dataset.scope;renderInsp()}
- else if(t.dataset.def)openDef(t.dataset.def);else if(t.dataset.ndef)openDef(null,+t.dataset.ndef,ipAct);else if(t.dataset.rep)villaReport(+t.dataset.rep,t);
+ else if(t.dataset.pgv)openPgVilla(+t.dataset.pgv);else if(t.dataset.def)openDef(t.dataset.def);else if(t.dataset.ndef)openDef(null,+t.dataset.ndef,ipAct);else if(t.dataset.rep)villaReport(+t.dataset.rep,t);
  else if(t.dataset.edit)openRFI(t.dataset.edit);else if(t.dataset.dpr)openDPR(t.dataset.dpr);else if(t.dataset.new)openRFI(null,+t.dataset.new,ipAct);else if(t.dataset.ndpr)openDPR(null,t.dataset.ndpr);
  else if(t.dataset.rev){t.disabled=true;for(const d of V[+t.dataset.rev].pend)await write('dpr',d._id,{...strip(d),reviewed:true,reviewedAt:today()});toast('DPR marked reviewed.')}});
 
@@ -1416,7 +1528,7 @@ function openRFI(id,plot,act){if(!canWrite&&!id)return;const r=id?RFIS.get(id):n
  if(!ACT[ED.actId])ED.actId=actOf(ED)?.id||'';ED.clKey=ED.checklist.length?(ED.clKey||ED.subId+'|'+ED.prePost):'';
  for(const el of F.elements){if(!el.name||el.name==='ttk')continue;if(el.name==='forced')el.checked=!!ED.forced.on;else if(el.name==='subId')continue;else{setVal(el,el.name.startsWith('forced')?ED.forced[{forcedBy:'by',forcedName:'name',forcedReason:'reason'}[el.name]]:ED[el.name]);if(el.name==='actId')fillSubSel()}}
  setVal(F.elements.subId,SUB[ED.subId]?ED.subId:'');
- const ic=$('#impCat');ic.hidden=!(r&&r.category&&(!r.actId||!r.subId));ic.textContent=r?.category?`Imported as “${r.category}”${r.actId?'':' — activity matched automatically, please confirm'}. Pick the sub-stage to load its checklist.`:'';
+ const ic=$('#impCat');ic.hidden=!(r&&r.category&&(!r.actId||!r.subId));ic.textContent=r?.category?`Imported as “${r.category}”${r.actId?'':' — activity matched automatically, please confirm'}. Pick Pre or Post to load its checklist.`:'';
  $('#edT').textContent=id?'RFI '+(ED.rfiNo||''):'Raise RFI';$('#edDel').hidden=!id||!canWrite;$('#edSave').hidden=!canWrite;
  $('#edMeta').textContent=r?`Created ${fmtD((r.createdAt||'').slice(0,10))}${r.updatedAt?' · last saved '+new Date(r.updatedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):''}${r.source==='excel'?' · from Excel':''}`:'';
  syncEd();renderSpec();renderPts();renderCl();renderG();$('#drawer').classList.add('on');$('#scrim').classList.add('on');F.scrollTop=0;setTimeout(()=>F.elements[id?'activity':'rfiNo'].focus(),50)}
@@ -1425,27 +1537,32 @@ function readF(){for(const el of F.elements){if(!el.name||el.name==='ttk')contin
 function syncEd(){readF();const m=missing(ED);$$('label.f[data-req]',F).forEach(l=>{const n=l.querySelector('[name]').name;l.classList.toggle('miss',m.includes(n))});$('#lClosed').classList.toggle('miss',m.includes('closedDate'));
  $('#edMiss').hidden=!m.length;$('#edMiss').textContent=m.length+' missing';$('#forcedBox').hidden=!ED.forced.on;const t=ttk(ED);F.elements.ttk.value=t?`${t.n} day${t.n==1?'':'s'}${t.open?' (still open)':''}`:''}
 F.addEventListener('input',e=>{if(e.target.closest('#pts,#cls'))return;syncEd()});
-function maybeLoad(force){const s=F.elements.subId.value,ph=F.elements.prePost.value;if(!s||!ph){renderCl();return}const key=s+'|'+ph;const touched=ED.checklist.some(c=>c.res||c.rm);
- if(force&&touched){const have=new Set(ED.checklist.map(c=>c.text));tpl(s,ph).forEach(c=>{if(!have.has(c.text))ED.checklist.push(c)});ED.clKey=key}
- else if(force||(!touched&&ED.clKey!==key)){ED.checklist=tpl(s,ph);ED.clKey=key}
- else if(ED.clKey!==key)toast('Checklist has results — use “Load checklist” to add the '+ph+' items for this sub-stage.');renderCl()}
+function maybeLoad(force){const a=F.elements.actId.value,s=F.elements.subId.value,ph=F.elements.prePost.value;if(!a&&!s||!ph){renderCl();return}const key=(s||'A:'+a)+'|'+ph;const touched=ED.checklist.some(c=>c.res||c.rm||c.photos?.length);
+ if(force&&touched){const have=new Set(ED.checklist.map(c=>c.text));clTpl(a,s,ph).forEach(c=>{if(!have.has(c.text))ED.checklist.push(c)});ED.clKey=key}
+ else if(force||(!touched&&ED.clKey!==key)){ED.checklist=clTpl(a,s,ph);ED.clKey=key}
+ else if(ED.clKey!==key)toast('The checklist already has results, so it was kept. Tap “Load checklist” to add the '+ph+' items as well.');renderCl()}
 F.addEventListener('change',e=>{const n=e.target.name;if(n==='status'&&isClosed(e.target.value)&&!F.elements.closedDate.value){F.elements.closedDate.value=today();syncEd()}
- if(n==='actId'){fillSubSel();syncEd();renderSpec();renderCl()}if(n==='subId'||n==='prePost'){syncEd();renderSpec();maybeLoad(false)}});
+ if(n==='actId'){fillSubSel();syncEd();renderSpec();maybeLoad(false)}if(n==='subId'||n==='prePost'){syncEd();renderSpec();maybeLoad(false)}});
 function renderPts(){$('#pts').innerHTML=ED.points.map((p,i)=>`<div class="pt" data-i="${i}"><select data-k="sev" aria-label="Severity"><option${p.sev==='Major'?' selected':''}>Major</option><option${p.sev==='Minor'?' selected':''}>Minor</option></select><input data-k="text" value="${esc(p.text)}" placeholder="Observation / point given" aria-label="Point"><label class="ck"><input type="checkbox" data-k="done"${p.done?' checked':''}> Resolved</label><button type="button" class="x" data-rm aria-label="Remove point">×</button><div class="th">${(p.photos||[]).map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmph="${j}" aria-label="Remove photo">×</button></span>`).join('')}${assets&&canWrite?`<label class="addph">+ Photo<input type="file" accept="image/*" multiple hidden data-addph></label>`:''}</div></div>`).join('')||'<p class="empty">No points yet.</p>'}
 $('#pts').addEventListener('input',e=>{const row=e.target.closest('.pt');if(!row||!e.target.dataset.k)return;const p=ED.points[+row.dataset.i];p[e.target.dataset.k]=e.target.type==='checkbox'?e.target.checked:e.target.value});
 $('#pts').addEventListener('click',e=>{const row=e.target.closest('.pt');if(!row)return;const p=ED.points[+row.dataset.i];if(e.target.closest('[data-rm]')){ED.points.splice(+row.dataset.i,1);renderPts()}else if(e.target.dataset.rmph){p.photos.splice(+e.target.dataset.rmph,1);renderPts()}});
 $('#pts').addEventListener('change',async e=>{if(!e.target.matches('[data-addph]'))return;const p=ED.points[+e.target.closest('.pt').dataset.i];p.photos??=[];await uploadInto(e.target.files,p.photos);renderPts()});
 $$('[data-addpt]').forEach(b=>b.onclick=()=>{ED.points.push({id:Math.random().toString(36).slice(2,9),sev:b.dataset.addpt,text:'',photos:[],done:false});renderPts();$('#pts .pt:last-child input[data-k=text]').focus()});
-function renderCl(){const s=SUB[F.elements.subId.value],ph=F.elements.prePost.value;
- $('#clHead').textContent=s?`${s.id} ${s.name} · ${ph?ph+'-check':'choose Pre or Post'}`:'';
- $('#cls').innerHTML=ED.checklist.map((c,i)=>{const r=normRes(c.res);return`<div class="cl${r==='NC'?' nc':''}" data-i="${i}"><div class="clt"><input data-k="text" value="${esc(c.text)}" aria-label="Checklist item">${c.h?'<span class="hold" title="Work must not proceed until this point is signed">HOLD</span>':''}${c.ref?`<span class="ref">${esc(c.ref)}</span>`:''}</div><span class="seg3" role="group" aria-label="Result">${['OK','NC','N/A'].map(o=>`<button type="button" data-res="${o}" aria-pressed="${r===o}">${o}</button>`).join('')}</span><button type="button" class="x" data-rm aria-label="Remove item">×</button>${r==='NC'||c.rm?`<input class="rm" data-k="rm" value="${esc(c.rm||'')}" placeholder="Remark: location, observation, corrective action">`:''}</div>`}).join('')||`<p class="empty">${s&&ph?'No '+ph+' checks listed — add custom items.':'Pick the activity, sub-stage and Pre / Post to load the checklist.'}</p>`;
- const n=ED.checklist.filter(c=>resNC(c.res)).length,d=ED.checklist.filter(c=>c.res).length,h=ED.checklist.filter(c=>c.h&&normRes(c.res)!=='OK'&&normRes(c.res)!=='N/A').length;
- $('#clSum').textContent=ED.checklist.length?`${d}/${ED.checklist.length} checked · ${n} NC${h?' · '+h+' hold open':''}`:''}
+function renderCl(){const s=SUB[F.elements.subId.value],a=ACT[F.elements.actId.value],ph=F.elements.prePost.value;
+ $('#clHead').textContent=s?`${s.id} ${s.name} · ${ph?ph+'-check':'choose Pre or Post'}`:a?`${a.name} · all sub-stages · ${ph?ph+'-check':'choose Pre or Post'}`:'';
+ let g=null;const multi=new Set(ED.checklist.map(c=>c.sg).filter(Boolean)).size>1;
+ $('#cls').innerHTML=ED.checklist.map((c,i)=>{const r=normRes(c.res);let head='';if(multi&&c.sg&&c.sg!==g){g=c.sg;const S=SUB[g],its=ED.checklist.filter(x=>x.sg===g);head=`<div class="clg"><b>${esc(S?S.id+' · '+S.name:g)}</b><span>${its.filter(x=>x.res).length}/${its.length}${its.some(x=>resNC(x.res))?` · <em>${its.filter(x=>resNC(x.res)).length} NC</em>`:''}</span></div>`}
+  const ph=c.photos||[],showPh=r==='NC'||ph.length;
+  return head+`<div class="cl${r==='NC'?' nc':''}" data-i="${i}"><div class="clt"><input data-k="text" value="${esc(c.text)}" aria-label="Checklist item">${c.h?'<span class="hold" title="Work must not proceed until this point is signed">HOLD</span>':''}${c.ref?`<span class="ref">${esc(c.ref)}</span>`:''}</div><span class="seg3" role="group" aria-label="Result">${['OK','NC','N/A'].map(o=>`<button type="button" data-res="${o}" aria-pressed="${r===o}">${o}</button>`).join('')}</span><button type="button" class="x" data-rm aria-label="Remove item">×</button>${r==='NC'||c.rm?`<input class="rm" data-k="rm" value="${esc(c.rm||'')}" placeholder="Remark: location, observation, corrective action">`:''}${showPh?`<div class="th clph">${ph.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmclph="${j}" aria-label="Remove photo">×</button></span>`).join('')}${assets&&canWrite?`<label class="addph"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${ph.length?'Add':'Photo of NC'}<input type="file" accept="image/*" capture="environment" multiple hidden data-addclph></label>`:''}</div>`:''}</div>`}).join('')||`<p class="empty">${(s||a)&&ph?'No '+ph+' checks listed — add custom items.':'Pick the activity and Pre / Post to load the checklist.'}</p>`;
+ const n=ED.checklist.filter(c=>resNC(c.res)).length,d=ED.checklist.filter(c=>c.res).length,h=ED.checklist.filter(c=>c.h&&normRes(c.res)!=='OK'&&normRes(c.res)!=='N/A').length,np=ED.checklist.filter(c=>resNC(c.res)&&!c.photos?.length).length;
+ $('#clSum').textContent=ED.checklist.length?`${d}/${ED.checklist.length} checked · ${n} NC${n&&np?` (${np} without photo)`:''}${h?' · '+h+' hold open':''}`:''}
+$('#cls').addEventListener('change',async e=>{if(!e.target.matches('[data-addclph]'))return;const c=ED.checklist[+e.target.closest('.cl').dataset.i];c.photos??=[];await uploadInto(e.target.files,c.photos);renderCl()});
 $('#cls').addEventListener('input',e=>{const row=e.target.closest('.cl');if(row&&e.target.dataset.k){ED.checklist[+row.dataset.i][e.target.dataset.k]=e.target.value}});
 $('#cls').addEventListener('click',e=>{const row=e.target.closest('.cl');if(!row)return;const c=ED.checklist[+row.dataset.i];const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rmclph){c.photos.splice(+b.dataset.rmclph,1);renderCl();return}
  if(b.dataset.res){c.res=normRes(c.res)===b.dataset.res?'':b.dataset.res;renderCl();if(c.res==='NC')$(`#cls .cl[data-i="${row.dataset.i}"] .rm`)?.focus()}else if('rm' in b.dataset){ED.checklist.splice(+row.dataset.i,1);renderCl()}});
 $('#addCl').onclick=()=>{ED.checklist.push({text:'',ref:'',h:false,res:'',rm:''});renderCl();$('#cls .cl:last-child input').focus()};
-$('#loadCl').onclick=()=>{if(!F.elements.subId.value||!F.elements.prePost.value){toast('Choose the sub-stage and Pre / Post first.');return}maybeLoad(true)};
+$('#loadCl').onclick=()=>{if(!F.elements.actId.value&&!F.elements.subId.value||!F.elements.prePost.value){toast('Choose the activity and Pre / Post first.');return}maybeLoad(true)};
 $('#allOk').onclick=()=>{ED.checklist.forEach(c=>{if(!c.res)c.res='OK'});renderCl()};
 function renderG(){$('#gph').innerHTML=ED.photos.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmg="${j}" aria-label="Remove photo">×</button></span>`).join('')+(assets&&canWrite?`<label class="addph">+ Photos<input type="file" accept="image/*" multiple hidden id="gIn"></label>`:assets?'':'<span class="note">Photo upload needs Contributor access.</span>')}
 $('#gph').addEventListener('click',e=>{if(e.target.dataset.rmg){ED.photos.splice(+e.target.dataset.rmg,1);renderG()}});
@@ -1540,7 +1657,7 @@ async function villaReport(p,btn){p=parseInt(p);if(!(p>=1&&p<=N)){toast('Enter a
  const v=V[p];if(!v.rfis.length&&!v.defs.length&&!v.dprs.length){toast(`Villa ${p} has nothing recorded yet.`);return}
  const lab=btn?.innerHTML;const say=t=>{if(btn)btn.textContent=t};if(btn)btn.disabled=true;
  try{say('Preparing…');const jsPDF=await loadPDF();
-  const ids=[...new Set([...v.defs.flatMap(d=>d.photos||[]),...v.rfis.flatMap(r=>[...(r.points||[]).flatMap(x=>x.photos||[]),...(r.photos||[])]),...v.dprs.flatMap(d=>d.photos||[])])];
+  const ids=[...new Set([...v.defs.flatMap(d=>d.photos||[]),...v.rfis.flatMap(r=>[...(r.points||[]).flatMap(x=>x.photos||[]),...(r.checklist||[]).flatMap(c=>c.photos||[]),...(r.photos||[])]),...v.dprs.flatMap(d=>d.photos||[])])];
   const IMG=new Map();let done=0,miss=0;const q=[...ids];
   const wk=async()=>{while(q.length){const id=q.shift();try{const im=await photoJpeg(id);if(im)IMG.set(id,im);else miss++}catch(e){miss++}done++;say(`Photos ${done}/${ids.length}`)}};
   await Promise.all([wk(),wk(),wk(),wk()]);say('Building PDF…');
@@ -1566,7 +1683,7 @@ async function villaReport(p,btn){p=parseInt(p);if(!(p>=1&&p<=N)){toast('Enter a
   doc.text(T(`Generated ${new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}${who&&!/^(site qc|signed in)$/i.test(who)?' by '+who:''}${DEMO?'  ·  SAMPLE DATA':''}`),M,38);
   const stats=[['Open defects',v.openD+' / '+v.defs.length],['Open RFIs',openR+' / '+v.rfis.length],['Major open',c.M],['Minor open',c.m],['Checklist NC',c.nc],['DPR entries',v.dprs.length]];
   const sw=CW/stats.length;stats.forEach(([k,val],i)=>{const x=M+i*sw;font('bold',14);col(C.ink);doc.text(String(val),x,49);font('normal',7.5);col(C.mute);doc.text(k.toUpperCase(),x,54)});
-  y=66;
+  y=66;{const pv=PV[p];if(pv){font('bold',8);col(C.mute);doc.text(T('PROGRESS · '+fmtD(PCUR.date)+' REPORT'),M,y);y+=5;font('bold',11);col(C.ink);doc.text(T(`${pv.o.pct??'–'}%  ·  ${stOf(pv.o.stage)?.n||''}  ·  ${pv.inc||''}`),M,y+1);y+=5.5;para(`Status as written: "${pv.status}" (read as: ${pv.o.label})`,{sz:9,c:C.mute});y+=3}}
   // where things stand, by activity
   const va=villaActs(v);if(va.length){head('','Where things stand by activity');
    font('bold',7.5);col(C.mute);const cx=[M,M+96,M+116,M+136,M+156];['ACTIVITY','OPEN','MAJOR','MINOR','NC'].forEach((h,i)=>doc.text(h,cx[i],y+3));y+=5;
@@ -1589,7 +1706,7 @@ async function villaReport(p,btn){p=parseInt(p);if(!(p>=1&&p<=N)){toast('Enter a
     const cl=r.checklist||[];if(cl.length){y+=1.5;need(10);font('bold',8);col(C.mute);doc.text(`CHECKLIST  (${cl.filter(c=>normRes(c.res)==='OK').length} OK · ${cl.filter(c=>resNC(c.res)).length} NC · ${cl.filter(c=>!c.res).length} pending)`,M,y+3);y+=5;
      cl.forEach(it=>{const res=normRes(it.res)||'Pending',nc=resNC(it.res);font('normal',8.8);const L=doc.splitTextToSize(T((it.h?'[HOLD] ':'')+it.text+(it.rm?'  — '+it.rm:'')),CW-24);const h=L.length*3.9+1.2;need(h);
       doc.setFillColor(...(nc?[253,232,226]:res==='OK'?[233,244,228]:[244,238,230]));doc.roundedRect(M,y+.3,20,4.4,1,1,'F');font('bold',7.5);col(nc?C.red:res==='OK'?C.grn:C.mute);doc.text(res.toUpperCase().slice(0,9),M+10,y+3.4,{align:'center'});
-      font('normal',8.8);col(nc?C.ink:[70,56,45]);L.forEach((l,k)=>doc.text(l,M+24,y+3.4+k*3.9));y+=h})}
+      font('normal',8.8);col(nc?C.ink:[70,56,45]);L.forEach((l,k)=>doc.text(l,M+24,y+3.4+k*3.9));y+=h;if(it.photos?.length)photos(it.photos)})}
     photos(r.photos);rule()})}
   // DPR
   if(v.dprs.length){head(String(1+!!v.defs.length+!!v.rfis.length),'DPR updates',`${v.dprs.length} entr${v.dprs.length==1?'y':'ies'}`);
@@ -1604,6 +1721,227 @@ async function villaReport(p,btn){p=parseInt(p);if(!(p>=1&&p<=N)){toast('Enter a
  finally{if(btn){btn.disabled=false;btn.innerHTML=lab}}}
 $('#bRep').onclick=e=>villaReport($('#repV').value||sel,e.currentTarget);
 $('#repV').addEventListener('keydown',e=>{if(e.key==='Enter')villaReport(e.target.value,$('#bRep'))});
+/* Reads a human-written monthly status line ("FF SLAB/GF BRICKWORK", "INT/EXT pastering completed", "HD SLAB/FF BRICK WORK")
+   into what has been done, what is going on now, a stage, the activities in hand and a percentage.
+   Villas are G+2 with a head room (HR) on the terrace. Weights add to 100. Work in progress earns half its weight. */
+const PW={plinth:8,pcc:2,GF:7,FF:7,SF:7,HR:3,bGF:5,bFF:5,bSF:4,bHR:2,pInt:10,pExt:8,mep:4,tiles:6,paintExt:5,paintInt:7,final:10};
+const LV=['GF','FF','SF','HR'];
+const PSTAGES=[
+ {k:'found',n:'Foundation & plinth',s:'Plinth',c:'#8a7a6b'},
+ {k:'struct',n:'Slab work (structure)',s:'Slabs',c:'#b46a3c'},
+ {k:'structdone',n:'Structure complete',s:'Structure done',c:'#c97a40'},
+ {k:'brick',n:'Brickwork in progress',s:'Brickwork',c:'#d9893a'},
+ {k:'brickdone',n:'Brickwork completed',s:'Brick done',c:'#e3ae3c'},
+ {k:'plaster',n:'Plastering in progress',s:'Plastering',c:'#c9c046'},
+ {k:'plasterdone',n:'Plastering completed',s:'Plaster done',c:'#8fbf5a'},
+ {k:'finish',n:'Services, tiles & painting',s:'Finishing',c:'#4fae7c'},
+ {k:'final',n:'Final works',s:'Final works',c:'#2f9aa0'}];
+const PACTS=[['found','Foundation & plinth'],['slab','Slab casting'],['brick','Brickwork'],['pint','Internal plastering'],['pext','External plastering'],['mep','Electrical / MEP'],['tiles','Tiles & flooring'],['paint','Painting'],['final','Final works']];
+function normStatus(raw){let s=' '+String(raw||'').toUpperCase().replace(/\s+/g,' ')+' ';
+ const R=[[/B\.\s?WORK|\bB\.\s?W\b/g,' BRICK WORK '],[/(\d)\.(\d)/g,'$1~$2'],[/\./g,' '],[/~/g,'.'],[/INTERNAL/g,' INT '],[/EXTERNAL/g,' EXT '],[/GROUND FLOOR/g,'GF'],[/FIRST FLOOR/g,'FF'],[/SECOND FLOOR/g,'SF'],[/HEAD ?ROOM|\bHD\b|\bH R\b/g,'HR'],
+  [/\bSALBS?\b|\bSLABS\b/g,'SLAB'],[/PLA?STE?RING|PLATESRING|PASTERING|PLSTERING|PLASTRING/g,' PLASTERING '],[/\bINT\b/g,' INT '],[/\bEXT\b/g,' EXT '],
+  [/BRICK\s*WORK|\bBRICK\b(?!\s*WORK)/g,'BRICK WORK'],[/COMPLE?T(?:ED|E|D)\b|COMPLTED|COMPLETD/g,'COMPLETED'],[/IN COMPLETED/g,'COMPLETED'],
+  [/PROGRE(?:SS|CE|S)|PROCESS/g,'PROGRESS'],[/WIREING|WIRING/g,'WIRING'],[/[\\\/,&+]/g,' & '],[/\s+/g,' ']];
+ for(const [a,b] of R)s=s.replace(a,b);return s.trim()}
+function readStatus(raw){const s=normStatus(raw),o={raw:String(raw||'').trim(),norm:s,slab:-1,plinth:0,pcc:0,brickDone:[],brickWip:[],pInt:0,pExt:0,mep:0,tiles:0,paintExt:0,paintInt:0,final:0,notes:[]};
+ if(!s){o.empty=true;return finish(o)}
+ const done=/COMPLETED/.test(s);
+ if(/PLINTH/.test(s))o.plinth=/COMPLETED/.test(s)?2:2;           // plinth beam cast is the milestone being reported
+ if(/PCC/.test(s)){o.plinth=2;o.pcc=done||!/PROGRESS/.test(s)?2:1}
+ if(/STRUCTURE/.test(s)){o.slab=3;o.plinth=o.pcc=2}
+ // slabs: floors written before SLAB ("SF & FF SLAB", "GF AND FF SLAB")
+ for(const m of s.matchAll(/((?:\b(?:GF|FF|SF|HR)\b(?: & | AND | )?)+)(?:ROOM )?SLAB/g)){const fl=m[1].match(/GF|FF|SF|HR/g)||[];for(const f of fl)o.slab=Math.max(o.slab,LV.indexOf(f))}
+ // brickwork: floors written before BRICK WORK; "SF GF & FF BRICK WORK" with no SLAB means SF slab + GF,FF brick
+ for(const m of s.matchAll(/((?:\b(?:GF|FF|SF|HR)\b(?: & | AND | )?)*)BRICK WORK( (?:IN PROGRESS|PROGRESS))?/g)){let fl=m[1].match(/GF|FF|SF|HR/g)||[];
+  if(!/SLAB/.test(s)&&fl.length>1&&LV.indexOf(fl[0])>LV.indexOf(fl[1])){o.slab=Math.max(o.slab,LV.indexOf(fl[0]));fl=fl.slice(1);o.notes.push('“'+LV[o.slab]+'” read as the slab')}
+  const after=s.slice(m.index+m[0].length),fin=/^\s*COMPLETED/.test(after)||(/COMPLETED/.test(after)&&!/SLAB|PLASTER|PAINT/.test(after));
+  if(!fl.length){if(fin||done&&!m[2])o.brickDone=[...LV];else o.brickWip=['GF'],o.notes.push('brickwork floor not written: GF assumed')}
+  else if(fin)fl.forEach(f=>o.brickDone.includes(f)||o.brickDone.push(f));
+  else{fl.forEach(f=>o.brickWip.push(f))}}
+ // plastering
+ if(/PLASTERING/.test(s)){const i=/\bINT\b/.test(s),e=/\bEXT\b/.test(s),both=i&&e||(!i&&!e&&false);const st=done?2:1;
+  if(i||(!i&&!e)){o.pInt=st;if(!i)o.notes.push('plastering without INT/EXT: internal assumed')}if(e)o.pExt=st;
+  if(e&&!i){o.pInt=Math.max(o.pInt,1);o.notes.push('internal plastering not mentioned: counted as in progress')}}
+ if(/WIRING|ELECTRIC/.test(s))o.mep=done?2:1;
+ if(/TILE|FLOORING|GRANITE/.test(s))o.tiles=done?2:1;
+ if(/PAINT/.test(s)){const i=/\bINT\b/.test(s),e=/\bEXT\b/.test(s),st=done?2:1;if(i||!e)o.paintInt=st;if(e||!i)o.paintExt=st;if(e&&!i)o.paintInt=0}
+ if(/FINAL|FINISHING|HANDOVER|HANDED/.test(s))o.final=/HANDOVER|HANDED/.test(s)?2:1;
+ if(o.slab<0&&!o.plinth&&!o.pcc&&!o.brickDone.length&&!o.brickWip.length&&!o.pInt&&!o.pExt&&!o.mep&&!o.tiles&&!o.paintInt&&!o.paintExt&&!o.final)o.unread=true;
+ return finish(o)}
+/* later work implies earlier work is finished */
+function finish(o){const lvl=f=>LV.indexOf(f);
+ const later=o.final||o.paintInt||o.paintExt||o.tiles||o.mep,plast=o.pInt||o.pExt;
+ if(o.final){o.paintInt=o.paintExt=Math.max(2,o.paintInt);o.tiles=o.mep=2}
+ if(o.paintInt||o.paintExt){o.tiles=Math.max(o.tiles,o.paintInt?2:o.tiles);o.mep=Math.max(o.mep,2)}
+ if(later){o.pInt=o.pExt=2}
+ if(later||plast)o.brickDone=[...LV],o.brickWip=[];
+ if(o.brickDone.length===4)o.slab=3;
+ if(o.brickWip.length||o.brickDone.length){const top=Math.max(...o.brickWip.map(lvl),...o.brickDone.map(lvl));
+  for(let i=0;i<top;i++){if(!o.brickDone.includes(LV[i])&&!o.brickWip.includes(LV[i]))o.brickDone.push(LV[i])}
+  o.brickWip=o.brickWip.filter(f=>!o.brickDone.includes(f));
+  // brickwork on a floor needs the slab over it, except the head room which sits on SF slab
+  o.slab=Math.max(o.slab,Math.min(3,top))}
+ if(o.slab>=0||o.brickWip.length||o.brickDone.length)o.plinth=o.pcc=2;
+ if(o.pcc)o.plinth=2;
+ // percentage
+ let p=0;const add=(w,st)=>p+=st===2?w:st===1?w/2:0;
+ add(PW.plinth,o.plinth);add(PW.pcc,o.pcc);for(let i=0;i<=o.slab;i++)p+=PW[LV[i]];
+ for(const f of LV){if(o.brickDone.includes(f))p+=PW['b'+f];else if(o.brickWip.includes(f))p+=PW['b'+f]/2}
+ add(PW.pInt,o.pInt);add(PW.pExt,o.pExt);add(PW.mep,o.mep);add(PW.tiles,o.tiles);add(PW.paintExt,o.paintExt);add(PW.paintInt,o.paintInt);add(PW.final,o.final);
+ o.pct=o.unread||o.empty?null:Math.round(p);
+ // activities in hand now
+ const a=new Set();if(o.plinth&&o.slab<0&&!o.brickWip.length){a.add('found')}
+ if(o.slab>=0&&o.slab<3&&o.brickDone.length<4)a.add('slab');if(o.brickWip.length)a.add('brick');
+ if(o.pInt===1)a.add('pint');if(o.pExt===1)a.add('pext');if(o.mep===1)a.add('mep');if(o.tiles===1)a.add('tiles');if(o.paintInt===1||o.paintExt===1)a.add('paint');if(o.final===1)a.add('final');
+ o.nextAct=null;
+ if(!a.has('brick')&&o.slab>=0&&o.brickDone.length<4&&!o.pInt&&!o.pExt&&!later){o.nextAct='brick';o.next=o.brickDone.length?'Brickwork on '+LV[o.brickDone.length]+' next':'Brickwork to start'}
+ else if(!a.size&&o.brickDone.length===4&&!o.pInt&&!o.pExt&&!later){o.nextAct='pint';o.next='Plastering to start'}
+ else if(!a.size&&o.pInt===2&&!o.pExt&&!later){o.nextAct='pext';o.next='External plastering next'}
+ else if(!a.size&&o.pExt===2&&o.pInt!==2&&!later){o.nextAct='pint';o.next='Internal plastering to finish'}
+ else if(!a.size&&o.pInt===2&&o.pExt===2&&!later){o.nextAct='mep';o.next='Services, tiles & painting next'}
+ if(o.slab>=0&&o.slab<3&&!a.has('slab'))a.add('slab');
+ o.acts=[...a];
+ // stage
+ o.stage=o.unread||o.empty?null:o.slab===3&&!o.brickDone.length&&!o.brickWip.length&&!o.pInt&&!o.pExt&&!(o.final||o.paintInt||o.paintExt||o.tiles||o.mep)?'structdone':o.final?'final':later?'finish':plast?(o.pInt===2&&o.pExt===2?'plasterdone':'plaster'):o.brickDone.length===4?'brickdone':(o.brickWip.length||o.brickDone.length||o.slab===3)?(o.slab<3&&!o.brickDone.length&&!o.brickWip.length?'struct':o.slab===3||o.brickDone.length||o.brickWip.length?'brick':'struct'):o.slab>=0?'struct':'found';
+ o.brickDone.sort((x,y)=>lvl(x)-lvl(y));o.brickWip.sort((x,y)=>lvl(x)-lvl(y));
+ o.label=describe(o);return o}
+function describe(o){if(o.empty)return'No status written';if(o.unread)return'Could not read this status';const L=[];
+ if(o.slab<0&&!o.brickDone.length)L.push(o.pcc===2?'Plinth beam and floor PCC done':'Plinth beam done');
+ else if(o.slab<3)L.push(LV[o.slab]+' slab cast'+(o.slab>0?' (all slabs up to '+LV[o.slab]+')':''));
+ else if(o.brickDone.length<4)L.push('Structure complete (HR slab cast)');
+ if(o.brickDone.length===4&&!o.pInt&&!o.pExt)L.push('brickwork completed');
+ else if(o.brickDone.length&&o.brickDone.length<4)L.push('brickwork done on '+o.brickDone.join(', '));
+ if(o.brickWip.length)L.push('brickwork going on at '+o.brickWip.join(', '));
+ if((o.pInt||o.pExt)&&!(o.final||o.paintInt||o.paintExt||o.tiles||o.mep)){const st=k=>o[k]===2?'done':o[k]===1?'in progress':'not started';L.push('internal plastering '+st('pInt')+', external '+st('pExt'))}
+ if((o.mep||o.tiles)&&!(o.paintInt||o.paintExt||o.final))L.push('plastering done');if(o.mep===1)L.push('electrical wiring in progress');if(o.tiles===1)L.push('tiles in progress');
+ if(o.paintInt===1||o.paintExt===1)L.push((o.paintInt&&o.paintExt?'internal & external':o.paintExt?'external':'internal')+' painting in progress');
+ if(o.final===1)L.push('final works in progress');if(o.final===2)L.push('handed over');
+ const t=L.join('; ');return t.charAt(0).toUpperCase()+t.slice(1)}
+
+
+/* ================= progress: monthly status reports read into stages and % ================= */
+const PACTN=Object.fromEntries(PACTS);
+const PROG=new Map();let PMAP={},PREP='',MAPMODE='q',PCOL='stage',PCUR=null,PPREV=null,INCS=[],pgQ='',pgLim=60;
+const PF={inc:'',act:'',grp:'',next:false};const PSHOW=Object.fromEntries([...PSTAGES.map(s=>[s.k,1]),['none',1]]);const PV={};
+const INCC=['#e9843f','#4f8fd8','#a070e0','#3fae8a','#d65a7a','#c9a43a','#5fb8c9','#8a9a4a'];
+function pRead(st){const o=readStatus(st);const ov=PMAP[o.norm];if(ov){if(ov.stage)o.stage=ov.stage;if(ov.pct!==''&&ov.pct!=null)o.pct=+ov.pct;if(ov.label)o.label=ov.label;o.ov=true}return o}
+const rowObj=a=>({plot:+a[0],area:a[1],facing:a[2],status:a[3]??'',inc:a[4]||'',remark:a[5]||'',prio:!!a[6],alt:a[7]||''});
+const PM=()=>MAPMODE==='p'&&!!PCUR;
+function computeProg(){for(const k in PV)delete PV[k];const reps=[...PROG.values()].filter(r=>r.date&&Array.isArray(r.rows)).sort((a,b)=>b.date.localeCompare(a.date));
+ PCUR=reps.find(r=>r._id===PREP)||reps[0]||null;PPREV=PCUR?reps.find(r=>r.date<PCUR.date)||null:null;INCS=[];if(!PCUR)return;
+ const prev={};if(PPREV)for(const a of PPREV.rows)prev[+a[0]]=a;const ic={};
+ for(const a of PCUR.rows){const r=rowObj(a);if(!(r.plot>=1&&r.plot<=N))continue;const o=pRead(r.status);const pa=prev[r.plot];let pv=null;
+  if(pa){const po=pRead(pa[3]);pv={status:pa[3]??'',pct:po.pct,stage:po.stage}}
+  PV[r.plot]={...r,o,prev:pv,d:pv&&o.pct!=null&&pv.pct!=null?o.pct-pv.pct:null};if(r.inc)ic[r.inc]=(ic[r.inc]||0)+1}
+ INCS=Object.keys(ic).sort((a,b)=>ic[b]-ic[a]);if(PF.inc&&!INCS.includes(PF.inc))PF.inc=''}
+const stOf=k=>PSTAGES.find(s=>s.k===k);const stC=k=>stOf(k)?.c||'#8d8d8d';
+function pctC(p){const S=[[0,[96,66,45]],[20,[170,98,52]],[40,[214,138,58]],[55,[228,178,62]],[70,[150,192,88]],[85,[72,170,120]],[100,[40,150,165]]];p=Math.max(0,Math.min(100,p||0));
+ for(let i=1;i<S.length;i++)if(p<=S[i][0]){const [a,ca]=S[i-1],[b,cb]=S[i],t=(p-a)/(b-a);return'rgb('+ca.map((c,j)=>Math.round(c+(cb[j]-c)*t)).join(',')+')'}return'rgb(40,150,165)'}
+const incC=n=>n?INCC[Math.max(0,INCS.indexOf(n))%INCC.length]:'#8d8d8d';
+function pFill(p){const v=PV[p];if(!v||v.o.pct==null)return null;return PCOL==='pct'?pctC(v.o.pct):PCOL==='inc'?incC(v.inc):stC(v.o.stage)}
+function pMatch(p){const v=PV[p];if(!v)return false;if(PF.inc&&v.inc!==PF.inc)return false;if(PF.act&&!(v.o.acts.includes(PF.act)||PF.next&&v.o.nextAct===PF.act))return false;if(PF.grp&&v.o.label!==PF.grp)return false;if(!PSHOW[v.o.stage||'none'])return false;return true}
+const lum=c=>{const m=c.match(/\d+/g)||[];let r,g,b;if(c[0]==='#'){const n=parseInt(c.slice(1),16);r=n>>16;g=n>>8&255;b=n&255}else [r,g,b]=m.map(Number);return(.299*r+.587*g+.114*b)/255};
+function paintP(){for(const [p,el] of Object.entries(RE)){const f=pFill(p),m=pMatch(p);el.setAttribute('class','p pm'+(sel==p?' sel':'')+(m?'':' dim')+(PV[p]?.prio?' prio':''));el.style.fill=f||'';TX[p].setAttribute('class',f&&m?(lum(f)<.5?'wh':'dk'):'')}$('#glows').innerHTML=''}
+function setMapMode(m){if(m==='p'&&!PCUR){toast('Upload a monthly status Excel in the Progress tab first.');m='q'}if(MAPMODE===m)return;MAPMODE=m;document.body.classList.toggle('pmode',PM());hideTip();paint();legend();buildPins();if(location.hash==='#progress')renderProg()}
+function pLegend(){const c={};for(const k in PV){const s=PV[k].o.stage||'none';c[s]=(c[s]||0)+1}const none=N-Object.keys(PV).length;
+ return`<span class="pleg">${PSTAGES.filter(s=>c[s.k]).map(s=>`<button data-ps="${s.k}" aria-pressed="${!!PSHOW[s.k]}" title="${s.n}: ${c[s.k]} villas"><i style="background:${s.c}"></i>${s.s} <b>${c[s.k]}</b></button>`).join('')}${c.none||none?`<button data-ps="none" aria-pressed="${!!PSHOW.none}"><i class="nd"></i>No status <b>${(c.none||0)+none}</b></button>`:''}</span>`}
+const modeSeg=()=>PCUR?`<span class="mseg" role="group" aria-label="Map shows"><button data-mm="q" aria-pressed="${MAPMODE==='q'}">Quality</button><button data-mm="p" aria-pressed="${MAPMODE==='p'}">Progress</button></span>`:'';
+function pTipHTML(p){const v=PV[p];if(!v)return`<div class="pt1"><span class="pv">Villa <b>${p}</b></span></div><p class="note" style="margin:6px 0 0">Not in the ${fmtD(PCUR.date)} status report.</p>`;const o=v.o,S=stOf(o.stage);
+ return`<div class="pt1"><span class="pv">Villa <b>${p}</b></span>${v.prio?'<span class="tag f">Priority</span>':''}<span class="pinc"><i style="background:${incC(v.inc)}"></i>${esc(v.inc||'No incharge')}</span></div>
+ <div class="pt2"><span class="pp">${o.pct??'–'}<small>%</small></span><span class="pbar2"><i style="width:${o.pct||0}%;background:${pctC(o.pct||0)}"></i></span></div>
+ <div class="pt3"><span class="stc" style="--c:${S?.c||'#888'}">${esc(S?.n||'Could not read')}</span>${o.acts.map(a=>`<span class="acc">${esc(PACTN[a])}</span>`).join('')}</div>
+ <p class="pread">${esc(o.label)}${o.next?`<span class="note"> · ${esc(o.next)}</span>`:''}</p>
+ <p class="praw"><span>As written on ${fmtD(PCUR.date)}</span>“${esc(v.status||'—')}”</p>${v.alt?`<p class="palt">The priority sheet says “${esc(v.alt)}” (${pRead(v.alt).pct??'–'}%)</p>`:''}
+ ${v.prev?`<p class="pdelta ${v.d>0?'up':v.d<0?'down':''}">${v.d>0?'▲ +'+v.d+'%':v.d<0?'▼ '+v.d+'%':'No change'} since ${fmtD(PPREV.date)}${v.prev.status!==v.status?` · was “${esc(v.prev.status)}”`:''}</p>`:''}
+ ${v.facing||v.area||v.remark?`<div class="note">${esc([v.facing&&String(v.facing).toLowerCase().replace(/^./,c=>c.toUpperCase())+' facing',v.area?'Area '+v.area:'',v.remark].filter(Boolean).join(' · '))}</div>`:''}`}
+/* --- Progress tab --- */
+function pgFiltered(){return Object.values(PV).filter(v=>pMatch(v.plot)&&(!pgQ||[v.plot,v.status,v.inc,v.o.label,v.remark].join(' ').toLowerCase().includes(pgQ)))}
+function renderProg(){const el=$('#pgcol');if(!el)return;
+ if(!PCUR){el.innerHTML=`<div class="card2 lg pgempty"><span class="eb">Construction progress</span><h3>See how far every villa has got</h3><p>Upload the monthly status Excel (the sheet with Villa No, Status and Incharge). Each status line is read the way a site engineer would read it, “FF SLAB/GF BRICKWORK”, “EXT&amp;INT PLATESRING COMPLETED” and all, and turned into a stage and a percentage on the map.</p>${canWrite?'<button class="btn pri" id="pgUp2" type="button">Upload status Excel</button>':'<p class="note">Uploading needs edit access.</p>'}</div>`;return}
+ const all=Object.values(PV),vis=pgFiltered(),avg=L=>{const x=L.filter(v=>v.o.pct!=null);return x.length?x.reduce((a,v)=>a+v.o.pct,0)/x.length:0};
+ const reps=[...PROG.values()].sort((a,b)=>b.date.localeCompare(a.date));const pr=all.filter(v=>v.prio);
+ const mov=all.filter(v=>v.d>0).length,same=all.filter(v=>v.prev&&v.d===0).length,back=all.filter(v=>v.d<0).length;
+ const fOn=PF.inc||PF.act||PF.grp||Object.values(PSHOW).some(x=>!x);
+ const sc={};for(const v of vis){const s=v.o.stage||'none';sc[s]=(sc[s]||0)+1}
+ const bar=L=>{const c={};for(const v of L)c[v.o.stage||'none']=(c[v.o.stage||'none']||0)+1;return`<span class="sbar">${PSTAGES.filter(s=>c[s.k]).map(s=>`<i style="flex:${c[s.k]};background:${s.c}" title="${s.n}: ${c[s.k]}"></i>`).join('')}</span>`};
+ // similar works
+ const G=new Map();for(const v of all){const k=v.o.label;let g=G.get(k);if(!g)G.set(k,g={label:k,stage:v.o.stage,pct:v.o.pct,ov:v.o.ov,n:0,vars:new Map(),notes:new Set()});g.n++;g.vars.set(v.status.trim(),(g.vars.get(v.status.trim())||0)+1);v.o.notes.forEach(x=>g.notes.add(x))}
+ const groups=[...G.values()].sort((a,b)=>(a.pct??-1)-(b.pct??-1));
+ const acts={};for(const v of all){for(const a of v.o.acts)(acts[a]??={on:0,next:0}).on++;if(v.o.nextAct)(acts[v.o.nextAct]??={on:0,next:0}).next++}
+ el.innerHTML=`
+ <div class="card2 lg pghead"><div class="pgtop"><span class="eb">Construction progress</span><span class="sp"></span>${canWrite?'<button class="ib2" id="pgUp" type="button" title="Upload status Excel" aria-label="Upload status Excel"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></button>':''}<button class="ib2" id="pgExp" type="button" title="Export progress to Excel" aria-label="Export progress to Excel"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div>
+  <label class="pgsel"><span>Status report</span><select id="pgRep">${reps.map(r=>`<option value="${esc(r._id)}"${r===PCUR?' selected':''}>${fmtD(r.date)}${r.file?' · '+esc(r.file.replace(/\.xlsx?$/i,'')):''}</option>`).join('')}</select></label>
+  <div class="pgk"><div class="pgring" style="--p:${avg(all).toFixed(1)};--c:${pctC(avg(all))}"><b>${avg(all).toFixed(0)}<small>%</small></b></div>
+   <div class="pgks"><div><b>${all.length}</b><span>villas reported</span></div><div><b>${pr.length?avg(pr).toFixed(0)+'%':'–'}</b><span>${pr.length} priority units</span></div>
+   ${PPREV?`<div><b class="${avg(all)-avg(all.filter(v=>v.prev).map(v=>({o:{pct:v.prev.pct}})))>=0?'up':''}">${mov}</b><span>moved ahead since ${fmtD(PPREV.date)}${same?` · ${same} unchanged`:''}${back?` · ${back} went back`:''}</span></div>`:`<div><b>${groups.length}</b><span>kinds of status, from ${new Set(all.map(v=>v.status.trim())).size} ways of writing them</span></div>`}</div></div>
+  ${bar(all)}</div>
+ ${fOn?`<div class="pgfil glass"><span>Showing <b>${vis.length}</b> of ${all.length} villas${PF.inc?' · '+esc(PF.inc):''}${PF.act?' · '+esc(PACTN[PF.act])+(PF.next?' (incl. ready)':''):''}${PF.grp?' · “'+esc(PF.grp)+'”':''}</span><button class="btn sm" id="pgClr" type="button">Clear</button></div>`:''}
+ <div class="card2 lg"><h3 class="pgh">Colour villas by</h3><div class="seg3 pgcol3" role="group" aria-label="Colour villas by">${[['stage','Stage'],['pct','% complete'],['inc','Incharge']].map(([k,n])=>`<button type="button" data-pcol="${k}" aria-pressed="${PCOL===k}">${n}</button>`).join('')}</div>
+  ${PCOL==='pct'?`<div class="ramp"><i></i><span>0%</span><span>50%</span><span>100%</span></div>`:PCOL==='inc'?`<div class="inclg">${INCS.map(n=>`<span><i style="background:${incC(n)}"></i>${esc(n)}</span>`).join('')}</div>`:''}</div>
+ <div class="card2 lg"><h3 class="pgh">Cluster incharge <span class="note">tap to show only theirs</span></h3><div class="incl">${INCS.map(n=>{const L=all.filter(v=>v.inc===n),m=L.filter(v=>v.d>0).length;return`<button class="incr" type="button" data-inc="${esc(n)}" aria-pressed="${PF.inc===n}"><i class="dot" style="background:${incC(n)}"></i><span class="in"><b>${esc(n)}</b><span>${L.length} villas${PPREV?` · ${m} moved ahead`:''}</span></span><span class="ia">${avg(L).toFixed(0)}<small>%</small></span>${bar(L)}</button>`}).join('')}</div></div>
+ <div class="card2 lg"><h3 class="pgh">Activity in hand <span class="note">tap to see where it is going on</span></h3><div class="actchips">${PACTS.filter(([k])=>acts[k]).map(([k,n])=>`<button class="chip2" type="button" data-pact="${k}" aria-pressed="${PF.act===k}">${esc(n)} <b>${acts[k].on}</b>${acts[k].next?`<span class="nx">+${acts[k].next} ready</span>`:''}</button>`).join('')}</div>
+  <label class="ck pgnx"><input type="checkbox" id="pgNext"${PF.next?' checked':''}> Include villas ready to start it</label></div>
+ <div class="card2 lg"><h3 class="pgh">Stage</h3><div class="stl">${PSTAGES.map(s=>{const n=all.filter(v=>v.o.stage===s.k).length;return n?`<button class="str" type="button" data-pst="${s.k}" aria-pressed="${!!PSHOW[s.k]}"><i style="background:${s.c}"></i><span>${s.n}</span><b>${n}</b><span class="sbw"><span style="width:${(n/all.length*100).toFixed(1)}%;background:${s.c}"></span></span></button>`:''}).join('')}</div></div>
+ <div class="card2 lg"><h3 class="pgh">Similar works <span class="note">${groups.length} kinds, as read from ${new Set(all.map(v=>v.status.trim())).size} different spellings</span></h3>
+  <div class="sim">${groups.map(g=>`<div class="simr${PF.grp===g.label?' on':''}"><button class="simb" type="button" data-grp="${esc(g.label)}"><span class="simt"><i style="background:${stC(g.stage)}"></i><b>${esc(g.label)}</b></span><span class="simn">${g.n} villa${g.n==1?'':'s'} · ${g.pct??'–'}%${g.ov?' · <em>adjusted</em>':''}</span><span class="simv">${g.vars.size>1?`Written ${g.vars.size} ways: `:'Written as: '}${[...g.vars.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,c])=>`“${esc(t||'(blank)')}”${g.vars.size>1?` ×${c}`:''}`).join(', ')}${g.vars.size>4?` +${g.vars.size-4} more`:''}</span>${g.notes.size?`<span class="simno">Assumed: ${esc([...g.notes].join('; '))}</span>`:''}</button>${canWrite?`<button class="ib2 sm" type="button" data-edgrp="${esc(g.label)}" title="Change how this is read" aria-label="Change how this is read"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`:''}</div>`).join('')}</div></div>
+ <div class="card2 lg"><h3 class="pgh">Villas <span class="note">${vis.length}</span></h3><input type="search" id="pgQ" placeholder="Villa no., status, incharge…" value="${esc(pgQ)}">
+  <div class="pvl">${vis.sort((a,b)=>a.plot-b.plot).slice(0,pgLim).map(v=>`<button class="pvr" type="button" data-pv="${v.plot}"><span class="pvn">${v.plot}</span><span class="pvm"><span class="pvt"><i style="background:${stC(v.o.stage)}"></i>${esc(stOf(v.o.stage)?.n||'Could not read')}${v.prio?' <span class="tag f">P</span>':''}</span><span class="pvs">“${esc(v.status||'—')}”</span></span><span class="pvp"><b>${v.o.pct??'–'}%</b>${v.d?`<small class="${v.d>0?'up':'down'}">${v.d>0?'+':''}${v.d}</small>`:''}</span></button>`).join('')}</div>
+  ${vis.length>pgLim?`<button class="btn more" id="pgMore" type="button">Show ${Math.min(60,vis.length-pgLim)} more</button>`:''}</div>`}
+/* clicks in the Progress tab */
+document.addEventListener('click',e=>{const t=e.target.closest('#pgcol [data-pcol],#pgcol [data-inc],#pgcol [data-pact],#pgcol [data-pst],#pgcol [data-grp],#pgcol [data-edgrp],#pgcol [data-pv],#pgClr,#pgUp,#pgUp2,#pgExp,#pgMore');if(!t)return;
+ if(t.dataset.pcol){PCOL=t.dataset.pcol}else if(t.dataset.inc!=null){PF.inc=PF.inc===t.dataset.inc?'':t.dataset.inc}else if(t.dataset.pact){PF.act=PF.act===t.dataset.pact?'':t.dataset.pact}
+ else if(t.dataset.pst){const k=t.dataset.pst,only=Object.keys(PSHOW).every(x=>x===k?PSHOW[x]:!PSHOW[x]);for(const x in PSHOW)PSHOW[x]=only?1:x===k?1:0}
+ else if(t.dataset.grp!=null){PF.grp=PF.grp===t.dataset.grp?'':t.dataset.grp}else if(t.dataset.edgrp!=null){openPgRead(t.dataset.edgrp);return}
+ else if(t.dataset.pv){const p=+t.dataset.pv;if(isM())setDetent('half');sel=p;paint();focusVilla(p);openPgVilla(p);return}
+ else if(t.id==='pgClr'){PF.inc=PF.act=PF.grp='';PF.next=false;for(const x in PSHOW)PSHOW[x]=1}else if(t.id==='pgUp'||t.id==='pgUp2'){$('#pgFile').click();return}else if(t.id==='pgExp'){exportProg();return}else if(t.id==='pgMore'){pgLim+=60}
+ pgLim=t.id==='pgMore'?pgLim:60;paint();legend();renderProg()});
+document.addEventListener('change',e=>{if(e.target.id==='pgRep'){PREP=e.target.value;computeProg();paint();legend();renderProg()}else if(e.target.id==='pgNext'){PF.next=e.target.checked;paint();renderProg()}});
+document.addEventListener('input',e=>{if(e.target.id==='pgQ'){pgQ=e.target.value.trim().toLowerCase();clearTimeout(renderProg.t);renderProg.t=setTimeout(()=>{const pos=e.target.selectionStart;renderProg();const q=$('#pgQ');q.focus();q.setSelectionRange(pos,pos)},180)}});
+function exportProg(){const rows=Object.values(PV).sort((a,b)=>a.plot-b.plot).map(v=>[v.plot,v.inc,v.facing||'',v.area||'',v.prio?'Yes':'',v.status,v.o.label,stOf(v.o.stage)?.n||'',v.o.pct??'',v.o.acts.map(a=>PACTN[a]).join(', '),v.o.next||'',v.prev?v.prev.status:'',v.prev?.pct??'',v.d??'',v.remark]);
+ saveXlsx(`Progress_${PCUR.date}.xlsx`,[['Villa','Incharge','Facing','Area','Priority','Status as written','Read as','Stage','% complete','Activity in hand','Next',PPREV?'Status on '+fmtD(PPREV.date):'Previous status','Previous %','Change','Remarks'],...rows],'Progress')}
+/* --- upload the monthly status Excel --- */
+$('#pgFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!canWrite){toast('Uploading needs edit access.');return}
+ try{const X=await loadXL();const wb=X.read(await f.arrayBuffer(),{cellDates:true});const hk2=h=>String(h||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const H={plot:['villano','villa','villanumber','plotno','plot','unitno','unit'],area:['area','plotarea','sqyd','sqyds'],facing:['facing','face','direction'],status:['status','currentstatus','workstatus','progress','stage','presentstatus'],inc:['incharge','inchrge','clusterincharge','siteincharge','engineer','incharges'],remark:['remarks','remark','comments']};
+  let date='',main=null,prio=new Set(),pst={},sheets=0;
+  for(const name of wb.SheetNames){const aoa=X.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});const hi=aoa.findIndex(r=>r.some(c=>H.plot.includes(hk2(c)))&&r.some(c=>H.status.includes(hk2(c))));if(hi<0)continue;sheets++;
+   const top=aoa.slice(0,hi+1).flat().map(String).join(' ');const dm=top.match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})/);if(dm&&!date){const y=dm[3].length==2?'20'+dm[3]:dm[3];date=`${y}-${dm[2].padStart(2,'0')}-${dm[1].padStart(2,'0')}`}
+   const isPrio=/pri[oa]r?[io]?t|prio/i.test(top)||/prio/i.test(name);const hd=aoa[hi].map(hk2),col={};for(const [k,al] of Object.entries(H)){const i=hd.findIndex(h=>al.includes(h));if(i>=0)col[k]=i}
+   const rows=[];for(const r of aoa.slice(hi+1)){const p=parseInt(r[col.plot]);if(!(p>=1&&p<=N))continue;const g=k=>col[k]!=null?r[col[k]]:'';rows.push([p,g('area')===''?'':g('area'),String(g('facing')||'').trim(),String(g('status')??'').replace(/\s+/g,' ').trim(),String(g('inc')||'').trim().toUpperCase(),String(g('remark')||'').trim(),0])}
+   if(isPrio)rows.forEach(r=>{prio.add(r[0]);pst[r[0]]=r[3]});if(!isPrio&&(!main||rows.length>main.length))main=rows;else if(isPrio&&!main&&rows.length>200)main=rows}
+  if(!main){toast('Could not find a sheet with “Villa No” and “Status” columns.');return}
+  if(!date){const m=f.name.match(/(\d{1,2})[-_ ](\d{4})/),mon=f.name.toUpperCase().match(/JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC/);if(m&&mon)date=`${m[2]}-${String('JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC'.indexOf(mon[0])/3+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;else date=today()}
+  date=fixDM(date);let alt=0;main.forEach(r=>{if(prio.has(r[0])){r[6]=1;if(pst[r[0]]&&normStatus(pst[r[0]])!==normStatus(r[3])){r[7]=pst[r[0]];alt++}}});
+  const id='pg-'+date,had=PROG.has(id);const data={date,file:f.name,rows:main,prioCount:prio.size,uploadedAt:new Date().toISOString(),by:$('#spWho')?.textContent||''};
+  await write('progress',id,data);PREP=id;MAPMODE='p';document.body.classList.add('pmode');
+  const unread=main.filter(r=>{const o=readStatus(r[3]);return o.unread||o.empty}).length;
+  toast(`${had?'Replaced':'Loaded'} the ${fmtD(date)} report: ${main.length} villas${prio.size?`, ${prio.size} priority units`:''}${alt?`. ${alt} priority villa${alt==1?' has':'s have'} a different status on the priority sheet; the main sheet is used and both are shown`:''}${unread?`. ${unread} status line${unread==1?'':'s'} could not be read, see Similar works`:''}.`,6000)}
+ catch(err){toast('Upload failed: '+(err?.message||err))}};
+/* --- change how a kind of status is read --- */
+let PRG=null;
+function openPgRead(label){const L=Object.values(PV).filter(v=>v.o.label===label);if(!L.length)return;const o=L[0].o;PRG={label,norms:[...new Set(L.map(v=>v.o.norm))]};
+ $('#prT').textContent='How this status is read';$('#prVars').innerHTML=[...new Set(L.map(v=>v.status.trim()))].map(t=>`<span class="pvar">“${esc(t||'(blank)')}”</span>`).join('');
+ $('#prStage').innerHTML=PSTAGES.map(s=>`<option value="${s.k}"${s.k===o.stage?' selected':''}>${s.n}</option>`).join('');$('#prPct').value=o.pct??'';$('#prLbl').value=o.ov?o.label:'';$('#prLbl').placeholder=readStatus(L[0].status).label;
+ $('#prAuto').textContent=`Read automatically as: ${readStatus(L[0].status).label} · ${readStatus(L[0].status).pct??'–'}%`;$('#prReset').hidden=!PRG.norms.some(n=>PMAP[n]);
+ $('#prM').classList.add('on');$('#scrim').classList.add('on')}
+async function savePMAP(){try{await write('progmap','phrases',{map:PMAP,updatedAt:new Date().toISOString()});closeAll()}catch(e){toast('Could not save: '+(e?.message||e?.code))}}
+$('#prSave').onclick=()=>{const pct=$('#prPct').value===''?'':Math.max(0,Math.min(100,+$('#prPct').value));for(const n of PRG.norms)PMAP[n]={stage:$('#prStage').value,pct,label:$('#prLbl').value.trim()};savePMAP().then(()=>toast('Updated. Every villa with this status uses the new reading.'))};
+$('#prReset').onclick=()=>{for(const n of PRG.norms)delete PMAP[n];savePMAP().then(()=>toast('Back to the automatic reading.'))};
+/* --- one villa: see / correct its status line --- */
+let PVE=null;
+function openPgVilla(p){const v=PV[p];PVE=p;$('#pvT').textContent='Villa '+p+' · progress';const r=v||{status:'',inc:'',remark:'',prio:false};
+ $('#pvSt').value=r.status;$('#pvInc').value=r.inc;$('#pvRm').value=r.remark;$('#pvPr').checked=!!r.prio;$('#pvDate').textContent=fmtD(PCUR.date);
+ $('#dlPgSt').innerHTML=[...new Set(Object.values(PV).map(v=>v.status.trim()))].sort().map(s=>`<option value="${esc(s)}">`).join('');$('#dlInc').innerHTML=INCS.map(n=>`<option value="${esc(n)}">`).join('');
+ for(const el of [$('#pvSt'),$('#pvInc'),$('#pvRm'),$('#pvPr')])el.disabled=!canWrite;$('#pvSave').hidden=!canWrite;pvPreview();
+ $('#pvHist').innerHTML=[...PROG.values()].sort((a,b)=>b.date.localeCompare(a.date)).map(rep=>{const a=rep.rows.find(x=>+x[0]===p);if(!a)return'';const o=pRead(a[3]);return`<li><span>${fmtD(rep.date)}</span><b>${o.pct??'–'}%</b><span>“${esc(a[3]||'—')}”</span></li>`}).join('')||'<li class="note">No other reports.</li>';
+ $('#pvM').classList.add('on');$('#scrim').classList.add('on')}
+function pvPreview(){const o=pRead($('#pvSt').value),alt=PV[PVE]?.alt;$('#pvRead').innerHTML=`<span class="stc" style="--c:${stC(o.stage)}">${esc(stOf(o.stage)?.n||'Could not read')}</span> <b>${o.pct??'–'}%</b> · ${esc(o.label)}${o.next?` · <span class="note">${esc(o.next)}</span>`:''}${alt?`<span class="palt">The priority sheet says “${esc(alt)}” (${pRead(alt).pct??'–'}%). Type the right one above and save to settle it.</span>`:''}`}
+$('#pvSt').addEventListener('input',pvPreview);
+$('#pvOpen').onclick=()=>{const p=PVE;closeAll();selectVilla(p,true)};
+$('#pvSave').onclick=async()=>{const p=PVE,rows=PCUR.rows.map(a=>a.slice());let a=rows.find(x=>+x[0]===p);if(!a){a=[p,'','','','','',0];rows.push(a)}
+ a[3]=$('#pvSt').value.replace(/\s+/g,' ').trim();if(a[7]&&normStatus(a[7])===normStatus(a[3]))a[7]='';else if(a[7]&&$('#pvSt').value!==PV[p]?.status)a[7]='';a[4]=$('#pvInc').value.trim().toUpperCase();a[5]=$('#pvRm').value.trim();a[6]=$('#pvPr').checked?1:0;
+ try{await write('progress',PCUR._id,{...strip(PCUR),rows,editedAt:new Date().toISOString()});closeAll();toast(`Villa ${p} updated in the ${fmtD(PCUR.date)} report.`)}catch(e){toast('Could not save: '+(e?.message||e?.code))}};
+
 /* ---------- DPR editor ---------- */
 let DE=null;const DF=$('#dprF');
 function openDPR(id,plots){if(!canWrite&&!id)return;const d=id?DPRS.get(id):null;DE=d?structuredClone(strip(d)):{date:today(),plots:plots?parsePlots(plots):[],category:'',stage:'',engineer:'',progress:'',activity:'',remarks:'',photos:[]};DE._id=id||null;DE.photos??=[];
@@ -1748,16 +2086,18 @@ async function spInit(cfg){
  let site;try{site=await gx(sPath==='/'?`/sites/${sHost}`:`/sites/${sHost}:${sPath}`)}catch(e){throw new Error(`could not find the SharePoint site ${sHost}${sPath}. In config.js set siteHost to "${sHost}" and sitePath to the part after it, like "/sites/YourSite". (${e.message||e})`)}const S=`/sites/${site.id}`;
  const COLS={rfis:{name:'AKQ RFIs',cols:[['DocId','text'],['Villa','number'],['RFIDate','dateTime'],['Activity','text'],['SubStage','text'],['PrePost','text'],['Floor','text'],['Status','text'],['Contractor','text'],['RaisedBy','text'],['Major','number'],['Minor','number'],['NC','number'],['ClosedDate','dateTime'],['Forced','boolean'],['Payload','note']]},
   dpr:{name:'AKQ DPR',cols:[['DocId','text'],['DPRDate','dateTime'],['Villas','text'],['Activity','text'],['Engineer','text'],['Progress','number'],['Reviewed','boolean'],['Payload','note']]},
+  progress:{name:'AKQ Progress',cols:[['DocId','text'],['ReportDate','dateTime'],['Villas','number'],['FileName','text'],['Payload','note']]},
+  progmap:{name:'AKQ Progress Readings',cols:[['DocId','text'],['Payload','note']]},
   defects:{name:'AKQ Defects',cols:[['DocId','text'],['Villa','number'],['DefectDate','dateTime'],['Severity','text'],['Defect','note'],['Activity','text'],['Floor','text'],['Area','text'],['Contractor','text'],['FoundBy','text'],['Status','text'],['VerifiedOn','dateTime'],['Photos','number'],['Payload','note']]}};
  const colDef=([n,t])=>({name:n,...(t==='text'?{text:{}}:t==='note'?{text:{allowMultipleLines:true,linesForEditing:4}}:t==='number'?{number:{}}:t==='boolean'?{boolean:{}}:{dateTime:{format:'dateOnly'}})});
  const lists=(await gx(`${S}/lists?$select=id,displayName&$top=200`)).value;const LID={};
  for(const [k,d] of Object.entries(COLS)){let l=lists.find(x=>x.displayName===d.name);
   if(!l)l=await gx(`${S}/lists`,{method:'POST',body:JSON.stringify({displayName:d.name,columns:d.cols.map(colDef),list:{template:'genericList'}})});LID[k]=l.id}
  const dt=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s+'T00:00:00Z':null;const t255=s=>String(s??'').slice(0,255);
- const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==null&&v!==undefined));const fieldsOf=(col,id,d)=>clean(col==='defects'?{Title:t255('Villa '+d.plot+' · '+(d.desc||'').slice(0,200)),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,DefectDate:dt(d.date),Severity:t255(d.sev),Defect:String(d.desc||''),Activity:t255(ACT[d.actId]?.name||''),Floor:t255(d.floor),Area:t255(d.area),Contractor:t255(d.contractor),FoundBy:t255(d.raisedBy),Status:t255(d.status),VerifiedOn:dt(d.closedDate),Photos:(d.photos||[]).length,Payload:JSON.stringify(d)}:col==='rfis'?{Title:t255(d.rfiNo||id),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,RFIDate:dt(d.date),Activity:t255(d.category),SubStage:t255(d.subName),PrePost:t255(d.prePost),Floor:t255(d.stage),Status:t255(d.status),Contractor:t255(d.contractor),RaisedBy:t255(d.raisedBy),
+ const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==null&&v!==undefined));const fieldsOf=(col,id,d)=>clean(col==='progress'?{Title:t255('Status '+d.date),DocId:id,ReportDate:dt(d.date),Villas:(d.rows||[]).length,FileName:t255(d.file),Payload:JSON.stringify(d)}:col==='progmap'?{Title:id,DocId:id,Payload:JSON.stringify(d)}:col==='defects'?{Title:t255('Villa '+d.plot+' · '+(d.desc||'').slice(0,200)),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,DefectDate:dt(d.date),Severity:t255(d.sev),Defect:String(d.desc||''),Activity:t255(ACT[d.actId]?.name||''),Floor:t255(d.floor),Area:t255(d.area),Contractor:t255(d.contractor),FoundBy:t255(d.raisedBy),Status:t255(d.status),VerifiedOn:dt(d.closedDate),Photos:(d.photos||[]).length,Payload:JSON.stringify(d)}:col==='rfis'?{Title:t255(d.rfiNo||id),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,RFIDate:dt(d.date),Activity:t255(d.category),SubStage:t255(d.subName),PrePost:t255(d.prePost),Floor:t255(d.stage),Status:t255(d.status),Contractor:t255(d.contractor),RaisedBy:t255(d.raisedBy),
    Major:(d.points||[]).filter(p=>p.sev==='Major').length,Minor:(d.points||[]).filter(p=>p.sev!=='Major').length,NC:(d.checklist||[]).filter(c=>/^(nc|not ?ok)/i.test(c.res||'')).length,ClosedDate:dt(d.closedDate),Forced:!!d.forced?.on,Payload:JSON.stringify(d)}
   :{Title:t255((d.plots||[]).join(', ')||id),DocId:id,DPRDate:dt(d.date),Villas:t255((d.plots||[]).join(', ')),Activity:t255(d.activity||d.category),Engineer:t255(d.engineer),Progress:d.progress===''||d.progress==null?null:+d.progress,Reviewed:!!d.reviewed,Payload:JSON.stringify(d)});
- const ITEM={rfis:new Map(),dpr:new Map(),defects:new Map()},DATA={rfis:new Map(),dpr:new Map(),defects:new Map()},SUBS={rfis:[],dpr:[],defects:[]};
+ const ITEM={rfis:new Map(),dpr:new Map(),defects:new Map(),progress:new Map(),progmap:new Map()},DATA={rfis:new Map(),dpr:new Map(),defects:new Map(),progress:new Map(),progmap:new Map()},SUBS={rfis:[],dpr:[],defects:[],progress:[],progmap:[]};
  async function load(col){let url=`${S}/lists/${LID[col]}/items?$expand=fields($select=DocId,Payload)&$top=999`;const im=new Map(),dm=new Map();
   while(url){const r=await gx(url);for(const it of r.value){const f=it.fields||{};if(!f.DocId)continue;let d={};try{d=JSON.parse(f.Payload||'{}')}catch{}im.set(f.DocId,it.id);dm.set(f.DocId,d)}url=r['@odata.nextLink']}
   ITEM[col]=im;DATA[col]=dm;emit(col)}
@@ -1774,7 +2114,7 @@ async function spInit(cfg){
  const user={can:async()=>true,id:async()=>me.id||acct.localAccountId,me:async()=>({name:me.displayName||acct.name||''})};
  const dls={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   if(/\.xlsx$/i.test(filename)&&!/template/i.test(filename))put('Exports/'+filename,b,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').then(()=>toast('Saved to SharePoint › '+base+' › Exports')).catch(e=>toast('Download saved; SharePoint copy failed: '+e.message));return{status:'saved'}}};
- let rT=0;const resolve=id=>{if(SPPEND.has(id))return;SPPEND.add(id);gx(`${S}/drive/items/${id.slice(3)}?$select=id,@microsoft.graph.downloadUrl`).then(r=>{SPURL.set(id,r['@microsoft.graph.downloadUrl']);clearTimeout(rT);rT=setTimeout(()=>{refresh();if(ED){renderPts();renderG()}if(DE)renderDph();if(FE&&$('#defM').classList.contains('on'))renderDefPh()},150)}).catch(()=>{}).finally(()=>SPPEND.delete(id))};
+ let rT=0;const resolve=id=>{if(SPPEND.has(id))return;SPPEND.add(id);gx(`${S}/drive/items/${id.slice(3)}?$select=id,@microsoft.graph.downloadUrl`).then(r=>{SPURL.set(id,r['@microsoft.graph.downloadUrl']);clearTimeout(rT);rT=setTimeout(()=>{refresh();if(ED){renderPts();renderG();renderCl()}if(DE)renderDph();if(FE&&$('#defM').classList.contains('on'))renderDefPh()},150)}).catch(()=>{}).finally(()=>SPPEND.delete(id))};
  const photoBlob=async id=>{const t=await token();const r=await fetch(`${G}${S}/drive/items/${id.slice(3)}/content`,{headers:{Authorization:'Bearer '+t}});if(!r.ok)throw new Error('photo '+r.status);return r.blob()};
  return{db,assets,user,dls,resolve,photoBlob,site,signOut:()=>app.logoutRedirect({account:acct}),webUrl:site.webUrl}}
 /* ---------- sign-in gate (Microsoft only) + install as an app ---------- */
@@ -1829,11 +2169,11 @@ function closeAll(){const opened=$$('.drawer.on,.modal.on'),had=opened.length,ip
  exitSheets(list,()=>{opened.forEach(x=>x.classList.remove('on'));if(shut){$('#insp').classList.remove('on');M3?.pause();if(ip&&!had){sel=null;paint()}}})}
 $$('[data-close]').forEach(b=>b.onclick=closeAll);$('#scrim').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lpop').hidden||!$('#fabm').hidden){$('#lpop').hidden=true;closeFab()}else closeAll()}});
 $('#bRfi').onclick=()=>openRFI(null,sel);$('#bDpr').onclick=()=>openDPR(null,sel?String(sel):'');$('#navImport').onclick=openImport;
-const VIEWS=['map','register','dpr','defects','insights'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.nav[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='insights')renderIns();if(v==='register')renderReg();if(v==='dpr')renderDpr();if(v==='defects')renderDef();world.classList.toggle('dim',v!=='map'&&!isM());$$('.segtab [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(isM()&&v!=='map'&&SH.det!=='full'&&location.hash.slice(1)===v)setDetent('full');if(v==='map'){if(mode==='3d')S3?.start();else requestAnimationFrame(fit)}else{S3?.pause();hideTip()}}
+const VIEWS=['map','register','dpr','defects','progress','insights'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';document.body.className=document.body.className.replace(/\bpv-\S+/g,'').trim();document.body.classList.add('pv-'+v);$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.nav[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='insights')renderIns();if(v==='register')renderReg();if(v==='dpr')renderDpr();if(v==='defects')renderDef();if(v==='progress'){if(PCUR&&MAPMODE!=='p')setMapMode('p');renderProg()}else if(['register','dpr','defects','insights'].includes(v)&&MAPMODE==='p')setMapMode('q');world.classList.toggle('dim',v!=='map'&&v!=='progress'&&!isM());$$('.segtab [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(isM()&&v!=='map'&&v!=='progress'&&SH.det!=='full'&&location.hash.slice(1)===v)setDetent('full');if(isM()&&v==='progress'&&SH.det==='peek')setDetent('half');if(v==='map'||v==='progress'){if(mode==='3d')S3?.start();else requestAnimationFrame(fit)}else{S3?.pause();hideTip()}}
 $$('.nav[data-v],.segtab [data-v]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v==='map'?'':b.dataset.v;if(b.dataset.v==='map')route();if(isM())$('.sbody').scrollTop=0});addEventListener('hashchange',route);
 function applyWrite(){if(!canWrite&&rSel)selMode(false);$('#bSel').hidden=!canWrite;$('#bRfi').hidden=$('#bDpr').hidden=$('#bDef').hidden=$('#bDefImp').hidden=$('#navImport').hidden=$('#fab').hidden=!canWrite;renderVilla()}
-let raf=0;function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{compute();paint();legend();renderVilla();fillLists();const v=location.hash.slice(1);if(v==='register')renderReg();else if(v==='dpr')renderDpr();else if(v==='defects')renderDef();else if(v==='insights')renderIns();if(tipP)tip.innerHTML=tipHTML(V[tipP]);renderInsp()})}
+let raf=0;function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{compute();computeProg();if(MAPMODE==='p'&&!PCUR)MAPMODE='q';paint();legend();renderVilla();fillLists();const v=location.hash.slice(1);if(v==='register')renderReg();else if(v==='dpr')renderDpr();else if(v==='defects')renderDef();else if(v==='progress')renderProg();else if(v==='insights')renderIns();if(tipP)tip.innerHTML=tipHTML(V[tipP]);renderInsp()})}
 compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requestAnimationFrame(fit);
 (async()=>{const tmr=setTimeout(()=>banner('Still connecting to the shared QC records… the map will light up as soon as they load.'),10000);
  const CFG=window.AKQ_CONFIG;const inClaude=!!window.claude?.use;
@@ -1850,7 +2190,7 @@ compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requ
  if(user){const c=await user.can('data.write').catch(()=>null);if(c===false){canWrite=false;applyWrite()}Promise.resolve(user.me?.()).then(me=>{const n=me?.name||'';if(n){$('#whoN').textContent=n;$('#whoAv').textContent=initials(n)}}).catch(()=>{})}
  let got={r:0,d:0};const ok=()=>{if(got.r&&got.d){clearTimeout(tmr);banner('')}};
  const sub=(col,map,k)=>db.collection(col).onSnapshot(s=>{map.clear();s.docs.forEach(d=>map.set(d.id,{...d.data(),_id:d.id}));syncData();if(!s.metadata.fromCache){got[k]=1;ok()}refresh()},e=>{clearTimeout(tmr);banner('Live updates stopped ('+(e?.code||'error')+'). Reload the page to reconnect.')});
- sub('rfis',REAL.r,'r');sub('dpr',REAL.d,'d');sub('defects',REAL.f,'f')})();
+ sub('rfis',REAL.r,'r');sub('dpr',REAL.d,'d');sub('defects',REAL.f,'f');sub('progress',REAL.pg,'pg');sub('progmap',REAL.pm,'pm')})();
 }
 </script>
 </body></html>
