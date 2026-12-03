@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-03.2">
+<meta name="akq-build" content="2026-12-03.4">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -716,6 +716,28 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
 .segtab{display:flex!important;flex-wrap:nowrap}.segtab button{flex:1 1 0;min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;transition:flex-grow .3s cubic-bezier(.2,.8,.2,1),background-color .15s}
 .segtab [aria-current=page]{flex-grow:2.6}
 @media(max-width:900px){#defM .df{flex-wrap:nowrap;gap:8px}#defM .df [data-close],#defM .df .sp,#defM .df .note:empty{display:none}#defM .df .btn{flex:1;min-width:0;padding:0 10px}#defM .df #defDel{flex:0 0 auto}}
+
+/* bulk select */
+.selc{display:none;width:34px}.selmode .selc{display:table-cell}
+.selc input,.sall input{width:18px;height:18px;margin:0;accent-color:var(--acc);vertical-align:middle;cursor:pointer}
+.selmode tbody tr{cursor:pointer}.selmode tbody tr.on{background:rgba(240,164,90,.13)}
+#bSel[aria-pressed=true]{background:var(--cream);color:var(--onc)}
+.selbar{position:sticky;top:6px;z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 8px 8px 14px;border-radius:999px}
+.selbar[hidden]{display:none}.selbar .sp{flex:1}.sall{display:inline-flex;align-items:center;gap:10px;font:600 14px var(--fu);cursor:pointer}
+.selbar .lnk{border:0;background:none;color:var(--acc);font:600 13px var(--fu);cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+.selbar .btn{height:38px;min-height:38px;border-radius:999px}
+.btn.red{background:var(--red);color:#fff;border-color:transparent}.btn.red:disabled{opacity:.4}
+.rc{position:relative}.rck{flex:none;align-self:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--track2);transition:all .15s}
+.rc.on{border-color:rgba(240,164,90,.6);box-shadow:0 0 0 2px rgba(240,164,90,.35)}.rc.on .rck{background:var(--acc);border-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");background-size:16px;background-position:center;background-repeat:no-repeat}
+.cfm{max-width:460px}.cfm .db p{margin:0 0 10px;line-height:1.5}.cfl{margin:0;padding:0 0 0 18px;font-size:13.5px;line-height:1.7}
+.snack{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;border-radius:999px;font:500 14px var(--fu);box-shadow:var(--shadow);white-space:nowrap}
+.snack[hidden]{display:none}
+@media(max-width:900px){#v-register>.bar #bSel{height:36px;min-height:36px}
+ .selbar{top:2px;border-radius:20px;padding:8px 10px}.selbar .sp{display:none}.selbar .btn{flex:1}.selbar .sall{flex:1 1 auto}
+ .snack{bottom:calc(90px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}}
+:root[data-theme=light] .selmode tbody tr.on{background:rgba(192,96,26,.1)}
+:root[data-theme=light] :is(.snack,.selbar){background:rgba(255,252,247,.95)}
+@media(max-width:900px){#confM{height:auto!important;max-height:80vh;top:auto!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -784,9 +806,11 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
   <label class="ck"><input type="checkbox" id="fMiss"> Missing details</label>
   <label class="ck"><input type="checkbox" id="fForce"> Forced only</label>
   <button class="btn" id="bExport">Export Excel</button>
+  <button class="btn" id="bSel" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Select</span></button>
  </div>
+ <div class="selbar lg" id="rSelBar" hidden><label class="sall"><input type="checkbox" id="rAll" aria-label="Select all shown"><span id="rSelN">0 selected</span></label><button class="lnk" id="rAllM" type="button" hidden></button><span class="sp"></span><button class="btn" id="rSelX" type="button">Cancel</button><button class="btn red" id="rDel" type="button" disabled>Delete</button></div>
  <div class="dnote" id="rNote" hidden></div>
- <div class="tbl glass"><table class="stack"><thead><tr><th>RFI ID</th><th>Date</th><th>Villa</th><th>Activity · sub-stage</th><th>Pre/Post</th><th>Inspected activity</th><th>Contractor</th><th>Raised by</th><th>Major</th><th>Minor</th><th>NC</th><th>Status</th><th>Days</th><th>Flags</th></tr></thead><tbody id="rBody"></tbody></table>
+ <div class="tbl glass"><table class="stack"><thead><tr><th class="selc"><input type="checkbox" id="rAllH" aria-label="Select all shown"></th><th>RFI ID</th><th>Date</th><th>Villa</th><th>Activity · sub-stage</th><th>Pre/Post</th><th>Inspected activity</th><th>Contractor</th><th>Raised by</th><th>Major</th><th>Minor</th><th>NC</th><th>Status</th><th>Days</th><th>Flags</th></tr></thead><tbody id="rBody"></tbody></table>
  <div class="cards" id="rCards"></div>
  <button class="btn more" id="rMore" hidden>Show more</button></div>
 </section>
@@ -924,6 +948,8 @@ th{letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
  <div class="df"><span class="sp"></span><button class="btn" data-close type="button">Close</button><button class="btn pri" id="impGo" type="button" disabled>Import</button></div>
 </div>
 <div class="toast glass" id="toast" role="status"></div>
+<div class="snack glass lg" id="snack" role="status" hidden></div>
+<div class="modal glass cfm" id="confM" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><div class="dh"><h2 id="cfT">Delete?</h2><button class="x" data-close aria-label="Close">×</button></div><div class="db" id="cfB"></div><div class="df"><span class="sp"></span><button class="btn" id="cfNo" data-close type="button">Cancel</button><button class="btn red" id="cfGo" type="button">Delete</button></div></div>
 
 <script src="checklists.js"></script>
 <datalist id="dlFloor"><option value="Plinth"><option value="GF"><option value="FF"><option value="SF"><option value="Terrace"><option value="Staircase"><option value="External"><option value="Compound"></datalist>
@@ -1313,21 +1339,46 @@ function fillLists(){const all=[...RFIS.values()],dp=[...DPRS.values()],df=[...D
 function filtered(){const q=$('#q').value.trim().toLowerCase(),st=$('#fSt').value,ca=$('#fCat').value,co=$('#fCon').value,mi=$('#fMiss').checked,fo=$('#fForce').checked;
  return [...RFIS.values()].filter(r=>(!st||(st==='open')!==isClosed(r.status))&&(!ca||(actOf(r)?.name||r.category)===ca)&&(!co||r.contractor===co)&&(!mi||missing(r).length)&&(!fo||r.forced?.on)&&
  (!q||[r.rfiNo,r.plot,r.plotRaw,r.activity,r.contractor,r.raisedBy,r.category,actOf(r)?.name,SUB[r.subId]?.name,r.stage,r.inspector,r.remarks].join(' ').toLowerCase().includes(q))).sort((a,b)=>rDate(b).localeCompare(rDate(a))||String(b.rfiNo).localeCompare(String(a.rfiNo)))}
-function renderReg(){const rows=filtered();$('#rBody').innerHTML=rows.slice(0,rLim).map(r=>{const t=ttk(r),m=missing(r);return`<tr data-edit="${esc(r._id)}"><td class="nw"><b>${esc(r.rfiNo||'—')}</b></td><td class="nw">${fmtD(rDate(r))}</td><td class="n">${esc(r.plot??r.plotRaw??'')}</td><td>${esc([actOf(r)?.name||r.category,SUB[r.subId]?.name,r.stage].filter(Boolean).join(' · '))}</td><td>${esc(r.prePost||'')}</td><td>${esc(r.activity||'')}</td><td>${esc(r.contractor||'')}</td><td>${esc(r.raisedBy||'')}</td><td class="n">${cnt(r,'Major')||''}</td><td class="n">${cnt(r,'Minor')||''}</td><td class="n">${(r.checklist||[]).filter(c=>resNC(c.res)).length||''}</td><td><span class="tag ${isClosed(r.status)?'c':'o'}">${esc(r.status||'Open')}</span></td><td class="n">${t?t.n+(t.open?' open':''):''}</td><td>${r.forced?.on?`<span class="tag f">Forced${r.forced.by?' · '+esc(r.forced.by):''}</span> `:''}${m.length?`<span class="tag o" title="${esc(m.map(k=>LBL[k]).join(', '))}">${m.length} missing</span>`:''}</td></tr>`}).join('')||`<tr><td colspan="14" class="empty">${RFIS.size?'No RFIs match these filters.':'No RFIs yet. Use Import to load the daily Excel, or + Raise RFI.'}</td></tr>`;
+function renderReg(){const rows=filtered();$('#rBody').innerHTML=rows.slice(0,rLim).map(r=>{const t=ttk(r),m=missing(r);return`<tr data-edit="${esc(r._id)}"${rSel?.has(r._id)?' class="on"':''}><td class="selc"><input type="checkbox" tabindex="-1" aria-label="Select ${esc(r.rfiNo||'RFI')}"${rSel?.has(r._id)?' checked':''}></td><td class="nw"><b>${esc(r.rfiNo||'—')}</b></td><td class="nw">${fmtD(rDate(r))}</td><td class="n">${esc(r.plot??r.plotRaw??'')}</td><td>${esc([actOf(r)?.name||r.category,SUB[r.subId]?.name,r.stage].filter(Boolean).join(' · '))}</td><td>${esc(r.prePost||'')}</td><td>${esc(r.activity||'')}</td><td>${esc(r.contractor||'')}</td><td>${esc(r.raisedBy||'')}</td><td class="n">${cnt(r,'Major')||''}</td><td class="n">${cnt(r,'Minor')||''}</td><td class="n">${(r.checklist||[]).filter(c=>resNC(c.res)).length||''}</td><td><span class="tag ${isClosed(r.status)?'c':'o'}">${esc(r.status||'Open')}</span></td><td class="n">${t?t.n+(t.open?' open':''):''}</td><td>${r.forced?.on?`<span class="tag f">Forced${r.forced.by?' · '+esc(r.forced.by):''}</span> `:''}${m.length?`<span class="tag o" title="${esc(m.map(k=>LBL[k]).join(', '))}">${m.length} missing</span>`:''}</td></tr>`}).join('')||`<tr><td colspan="15" class="empty">${RFIS.size?'No RFIs match these filters.':'No RFIs yet. Use Import to load the daily Excel, or + Raise RFI.'}</td></tr>`;
  $('#rCards').innerHTML=rows.slice(0,rLim).map(rfiCard).join('')||`<p class="empty2">${RFIS.size?'No RFIs match these filters.':'No RFIs yet. Use Import to load the daily Excel, or + Raise RFI.'}</p>`;
  const fx=futureDM().length,rn=$('#rNote');rn.hidden=!fx;if(fx)rn.innerHTML=`<span><b>${fx} RFI${fx==1?' has a date':'s have dates'} in the future.</b> The Excel probably stored day and month the other way round (12/10 read as 10 Dec).</span><button class="btn sm pri" id="fixDM">Fix dates</button>`;
- $('#rMore').hidden=rows.length<=rLim}
+ $('#rMore').hidden=rows.length<=rLim;selUI(rows)}
 function rfiCard(r){const t=ttk(r),m=missing(r),st=V[r.plot]?.state||'none',a=[actOf(r)?.name||r.category,SUB[r.subId]?.name,r.stage].filter(Boolean).join(' · ');const M=cnt(r,'Major'),mi=cnt(r,'Minor'),nc=(r.checklist||[]).filter(c=>resNC(c.res)).length;
- return`<button class="rc glass" data-edit="${esc(r._id)}"><span class="rv s-${st}"><small>Villa</small><b>${esc(r.plot??r.plotRaw??'–')}</b></span>
+ return`<button class="rc glass${rSel?.has(r._id)?' on':''}" data-edit="${esc(r._id)}"${rSel?` aria-pressed="${rSel.has(r._id)}"`:''}>${rSel?'<span class="rck" aria-hidden="true"></span>':''}<span class="rv s-${st}"><small>Villa</small><b>${esc(r.plot??r.plotRaw??'–')}</b></span>
  <span class="rm"><span class="rt"><b class="rid">${esc(r.rfiNo||'—')}</b><span class="rdt">${fmtD(rDate(r))}${r.prePost?' · '+esc(r.prePost):''}</span><span class="tag ${isClosed(r.status)?'c':'o'}">${esc(r.status||'Open')}</span></span>
  <span class="ra">${esc(a||'Activity not set')}</span>${r.activity?`<span class="rs">${esc(r.activity)}</span>`:''}
  <span class="rf">${r.raisedBy?`<span class="who2"><i class="av xs">${esc(initials(r.raisedBy))}</i>${esc(r.raisedBy)}</span>`:''}${r.contractor?`<span>${esc(r.contractor)}</span>`:''}${t?`<span>${t.n} day${t.n==1?'':'s'}${t.open?' open':''}</span>`:''}</span>
  ${M||mi||nc||r.forced?.on||m.length?`<span class="rch">${M?`<span class="sev Major">${M} major</span>`:''}${mi?`<span class="sev Minor">${mi} minor</span>`:''}${nc?`<span class="sev NC">${nc} NC</span>`:''}${r.forced?.on?`<span class="tag f">Forced</span>`:''}${m.length?`<span class="tag o" title="${esc(m.map(k=>LBL[k]).join(', '))}">${m.length} missing</span>`:''}</span>`:''}</span></button>`}
-$('#rCards').onclick=e=>{const b=e.target.closest('[data-edit]');if(b)openRFI(b.dataset.edit)};
+$('#rCards').onclick=e=>{const b=e.target.closest('[data-edit]');if(!b)return;if(rSel)selToggle(b.dataset.edit,e);else openRFI(b.dataset.edit)};
 $('#rNote').onclick=async e=>{if(!e.target.closest('#fixDM'))return;e.target.disabled=true;e.target.textContent='Fixing…';await repairDates();renderReg()};
 ['q','fSt','fCat','fCon','fMiss','fForce'].forEach(id=>$('#'+id).addEventListener('input',()=>{rLim=150;renderReg()}));
 $('#rMore').onclick=()=>{rLim+=150;renderReg()};
-$('#rBody').onclick=e=>{const tr=e.target.closest('tr[data-edit]');if(tr)openRFI(tr.dataset.edit)};
+$('#rBody').onclick=e=>{const tr=e.target.closest('tr[data-edit]');if(!tr)return;if(rSel)selToggle(tr.dataset.edit,e);else openRFI(tr.dataset.edit)};
+/* bulk select + delete for RFIs */
+var rSel=null,rLast=null,rUndo=null;
+function selMode(on){rSel=on?new Set():null;rLast=null;$('#v-register').classList.toggle('selmode',!!on);$('#bSel').setAttribute('aria-pressed',!!on);renderReg();if(on)toast(matchMedia('(pointer:fine)').matches?'Click RFIs to select them. Shift-click selects a range.':'Tap RFIs to select them.',2200)}
+function selToggle(id,e){const rows=filtered().slice(0,rLim).map(r=>r._id);if(e?.shiftKey&&rLast&&rows.includes(rLast)){const a=rows.indexOf(rLast),b=rows.indexOf(id),on=!rSel.has(id);rows.slice(Math.min(a,b),Math.max(a,b)+1).forEach(x=>on?rSel.add(x):rSel.delete(x))}else rSel.has(id)?rSel.delete(id):rSel.add(id);rLast=id;renderReg()}
+function selUI(rows){const bar=$('#rSelBar');bar.hidden=!rSel;if(!rSel)return;const shown=rows.slice(0,rLim).map(r=>r._id),n=rSel.size,allShown=shown.length&&shown.every(x=>rSel.has(x)),some=shown.some(x=>rSel.has(x));
+ for(const c of [$('#rAll'),$('#rAllH')]){c.checked=allShown;c.indeterminate=!allShown&&some}
+ $('#rSelN').textContent=n?`${n} selected`:'Select RFIs';const m=$('#rAllM');m.hidden=!(allShown&&rows.length>shown.length&&n<rows.length);m.textContent=`Select all ${rows.length} matching`;
+ const d=$('#rDel');d.disabled=!n;d.textContent=n?`Delete ${n}`:'Delete'}
+const selShown=on=>{for(const r of filtered().slice(0,rLim))on?rSel.add(r._id):rSel.delete(r._id);renderReg()};
+$('#rAll').onchange=$('#rAllH').onchange=e=>selShown(e.target.checked);
+$('#rAllM').onclick=()=>{filtered().forEach(r=>rSel.add(r._id));renderReg()};
+$('#bSel').onclick=()=>selMode(!rSel);$('#rSelX').onclick=()=>selMode(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rSel&&!document.querySelector('.modal.on,.drawer.on'))selMode(false)});
+$('#rDel').onclick=()=>{const ids=[...rSel].filter(id=>RFIS.has(id));if(!ids.length)return;const list=ids.map(id=>RFIS.get(id));
+ const vil=[...new Set(list.map(r=>r.plot).filter(Boolean))].sort((a,b)=>a-b);
+ $('#cfT').textContent=`Delete ${ids.length} RFI${ids.length==1?'':'s'}?`;
+ $('#cfB').innerHTML=`<p>${ids.length==1?'This RFI is':'These RFIs are'} removed for everyone${SP?' from SharePoint':''}, along with ${ids.length==1?'its':'their'} points and checklist results. You can undo for 15 seconds afterwards.</p><ul class="cfl">${list.slice(0,6).map(r=>`<li><b>${esc(r.rfiNo||'—')}</b> · Villa ${esc(r.plot??'–')} · ${esc(actOf(r)?.name||r.category||'')}</li>`).join('')}${list.length>6?`<li class="note">and ${list.length-6} more${vil.length?` across ${vil.length} villa${vil.length==1?'':'s'}`:''}</li>`:''}</ul>`;
+ $('#cfGo').textContent=`Delete ${ids.length}`;$('#cfGo').onclick=()=>bulkDelete(ids);$('#confM').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#cfNo').focus(),50)};
+async function bulkDelete(ids){const go=$('#cfGo');go.disabled=true;const keep=ids.map(id=>[id,strip(RFIS.get(id))]).filter(x=>x[1]);let ok=0,fail=[];const q=[...keep];
+ const wk=async()=>{while(q.length){const [id]=q.shift();try{await db.collection('rfis').doc(id).delete();ok++}catch(e){fail.push(id)}go.textContent=`Deleting ${ok+fail.length}/${keep.length}…`}};
+ await Promise.all([wk(),wk(),wk(),wk()]);go.disabled=false;closeAll();selMode(false);
+ const done=keep.filter(([id])=>!fail.includes(id));rUndo=done;
+ snack(`${ok} RFI${ok==1?'':'s'} deleted${fail.length?` · ${fail.length} could not be deleted`:''}`,done.length?'Undo':null,async()=>{const L=rUndo;rUndo=null;if(!L)return;let n=0;for(const [id,d] of L){try{await write('rfis',id,d);n++}catch(e){}}toast(`${n} RFI${n==1?'':'s'} restored.`)})}
+function snack(msg,act,fn){const el=$('#snack');el.innerHTML=`<span>${esc(msg)}</span>${act?`<button class="btn sm pri" type="button">${esc(act)}</button>`:''}`;el.hidden=false;clearTimeout(snack.h);
+ if(act)el.querySelector('button').onclick=()=>{el.hidden=true;clearTimeout(snack.h);fn()};snack.h=setTimeout(()=>{el.hidden=true;rUndo=null},15000)}
 
 /* ---------- DPR list ---------- */
 function renderDpr(){const q=$('#dq').value.trim().toLowerCase();const rows=[...DPRS.values()].filter(d=>!q||[d.plots?.join(' '),d.activity,d.engineer,d.category,d.stage,d.remarks].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -1781,7 +1832,7 @@ $('#bRfi').onclick=()=>openRFI(null,sel);$('#bDpr').onclick=()=>openDPR(null,sel
 const VIEWS=['map','register','dpr','defects','insights'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.nav[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='insights')renderIns();if(v==='register')renderReg();if(v==='dpr')renderDpr();if(v==='defects')renderDef();world.classList.toggle('dim',v!=='map'&&!isM());$$('.segtab [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(isM()&&v!=='map'&&SH.det!=='full'&&location.hash.slice(1)===v)setDetent('full');if(v==='map'){if(mode==='3d')S3?.start();else requestAnimationFrame(fit)}else{S3?.pause();hideTip()}}
 $$('.nav[data-v],.segtab [data-v]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v==='map'?'':b.dataset.v;if(b.dataset.v==='map')route();if(isM())$('.sbody').scrollTop=0});addEventListener('hashchange',route);
-function applyWrite(){$('#bRfi').hidden=$('#bDpr').hidden=$('#bDef').hidden=$('#bDefImp').hidden=$('#navImport').hidden=$('#fab').hidden=!canWrite;renderVilla()}
+function applyWrite(){if(!canWrite&&rSel)selMode(false);$('#bSel').hidden=!canWrite;$('#bRfi').hidden=$('#bDpr').hidden=$('#bDef').hidden=$('#bDefImp').hidden=$('#navImport').hidden=$('#fab').hidden=!canWrite;renderVilla()}
 let raf=0;function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{compute();paint();legend();renderVilla();fillLists();const v=location.hash.slice(1);if(v==='register')renderReg();else if(v==='dpr')renderDpr();else if(v==='defects')renderDef();else if(v==='insights')renderIns();if(tipP)tip.innerHTML=tipHTML(V[tipP]);renderInsp()})}
 compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requestAnimationFrame(fit);
 (async()=>{const tmr=setTimeout(()=>banner('Still connecting to the shared QC records… the map will light up as soon as they load.'),10000);
