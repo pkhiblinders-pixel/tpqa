@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-06.2">
+<meta name="akq-build" content="2026-12-06.3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -833,6 +833,43 @@ body.pmode #pins,body.pmode #glows{display:none}
 @keyframes pulse{50%{opacity:.3}}
 @media(min-width:901px){.sync{top:84px}.sync .smt{display:none}}@media(max-width:900px){.sync .lgt{display:none}.sync{left:auto;right:64px;transform:none;top:calc(14px + env(safe-area-inset-top));height:40px;font-size:12.5px;padding:0 12px;white-space:nowrap;max-width:calc(100vw - 250px)}.sync .btn{height:30px;min-height:30px;padding:0 10px}}
 :root[data-theme=light] .sync{background:rgba(255,252,247,.95)}
+
+/* insights: points */
+.insw{grid-column:1/-1}
+.insh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.insh h3{margin:0;flex:1 1 auto}
+.isev{display:flex}.isev button{padding:0 14px;white-space:nowrap}.isev button b{font:600 11px var(--fm);margin-left:4px;opacity:.75}.isev [aria-pressed=true]{background:var(--cream)!important;color:var(--onc)!important}
+.insf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.insf input[type=search]{flex:1 1 220px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);padding:0 12px;font:15px var(--fu)}
+.insf select{flex:1 1 150px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);padding:0 10px;font:14px var(--fu);min-width:0}
+.insf .ck{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;padding:0 6px}.insf .ck input{width:16px;height:16px;accent-color:var(--acc)}
+.insn{margin:0 0 10px;line-height:1.5}.insn b{color:var(--ink)}
+.pgl{display:flex;flex-direction:column;gap:6px}
+.pg{border:1px solid var(--line);border-radius:14px;background:var(--track);overflow:hidden}
+.pg>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"s t n" "s m m";gap:3px 10px;padding:10px 12px;align-items:start}
+.pg>summary::-webkit-details-marker{display:none}
+.pg>summary .sev{grid-area:s;margin-top:1px}.pgt{grid-area:t;font-size:14px;font-weight:600;line-height:1.35}.pgt small{font-weight:400;color:var(--mute)}
+.pgn{grid-area:n;font:600 14px var(--fm);color:var(--acc)}.pgm{grid-area:m;font-size:12px;color:var(--mute);line-height:1.4}.pgm em{font-style:normal;color:var(--red)}
+.pg[open]>summary{background:rgba(240,164,90,.08);border-bottom:1px solid var(--line)}
+.occ{list-style:none;margin:0;padding:4px;display:flex;flex-direction:column;gap:2px}
+.occb{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;padding:9px 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;cursor:pointer}.occb:hover{background:var(--track)}
+.oc1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}.oc1 b{color:var(--ink);font-size:13.5px}.oc1 .tag{margin-left:auto}
+.oc2{font-size:13.5px;line-height:1.4}.oc2 em{color:var(--mute);font-style:normal}.oc3{font-size:12px;color:var(--mute)}
+.oc4{display:flex;gap:6px;margin-top:4px}.oc4 img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.oc4 i{align-self:center;font:600 12px var(--fm);color:var(--mute);font-style:normal}
+.actd,.whod{border-top:1px solid var(--line)}.actd:first-of-type,.whod:first-of-type{border-top:0}
+.actd>summary,.whod>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 4px}
+.actd>summary::-webkit-details-marker,.whod>summary::-webkit-details-marker,.allp>summary::-webkit-details-marker{display:none}
+.actd>summary::before,.whod>summary::before,.allp>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .2s;flex:none;margin-right:2px}
+.actd[open]>summary::before,.whod[open]>summary::before,.allp[open]>summary::before{transform:rotate(45deg)}
+.an{flex:1 1 200px;font-weight:600;font-size:14.5px}.ac{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ac em{font-style:normal;font-size:12px;color:var(--red);font-weight:600}
+.act3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;padding:4px 0 14px}.act3 h4{margin:0 0 8px;font:600 13px var(--fu);display:flex;align-items:center;gap:8px}.act3>div{display:flex;flex-direction:column;gap:6px}
+.wn{flex:1 1 220px;display:flex;flex-direction:column;gap:2px}.wn b{font-size:15px}.wn span{font-size:12px;color:var(--mute)}
+.wr{font-size:13px;color:var(--mute)}.wr b{font:500 20px var(--fd);color:var(--red);margin-right:3px}.wt{flex-basis:100%;font-size:12.5px;color:var(--mute);padding-left:17px}
+.whod>.pgb{padding:0 0 12px 17px;display:flex;flex-direction:column;gap:6px}.actd>.pgb{padding-left:17px}
+.rh{margin:10px 0 4px;font:600 12.5px var(--fu);display:flex;align-items:center;gap:8px}
+.allp{margin-top:8px}.allp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 0;font-size:13.5px;font-weight:600;color:var(--acc)}.allp{display:flex;flex-direction:column;gap:6px}
+.sev.NC{background:rgba(143,47,59,.2);color:#e98b96;border-color:rgba(143,47,59,.5)}
+:root[data-theme=light] .sev.NC{color:#8f2f3b}
+:root[data-theme=light] :is(.insf input[type=search],.insf select){background:#fff}
+@media(max-width:900px){.isev{width:100%}.isev button{flex:1;padding:0 6px;font-size:13px}.pg>summary{padding:10px}.whod>.pgb,.actd>.pgb{padding-left:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -1523,8 +1560,65 @@ function renderIns(){const all=[...RFIS.values()];const closed=all.filter(r=>isC
  <div><b>${all.filter(r=>missing(r).length).length}</b><span>records with missing details</span></div><div><b>${pp.Pre} / ${pp.Post}</b><span>pre / post inspections</span></div></div></div>
  <div class="glass"><h3>Issue classification by activity</h3>${cat.length?hb(cat.map(x=>({...x,lab:`${x.M} maj · ${x.m} min · ${x.nc} NC`})),cmax,[['M','var(--red)'],['nc','#8f2f3b'],['m','var(--amb)']]):'<p class="empty">No data yet.</p>'}</div>
  <div class="glass"><h3>Contractors · open vs total RFIs</h3>${con.length?hb(con.map(x=>({...x,c:x.n-x.o,lab:`${x.o} open / ${x.n}${x.f?' · '+x.f+' forced':''}`})),omax,[['o','var(--red)'],['c','var(--grn)']]):'<p class="empty">No data yet.</p>'}</div>
- <div class="glass"><h3>Engineers · average days to close</h3>${eng.length?hb(eng.map(x=>{const a=x.days.length?x.days.reduce((p,q)=>p+q,0)/x.days.length:0;return{...x,a,lab:`${x.days.length?a.toFixed(1)+' d':'–'} · ${x.n} RFIs`}}),emax,[['a','var(--acc)']]):'<p class="empty">No data yet.</p>'}</div>`}
+ <div class="glass"><h3>Engineers · average days to close</h3>${eng.length?hb(eng.map(x=>{const a=x.days.length?x.days.reduce((p,q)=>p+q,0)/x.days.length:0;return{...x,a,lab:`${x.days.length?a.toFixed(1)+' d':'–'} · ${x.n} RFIs`}}),emax,[['a','var(--acc)']]):'<p class="empty">No data yet.</p>'}</div>
+ <div class="glass insw" id="insPts"></div><div class="glass insw" id="insAct"></div><div class="glass insw" id="insRep"></div>`;renderPoints()}
 
+/* ---------- insights: the points themselves ---------- */
+const STOPW=new Set('the a an of to in on at for and or is are be with by from as not no near all any this that it its was were has have had shall should done do provide provided required found observed given same also into per'.split(' '));
+const toks=t=>[...new Set(String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOPW.has(w)&&!/^\d+$/.test(w)).map(w=>w.replace(/(ings|ing|ies|ed|es|s)$/,'')).filter(Boolean))];
+function allPoints(){const P=[];
+ for(const r of RFIS.values()){const a=actOf(r);const b={r,src:'rfi',villa:r.plot,date:rDate(r),act:a?.name||r.category||'Unclassified',actId:a?.id||'_',con:(r.contractor||'').trim()||'Contractor not given',eng:(r.raisedBy||'').trim()||'Engineer not given',ropen:!isClosed(r.status)};
+  for(const x of r.points||[]){if(!x.text&&!x.photos?.length)continue;P.push({...b,sev:x.sev==='Major'?'Major':'Minor',text:x.text||'(photo only)',rm:x.rm||'',photos:x.photos||[],open:b.ropen&&!x.done})}
+  for(const c of r.checklist||[])if(resNC(c.res))P.push({...b,sev:'NC',text:c.text,rm:c.rm||'',photos:c.photos||[],open:b.ropen,ref:c.ref})}
+ for(const d of DEFS.values())P.push({d,src:'def',villa:d.plot,date:dDate(d),act:ACT[d.actId]?.name||'Unclassified',actId:d.actId||'_',con:(d.contractor||'').trim()||'Contractor not given',eng:(d.raisedBy||'').trim()||'Engineer not given',sev:d.sev==='Major'?'Major':'Minor',text:d.desc||'(photo only)',rm:[d.floor,d.area,d.remarks].filter(Boolean).join(' · '),photos:d.photos||[],open:defOpen(d)});
+ return P}
+/* the same point written slightly differently counts as one: same severity and at least half the key words shared */
+function clusterPts(L){const C=[];for(const p of L){const tk=p.tk||(p.tk=toks(p.text));let best=null,bs=0;
+  for(const c of C){if(c.sev!==p.sev)continue;if(c.low===p.text.trim().toLowerCase()){best=c;bs=1;break}if(!tk.length)continue;const n=tk.filter(w=>c.ts.has(w)).length;let j=n/(tk.length+c.ts.size-n||1);if(n>=3&&n/Math.min(tk.length,c.ts.size)>=.99)j=Math.max(j,.5);if(j>bs){bs=j;best=c}}
+  if(best&&bs>=.5)best.items.push(p);else C.push({sev:p.sev,low:p.text.trim().toLowerCase(),ts:new Set(tk),items:[p]})}
+ for(const c of C){const f={};for(const p of c.items)f[p.text]=(f[p.text]||0)+1;c.text=Object.entries(f).sort((a,b)=>b[1]-a[1])[0][0];c.vars=Object.keys(f).length}
+ return C.sort((a,b)=>b.items.length-a.items.length||(b.items.some(p=>p.open)-a.items.some(p=>p.open)))}
+const tally=L=>{const t={};for(const x of L)t[x]=(t[x]||0)+1;return Object.entries(t).sort((a,b)=>b[1]-a[1])};
+const sevLab=s=>s==='NC'?'Checklist NC':s;
+function occRow(p){const id=p.src==='rfi'?p.r._id:p.d._id;return`<li><button type="button" ${p.src==='rfi'?`data-edit="${esc(id)}"`:`data-def="${esc(id)}"`} class="occb">
+ <span class="oc1"><b>Villa ${esc(p.villa??'–')}</b><span>${p.src==='rfi'?'RFI '+esc(p.r.rfiNo||'—'):'Defect'}</span><span>${fmtD(p.date)}</span><span class="tag ${p.open?'o':'c'}">${p.open?'open':p.src==='rfi'&&!p.ropen?'closed':'resolved'}</span></span>
+ <span class="oc2">${esc(p.text)}${p.rm?`<em> — ${esc(p.rm)}</em>`:''}</span>
+ <span class="oc3">${esc(p.act)} · ${esc(p.con)} · raised by ${esc(p.eng)}${p.ref?' · '+esc(p.ref):''}</span>
+ ${p.photos.length?`<span class="oc4">${p.photos.slice(0,4).map(ph=>`<img src="${blob(ph)}" alt="" loading="lazy">`).join('')}${p.photos.length>4?`<i>+${p.photos.length-4}</i>`:''}</span>`:''}</button></li>`}
+const LZ=new Map();let lzN=0;
+function ptGroup(c,{who}={}){const it=c.items,vil=[...new Set(it.map(p=>p.villa))].sort((a,b)=>a-b),open=it.filter(p=>p.open).length,k='g'+(++lzN);
+ LZ.set(k,()=>`<ul class="occ">${[...it].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(occRow).join('')}</ul>`);
+ const nm=L=>{const t=tally(L);return t.slice(0,3).map(([n,x])=>esc(n)+(x>1?' ×'+x:'')).join(', ')+(t.length>3?' +'+(t.length-3):'')};const by=[who==='con'?'raised by '+nm(it.map(p=>p.eng)):nm(it.map(p=>p.con))];
+ return`<details class="pg" data-lz="${k}"><summary><span class="sev ${c.sev}">${c.sev==='NC'?'NC':c.sev}</span><span class="pgt">${esc(c.text)}${c.vars>1?`<small> · written ${c.vars} ways</small>`:''}</span><b class="pgn">${it.length>1?'×'+it.length:''}</b>
+ <span class="pgm">${vil.length>1?vil.length+' villas: ':'Villa '}${vil.slice(0,8).join(', ')}${vil.length>8?'…':''} · ${open?`<em>${open} open</em>`:'all resolved'}${by.length?' · '+by.join(', '):''}</span></summary><div class="pgb"></div></details>`}
+let INS={sev:'Major',q:'',act:'',con:'',eng:'',open:false,lim:30,rep:'con'};
+function renderPoints(){const P=allPoints(),el=$('#insPts');if(!el)return;LZ.clear();
+ const n=s=>P.filter(p=>p.sev===s).length,f=P.filter(p=>p.sev===INS.sev&&(!INS.act||p.actId===INS.act)&&(!INS.con||p.con===INS.con)&&(!INS.eng||p.eng===INS.eng)&&(!INS.open||p.open)&&(!INS.q||[p.text,p.rm,p.villa,p.con,p.eng,p.act].join(' ').toLowerCase().includes(INS.q)));
+ const C=clusterPts(f),rep=C.filter(c=>c.items.length>1).length;const opts=(L,cur,all)=>`<option value="">${all}</option>`+L.map(([v,lab])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(lab)}</option>`).join('');
+ el.innerHTML=`<div class="insh"><h3>Major &amp; minor points</h3><div class="seg3 isev" role="group" aria-label="Kind of point">${['Major','Minor','NC'].map(s=>`<button type="button" data-isev="${s}" aria-pressed="${INS.sev===s}">${sevLab(s)} <b>${n(s)}</b></button>`).join('')}</div></div>
+ <div class="insf"><input type="search" id="iq" placeholder="Search the points…" value="${esc(INS.q)}"><select id="iAct">${opts(tally(P.map(p=>p.actId+'|'+p.act)).map(([k])=>k.split('|')),INS.act,'All activities')}</select><select id="iCon">${opts(tally(P.map(p=>p.con)).map(([k])=>[k,k]),INS.con,'All contractors')}</select><select id="iEng">${opts(tally(P.map(p=>p.eng)).map(([k])=>[k,k]),INS.eng,'All engineers')}</select><label class="ck"><input type="checkbox" id="iOpen"${INS.open?' checked':''}> Open only</label></div>
+ <p class="note insn">${f.length} ${sevLab(INS.sev).toLowerCase()} point${f.length==1?'':'s'} in ${C.length} distinct issue${C.length==1?'':'s'}${rep?`, <b>${rep} repeated</b> on more than one villa or RFI`:''}. Tap an issue to see every place it was reported.</p>
+ <div class="pgl">${C.slice(0,INS.lim).map(c=>ptGroup(c)).join('')||'<p class="empty">No points match.</p>'}</div>${C.length>INS.lim?`<button class="btn more" type="button" id="iMore">Show ${Math.min(30,C.length-INS.lim)} more issues</button>`:''}`;
+ renderByAct(P);renderRepeat(P)}
+function renderByAct(P){const el=$('#insAct');if(!el)return;const A={};for(const p of P){const a=A[p.actId]??={id:p.actId,name:p.act,L:[]};a.L.push(p)}
+ const L=Object.values(A).sort((a,b)=>b.L.length-a.L.length);
+ el.innerHTML=`<div class="insh"><h3>Issue classification · what was found</h3><span class="note">by activity, with the actual points</span></div>`+(L.map(a=>{const c=s=>a.L.filter(p=>p.sev===s).length,o=a.L.filter(p=>p.open).length,k='a'+(++lzN);
+  LZ.set(k,()=>`<div class="act3">${['Major','Minor','NC'].map(s=>{const G=clusterPts(a.L.filter(p=>p.sev===s));return`<div><h4><span class="sev ${s}">${sevLab(s)}</span> ${c(s)}</h4>${G.map(g=>ptGroup(g)).join('')||'<p class="note">None.</p>'}</div>`}).join('')}</div>`);
+  return`<details class="actd" data-lz="${k}"><summary><span class="an">${esc(a.id&&a.id!=='_'?a.id+' · ':'')}${esc(a.name)}</span><span class="ac"><span class="sev Major">${c('Major')} major</span><span class="sev Minor">${c('Minor')} minor</span><span class="sev NC">${c('NC')} NC</span>${o?`<em>${o} open</em>`:''}</span></summary><div class="pgb"></div></details>`}).join('')||'<p class="empty">No points recorded yet.</p>')}
+function renderRepeat(P){const el=$('#insRep');if(!el)return;const who=INS.rep,key=who==='con'?'con':'eng';const W={};for(const p of P)(W[p[key]]??=[]).push(p);
+ const rows=Object.entries(W).map(([name,L])=>{const C=clusterPts(L),R=C.filter(c=>c.items.length>1);return{name,L,C,R,rp:R.reduce((a,c)=>a+c.items.length,0)}}).sort((a,b)=>b.R.length-a.R.length||b.L.length-a.L.length);
+ el.innerHTML=`<div class="insh"><h3>Repeated points</h3><div class="seg3 isev" role="group" aria-label="Group by"><button type="button" data-irep="con" aria-pressed="${who==='con'}">By contractor</button><button type="button" data-irep="eng" aria-pressed="${who==='eng'}">By engineer</button></div></div>
+ <p class="note insn">${who==='con'?'The same issue found again in the same contractor’s work, on another villa or RFI.':'The same issue reported again in the RFIs and defects each engineer raised.'} Tap a name for the repeated points and everything they ${who==='con'?'were given':'reported'}.</p>`+
+ rows.map(x=>{const k='r'+(++lzN),M=x.L.filter(p=>p.sev==='Major').length,m=x.L.filter(p=>p.sev==='Minor').length,nc=x.L.filter(p=>p.sev==='NC').length,top=x.R[0];
+  LZ.set(k,()=>`${x.R.length?`<h4 class="rh">Repeated (${x.R.length} issue${x.R.length==1?'':'s'}, ${x.rp} times)</h4>${x.R.map(c=>ptGroup(c,{who})).join('')}`:'<p class="note">No repeated points.</p>'}
+   <details class="allp"><summary>All ${x.L.length} point${x.L.length==1?'':'s'} ${who==='con'?'given':'reported'} · ${M} major, ${m} minor, ${nc} NC</summary>${['Major','Minor','NC'].map(s=>{const G=x.C.filter(c=>c.sev===s);return G.length?`<h4 class="rh"><span class="sev ${s}">${sevLab(s)}</span></h4>${G.map(c=>ptGroup(c,{who})).join('')}`:''}).join('')}</details>`);
+  return`<details class="whod" data-lz="${k}"><summary><span class="wn"><b>${esc(x.name)}</b><span>${x.L.length} points · ${M} major · ${m} minor · ${nc} NC</span></span><span class="wr">${x.R.length?`<b>${x.R.length}</b> repeated`:'<span class="note">none repeated</span>'}</span>${top?`<span class="wt">Most repeated: “${esc(top.text)}” ×${top.items.length}</span>`:''}</summary><div class="pgb"></div></details>`}).join('')}
+$('#ins').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset.lz)return;const b=d.querySelector(':scope>.pgb');if(b&&!b.childElementCount){const f=LZ.get(d.dataset.lz);if(f)b.innerHTML=f()}},true);
+$('#ins').addEventListener('click',e=>{const b=e.target.closest('[data-isev],[data-irep],#iMore,[data-edit],[data-def]');if(!b)return;
+ if(b.dataset.isev){INS.sev=b.dataset.isev;INS.lim=30;renderPoints()}else if(b.dataset.irep){INS.rep=b.dataset.irep;renderPoints()}else if(b.id==='iMore'){INS.lim+=30;renderPoints()}
+ else if(b.dataset.edit){e.preventDefault();openRFI(b.dataset.edit)}else if(b.dataset.def){e.preventDefault();openDef(b.dataset.def)}});
+$('#ins').addEventListener('change',e=>{const t=e.target;if(t.id==='iAct')INS.act=t.value;else if(t.id==='iCon')INS.con=t.value;else if(t.id==='iEng')INS.eng=t.value;else if(t.id==='iOpen')INS.open=t.checked;else return;INS.lim=30;renderPoints()});
+$('#ins').addEventListener('input',e=>{if(e.target.id!=='iq')return;INS.q=e.target.value.trim().toLowerCase();clearTimeout(renderPoints.t);renderPoints.t=setTimeout(()=>{const pos=e.target.selectionStart;renderPoints();const q=$('#iq');q.focus();q.setSelectionRange(pos,pos)},200)});
 /* ---------- RFI editor ---------- */
 let ED=null,busy=0;const F=$('#edF');
 $('#actSel').innerHTML='<option value="">Choose activity</option>'+QC.groups.map(g=>`<optgroup label="${esc(g)}">${QC.acts.filter(a=>a.g===g).map(a=>`<option value="${a.id}">${a.id} · ${esc(a.name)}</option>`).join('')}</optgroup>`).join('');
