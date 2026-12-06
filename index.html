@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-03.7">
+<meta name="akq-build" content="2026-12-06.2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -827,6 +827,12 @@ body.pmode #pins,body.pmode #glows{display:none}
 @media(max-width:900px){.pleg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}}
 .mseg,.pleg button,.mseg button{flex:none}.pleg{flex:0 1 auto;min-width:0}
 @media(max-width:900px){.chiprow:has(.pleg){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pleg{flex:none}}
+.btn.pri2{border-color:var(--grn);color:var(--grn)}
+.sync{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 24px));padding:7px 8px 7px 14px;border-radius:999px;font:500 13px var(--fu);box-shadow:var(--shadow)}
+.sync[hidden]{display:none}.sync span{line-height:1.35}.sync i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--amb)}.sync.off i{background:var(--mute)}.sync.busy i{background:var(--acc);animation:pulse 1s infinite}.sync.err i{background:var(--red)}.sync:not(:has(button)){padding-right:16px}
+@keyframes pulse{50%{opacity:.3}}
+@media(min-width:901px){.sync{top:84px}.sync .smt{display:none}}@media(max-width:900px){.sync .lgt{display:none}.sync{left:auto;right:64px;transform:none;top:calc(14px + env(safe-area-inset-top));height:40px;font-size:12.5px;padding:0 12px;white-space:nowrap;max-width:calc(100vw - 250px)}.sync .btn{height:30px;min-height:30px;padding:0 10px}}
+:root[data-theme=light] .sync{background:rgba(255,252,247,.95)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -979,7 +985,7 @@ body.pmode #pins,body.pmode #glows{display:none}
   <fieldset><legend>General photos</legend><div class="thumbs" id="gph"></div></fieldset>
   <p class="note" id="edMeta"></p>
  </form>
- <div class="df"><button class="btn" id="edDel" type="button" hidden>Delete</button><span class="sp"></span><span class="note" id="edBusy"></span><button class="btn" data-close type="button">Cancel</button><button class="btn pri" id="edSave" type="button">Save RFI</button></div>
+ <div class="df"><button class="btn" id="edDel" type="button" hidden>Delete</button><span class="sp"></span><span class="note" id="edBusy"></span><button class="btn" id="edPdf" type="button" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>PDF</span></button><button class="btn" data-close type="button">Cancel</button><button class="btn pri" id="edSave" type="button">Save RFI</button></div>
 </div>
 
 <!-- Villa inspector -->
@@ -1054,6 +1060,7 @@ body.pmode #pins,body.pmode #glows{display:none}
  <div class="df"><span class="sp"></span><button class="btn" data-close type="button">Close</button><button class="btn pri" id="impGo" type="button" disabled>Import</button></div>
 </div>
 <div class="toast glass" id="toast" role="status"></div>
+<div class="sync glass" id="sync" role="status" hidden></div>
 <div class="snack glass lg" id="snack" role="status" hidden></div>
 <div class="modal glass cfm" id="confM" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><div class="dh"><h2 id="cfT">Delete?</h2><button class="x" data-close aria-label="Close">×</button></div><div class="db" id="cfB"></div><div class="df"><span class="sp"></span><button class="btn" id="cfNo" data-close type="button">Cancel</button><button class="btn red" id="cfGo" type="button">Delete</button></div></div>
 
@@ -1073,7 +1080,7 @@ const today=()=>ymd(new Date());
 const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00');return isNaN(d)?s:d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'})};
 const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
 const isClosed=s=>/clos|verif|approv|accept|complet|done/i.test(s||'');
-const blob=id=>String(id).startsWith('sp:')?spPhoto(id):'/_blob/'+encodeURIComponent(id);
+const blob=id=>/^(sp|local):/.test(String(id))?spPhoto(id):'/_blob/'+encodeURIComponent(id);
 const CATS=['Earthwork & excavation','Foundation (PCC / footing)','Plinth & DPC','RCC columns','RCC beams & slab','Blockwork / masonry','Plastering','Waterproofing','Electrical','Plumbing & sanitary','Flooring & tiling','Doors & windows','Painting & finishes','External development'];
 const STAGES=['Footing','Plinth','Ground floor','First floor','Second floor','Terrace','Finishing','Handover'];
 const QC=window.QC||{groups:[],acts:[]};const ACT={},SUB={};
@@ -1529,7 +1536,7 @@ function openRFI(id,plot,act){if(!canWrite&&!id)return;const r=id?RFIS.get(id):n
  for(const el of F.elements){if(!el.name||el.name==='ttk')continue;if(el.name==='forced')el.checked=!!ED.forced.on;else if(el.name==='subId')continue;else{setVal(el,el.name.startsWith('forced')?ED.forced[{forcedBy:'by',forcedName:'name',forcedReason:'reason'}[el.name]]:ED[el.name]);if(el.name==='actId')fillSubSel()}}
  setVal(F.elements.subId,SUB[ED.subId]?ED.subId:'');
  const ic=$('#impCat');ic.hidden=!(r&&r.category&&(!r.actId||!r.subId));ic.textContent=r?.category?`Imported as “${r.category}”${r.actId?'':' — activity matched automatically, please confirm'}. Pick Pre or Post to load its checklist.`:'';
- $('#edT').textContent=id?'RFI '+(ED.rfiNo||''):'Raise RFI';$('#edDel').hidden=!id||!canWrite;$('#edSave').hidden=!canWrite;
+ $('#edT').textContent=id?'RFI '+(ED.rfiNo||''):'Raise RFI';$('#edPdf').hidden=!id;$('#edPdf').classList.toggle('pri2',isClosed(ED.status));$('#edDel').hidden=!id||!canWrite;$('#edSave').hidden=!canWrite;
  $('#edMeta').textContent=r?`Created ${fmtD((r.createdAt||'').slice(0,10))}${r.updatedAt?' · last saved '+new Date(r.updatedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):''}${r.source==='excel'?' · from Excel':''}`:'';
  syncEd();renderSpec();renderPts();renderCl();renderG();$('#drawer').classList.add('on');$('#scrim').classList.add('on');F.scrollTop=0;setTimeout(()=>F.elements[id?'activity':'rfiNo'].focus(),50)}
 function readF(){for(const el of F.elements){if(!el.name||el.name==='ttk')continue;if(el.name==='forced')ED.forced.on=el.checked;else if(el.name.startsWith('forced'))ED.forced[{forcedBy:'by',forcedName:'name',forcedReason:'reason'}[el.name]]=el.value.trim();else ED[el.name]=el.type==='textarea'?el.value:el.value.trim()}
@@ -1651,7 +1658,7 @@ $('#defFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
  catch(err){toast('Import failed: '+(err?.message||err))}};
 /* ---------- villa report: one PDF with every defect, RFI point, checklist result and DPR, with photos ---------- */
 let JP=null;const loadPDF=()=>JP||(JP=(window.jspdf?Promise.resolve():loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')).then(()=>window.jspdf.jsPDF).catch(e=>{JP=null;throw new Error('the PDF library did not load. Check the connection and try again.')}));
-async function photoJpeg(id){let b;if(String(id).startsWith('sp:')){if(!SP)return null;b=await SP.photoBlob(id)}else{const r=await fetch(blob(id));if(!r.ok)return null;b=await r.blob()}
+async function photoJpeg(id){let b;if(/^(sp|local):/.test(String(id))){if(!SP)return null;b=await SP.photoBlob(id)}else{const r=await fetch(blob(id));if(!r.ok)return null;b=await r.blob()}
  const bm=await createImageBitmap(b);const k=Math.min(1,1100/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close?.();return{data:c.toDataURL('image/jpeg',.72),w:c.width,h:c.height}}
 async function villaReport(p,btn){p=parseInt(p);if(!(p>=1&&p<=N)){toast('Enter a villa number between 1 and '+N+'.');return}
  const v=V[p];if(!v.rfis.length&&!v.defs.length&&!v.dprs.length){toast(`Villa ${p} has nothing recorded yet.`);return}
@@ -1719,6 +1726,61 @@ async function villaReport(p,btn){p=parseInt(p);if(!(p>=1&&p<=N)){toast('Enter a
   toast(`Villa ${p} report ready${ids.length?` with ${IMG.size} photo${IMG.size==1?'':'s'}`:''}.`)}
  catch(e){if(e?.code!=='cancelled')toast('Report not completed: '+(e?.message||e?.code||e))}
  finally{if(btn){btn.disabled=false;btn.innerHTML=lab}}}
+/* ---------- one RFI as a PDF: details, points with photos, checklist with NC photos, general photos, sign-off ---------- */
+async function rfiPdf(r,btn){const lab=btn?.innerHTML;const say=t=>{if(btn)btn.textContent=t};if(btn)btn.disabled=true;
+ try{say('Preparing…');const jsPDF=await loadPDF();
+  const ids=[...new Set([...(r.points||[]).flatMap(x=>x.photos||[]),...(r.checklist||[]).flatMap(c=>c.photos||[]),...(r.photos||[])])];
+  const IMG=new Map();let done=0,miss=0;const q=[...ids];const wk=async()=>{while(q.length){const id=q.shift();try{const im=await photoJpeg(id);im?IMG.set(id,im):miss++}catch(e){miss++}done++;say(`Photos ${done}/${ids.length}`)}};
+  await Promise.all([wk(),wk(),wk(),wk()]);say('Building PDF…');
+  const doc=new jsPDF({unit:'mm',format:'a4',compress:true});const W=210,Hp=297,M=14,CW=W-2*M;let y=M;
+  const T=x=>String(x??'').replace(/[≥]/g,'>=').replace(/[≤]/g,'<=').replace(/[×]/g,'x').replace(/[→]/g,'->').replace(/[✓✔]/g,'OK').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF–—‘’“”•…]/g,'');
+  const C={ink:[35,23,14],mute:[122,100,82],line:[226,214,198],acc:[192,96,26],red:[200,52,30],amb:[176,120,0],grn:[61,122,46],soft:[248,242,234]};
+  const col=c=>doc.setTextColor(...c),font=(st,sz)=>{doc.setFont('helvetica',st);doc.setFontSize(sz)};
+  const need=h=>{if(y+h>Hp-M-8){doc.addPage();y=M+2;return true}return false};
+  const para=(txt,{x=M,w=CW,sz=9.5,st='normal',c=C.ink,lh=1.32}={})=>{font(st,sz);col(c);const L=doc.splitTextToSize(T(txt),w),h=sz*.3528*lh;for(const l of L){need(h);doc.text(l,x,y+h*.78);y+=h}};
+  const chip=(txt,x,yy,c)=>{font('bold',7.5);const w=doc.getTextWidth(T(txt))+4;doc.setFillColor(...c);doc.roundedRect(x,yy-3.3,w,4.6,1.2,1.2,'F');doc.setTextColor(255,255,255);doc.text(T(txt),x+2,yy);return w};
+  const sevC=s=>s==='Major'?C.red:s==='NC'?C.acc:C.amb;
+  const photos=list=>{const L=(list||[]).map(id=>IMG.get(id)).filter(Boolean);if(!L.length)return;const n=3,g=3,cw=(CW-g*(n-1))/n;y+=1.5;
+   for(let i=0;i<L.length;i+=n){const row=L.slice(i,i+n),hh=Math.min(56,Math.max(...row.map(im=>cw*im.h/im.w)));need(hh+2);
+    row.forEach((im,j)=>{let w=cw,h=cw*im.h/im.w;if(h>hh){h=hh;w=hh*im.w/im.h}const x=M+j*(cw+g)+(cw-w)/2;doc.addImage(im.data,'JPEG',x,y,w,h,undefined,'FAST');doc.setDrawColor(...C.line);doc.rect(x,y,w,h)});y+=hh+2}};
+  const head=t=>{need(16);y+=4;font('bold',12.5);col(C.ink);doc.text(T(t),M,y+5);y+=8;doc.setDrawColor(...C.acc);doc.setLineWidth(.5);doc.line(M,y,M+18,y);doc.setDrawColor(...C.line);doc.setLineWidth(.2);doc.line(M+18,y,W-M,y);y+=4};
+  const closed=isClosed(r.status),s=SUB[r.subId],a=actOf(r),t=ttk(r);
+  // header band
+  doc.setFillColor(...C.soft);doc.rect(0,0,W,50,'F');font('bold',9);col(C.acc);doc.text('AK QUALITY  ·  THIRD-PARTY QUALITY  ·  RFI INSPECTION REPORT',M,14);
+  font('bold',28);col(C.ink);const tt=T('RFI '+(r.rfiNo||''));doc.text(tt,M,29);chip(r.status||'Open',M+doc.getTextWidth(tt)+5,27,closed?C.grn:C.red);
+  font('bold',11);col(C.ink);doc.text(T(`Villa ${r.plot??'–'}   ·   ${[a?.name||r.category,s?s.id+' '+s.name:r.subName,r.prePost?r.prePost+'-check':''].filter(Boolean).join('  ·  ')}`),M,38);
+  font('normal',8.5);col(C.mute);doc.text(T(`Generated ${new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}${DEMO?'  ·  SAMPLE DATA':''}`),M,45);
+  y=58;
+  // details in two columns
+  const F2=[['Date raised',r.date?fmtD(r.date):''],['Villa / plot',r.plot],['Block',r.block],['Department',r.department],['Activity',a?a.id+' · '+a.name:r.category],['Sub-stage',s?s.id+' · '+s.name:r.subName||'All sub-stages'],['Pre / Post',r.prePost],['Floor / stage',r.stage],['Type of checking',r.checkType],['Contractor',r.contractor],['Raised by engineer',r.raisedBy],['QC inspector',r.inspector],['Project DPR raised',r.dprRaised],['DPR reference',r.dprRef],['Date of inspection',r.inspDate?fmtD(r.inspDate):''],['Re-inspection',r.reinspection?(/^\d{4}-/.test(r.reinspection)?fmtD(r.reinspection):r.reinspection):''],['Closed / verified',r.closedDate?fmtD(r.closedDate):''],['TAT',r.tat],['Time taken',t?`${t.n} day${t.n==1?'':'s'}${t.open?' (still open)':''}`:''],['Forced to complete',r.forced?.on?[r.forced.by,r.forced.name].filter(Boolean).join(' · ')||'Yes':'No']].filter(([,v])=>v!==''&&v!=null);
+  const cw2=CW/2;for(let i=0;i<F2.length;i+=2){need(9);for(let j=0;j<2;j++){const f=F2[i+j];if(!f)continue;const x=M+j*cw2;font('bold',7);col(C.mute);doc.text(T(f[0].toUpperCase()),x,y+2.6);font('normal',10);col(C.ink);doc.text(doc.splitTextToSize(T(f[1]),cw2-4)[0],x,y+7)}y+=9.5;doc.setDrawColor(...C.line);doc.setLineWidth(.15);doc.line(M,y-1,W-M,y-1)}
+  if(r.forced?.on&&r.forced.reason){y+=2;para('Reason it was forced: '+r.forced.reason,{sz:9.5,c:C.red})}
+  if(r.activity){head('Inspected activity');para(r.activity,{sz:10.5})}
+  // points
+  const pts=(r.points||[]).filter(p=>p.text||p.photos?.length);head(`Observations  ·  ${pts.filter(p=>p.sev==='Major').length} major, ${pts.filter(p=>p.sev!=='Major').length} minor`);
+  if(!pts.length)para('No observations recorded.',{c:C.mute});
+  pts.forEach((pt,i)=>{need(10);const sv=pt.sev==='Major'?'Major':'Minor';let x=M;font('bold',9);col(C.mute);doc.text(String(i+1)+'.',x,y+3.6);x+=6;x+=chip(sv,x,y+3.6,sevC(sv))+2;if(pt.done)chip('Resolved',x,y+3.6,C.grn);y+=6;
+   para(pt.text||'(photo only)',{x:M+6,w:CW-6,sz:10,c:pt.done?C.mute:C.ink});if(pt.rm)para(pt.rm,{x:M+6,w:CW-6,sz:9,c:C.mute});photos(pt.photos);y+=1.5});
+  // checklist
+  const cl=(r.checklist||[]).filter(c=>c.text);if(cl.length){const ok=cl.filter(c=>normRes(c.res)==='OK').length,nc=cl.filter(c=>resNC(c.res)).length,na=cl.filter(c=>normRes(c.res)==='N/A').length,pend=cl.filter(c=>!c.res).length;
+   head(`Checklist  ·  ${ok} OK · ${nc} NC${na?' · '+na+' N/A':''}${pend?' · '+pend+' not checked':''}`);let g=null;
+   cl.forEach(it=>{if(it.sg&&it.sg!==g&&new Set(cl.map(c=>c.sg)).size>1){g=it.sg;const S=SUB[g];need(9);y+=2;font('bold',9.5);col(C.ink);doc.text(T(S?S.id+' · '+S.name:g),M,y+3.5);y+=6}
+    const res=normRes(it.res)||'Not checked',ncx=resNC(it.res);font('normal',9);const L=doc.splitTextToSize(T((it.h?'[HOLD] ':'')+it.text+(it.ref?'  ('+it.ref+')':'')),CW-26);const L2=it.rm?doc.splitTextToSize(T('Remark: '+it.rm),CW-26):[];const h=(L.length+L2.length)*4+1.6;need(h);
+    doc.setFillColor(...(ncx?[253,232,226]:res==='OK'?[233,244,228]:[244,238,230]));doc.roundedRect(M,y+.3,22,4.6,1,1,'F');font('bold',7.5);col(ncx?C.red:res==='OK'?C.grn:C.mute);doc.text(res.toUpperCase().slice(0,11),M+11,y+3.5,{align:'center'});
+    font('normal',9);col(C.ink);L.forEach((l,k)=>doc.text(l,M+26,y+3.5+k*4));col(C.mute);L2.forEach((l,k)=>doc.text(l,M+26,y+3.5+(L.length+k)*4));y+=h;if(it.photos?.length)photos(it.photos)})}
+  if(r.remarks){head('Remarks');para(r.remarks,{sz:10})}
+  if((r.photos||[]).length){head('General photos');photos(r.photos)}
+  if(miss){need(8);y+=2;para(`${miss} photo${miss==1?'':'s'} could not be downloaded and ${miss==1?'is':'are'} not in this report.`,{sz:8.5,c:C.mute})}
+  // sign-off
+  need(34);y+=8;font('bold',8);col(C.mute);doc.text('SIGN-OFF',M,y);y+=4;const sw=(CW-8)/3;
+  [['QC inspector',r.inspector],['Site engineer',r.raisedBy],['Contractor',r.contractor]].forEach(([k,v],i)=>{const x=M+i*(sw+4);doc.setDrawColor(...C.line);doc.setLineWidth(.3);doc.roundedRect(x,y,sw,24,1.5,1.5);font('bold',7.5);col(C.mute);doc.text(k.toUpperCase(),x+3,y+5);font('normal',9.5);col(C.ink);doc.text(doc.splitTextToSize(T(v||''),sw-6)[0]||'',x+3,y+10.5);font('normal',7.5);col(C.mute);doc.text('Signature & date',x+3,y+21)});y+=26;
+  const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);font('normal',7.5);col(C.mute);doc.text(T(`AK Quality  ·  RFI ${r.rfiNo||''}  ·  Villa ${r.plot??''}`),M,Hp-7);doc.text(`Page ${i} of ${np}`,W-M,Hp-7,{align:'right'})}
+  const fn=`RFI_${String(r.rfiNo||'').replace(/[^\w.-]+/g,'_')}_Villa_${r.plot??''}${closed?'_closed':''}.pdf`,data=doc.output('blob');
+  if(dls){await dls.save({filename:fn,data})}else{const a2=document.createElement('a');a2.href=URL.createObjectURL(data);a2.download=fn;document.body.appendChild(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(a2.href),4000)}
+  toast(`RFI ${r.rfiNo} PDF ready${ids.length?` with ${IMG.size} photo${IMG.size==1?'':'s'}`:''}.`)}
+ catch(e){if(e?.code!=='cancelled')toast('PDF not completed: '+(e?.message||e?.code||e))}
+ finally{if(btn){btn.disabled=false;btn.innerHTML=lab}}}
+$('#edPdf').onclick=e=>{readF();const r={...strip(ED),points:ED.points,checklist:ED.checklist};delete r.ttk;rfiPdf(r,e.currentTarget)};
 $('#bRep').onclick=e=>villaReport($('#repV').value||sel,e.currentTarget);
 $('#repV').addEventListener('keydown',e=>{if(e.key==='Enter')villaReport(e.target.value,$('#bRep'))});
 /* Reads a human-written monthly status line ("FF SLAB/GF BRICKWORK", "INT/EXT pastering completed", "HD SLAB/FF BRICK WORK")
@@ -2065,7 +2127,23 @@ function introSheet(){$('#findI').placeholder=isM()?'Villa no. or RFI ID':'Searc
    Files:   site document library → <folder>/Photos/yyyy-mm/*.jpg and <folder>/Exports/*.xlsx            */
 const SPURL=new Map(),SPPEND=new Set();let SP=null;
 const PIX='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"><rect width="4" height="3" fill="#3a2a1e"/></svg>');
-function spPhoto(id){const u=SPURL.get(id);if(u)return u;SP?.resolve(id);return PIX}
+const SPAT=new Map(),SPBAD=new Set();
+const BADPIX='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 30"><rect width="40" height="30" fill="#3a2a1e"/><path d="M13 20l5-6 4 4 3-3 4 5z" fill="#8a6a50"/><circle cx="26" cy="10" r="2.2" fill="#8a6a50"/><path d="M8 4l24 22" stroke="#e0412a" stroke-width="2"/></svg>');
+/* a SharePoint download link lasts about an hour: links older than 45 minutes are fetched again */
+function spPhoto(id){const u=SPURL.get(id),t=SPAT.get(id);if(SPBAD.has(id))return BADPIX;if(u&&(!t||Date.now()-t<45*60e3))return u;SP?.resolve(id);return u||PIX}
+document.addEventListener('error',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||im.dataset.retry)return;for(const [id,u] of SPURL)if(u===im.src){im.dataset.retry='1';SPURL.delete(id);SPAT.delete(id);SP?.resolve(id);break}},true);
+/* ---------- offline: records, unsent changes and photos are kept on this device (IndexedDB) ---------- */
+const IDB=(()=>{let P;const open=()=>P||(P=new Promise((ok,no)=>{const r=indexedDB.open('akq-offline',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('kv');d.createObjectStore('outbox',{keyPath:'k',autoIncrement:true});d.createObjectStore('photos')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+ const rq=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});const st=(n,m)=>open().then(d=>d.transaction(n,m||'readonly').objectStore(n));
+ return{get:(n,k)=>st(n).then(o=>rq(o.get(k))),put:(n,v,k)=>st(n,'readwrite').then(o=>rq(k===undefined?o.put(v):o.put(v,k))),del:(n,k)=>st(n,'readwrite').then(o=>rq(o.delete(k))),all:n=>st(n).then(o=>rq(o.getAll())),keys:n=>st(n).then(o=>rq(o.getAllKeys()))}})();
+const netErr=e=>!navigator.onLine||!!e?.offline||e?.name==='TypeError'||/network|failed to fetch|load failed|endpoints_resolution|timed? ?out|no_network/i.test((e?.errorCode||'')+' '+(e?.message||''));
+const SYNC={off:false,n:0,busy:false,fail:0,last:null};
+function syncUI(){const el=$('#sync');if(!el)return;const n=SYNC.n,off=SYNC.off||!navigator.onLine;
+ el.hidden=!off&&!n&&!SYNC.busy;el.className='sync glass'+(off?' off':SYNC.busy?' busy':SYNC.fail?' err':'');
+ el.innerHTML=off?`<i></i><span class="lgt"><b>Offline</b>${n?` · ${n} change${n==1?'':'s'} saved on this device, sent when you're back online`:' · showing the copy saved on this device'}</span><span class="smt"><b>Offline</b>${n?` · ${n} to send`:''}</span>`
+  :SYNC.busy?`<i></i><span class="lgt">Sending ${n} change${n==1?'':'s'} to SharePoint…</span><span class="smt">Sending ${n}…</span>`:n?`<i></i><span class="lgt">${n} change${n==1?'':'s'} not sent yet</span><span class="smt">${n} not sent</span><button class="btn sm" type="button" id="syncGo">Retry</button>`:'';
+ el.title=off?(n?`${n} change${n==1?'':'s'} saved on this device. They are sent to SharePoint automatically when the connection is back.`:'No connection. Showing the copy saved on this device; anything you save is kept here and sent later.'):'';
+ const b=$('#syncGo');if(b)b.onclick=()=>SP?.flush?.()}
 async function spInit(cfg){
  const G='https://graph.microsoft.com/v1.0',SCOPES=['User.Read','Sites.ReadWrite.All'];
  if(!window.msal){try{await loadScript('msal-browser.min.js')}catch(e){}}if(!window.msal){try{await loadScript('https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js')}catch(e){}}if(!window.msal)throw new Error('the Microsoft sign-in library could not load. Check that msal-browser.min.js is uploaded next to index.html.');
@@ -2077,46 +2155,95 @@ async function spInit(cfg){
   const wrongTenant=cfg.tenantId&&acct.tenantId&&acct.tenantId!==cfg.tenantId;
   if(wrongTenant||((au.length||ad.length)&&!au.includes(em)&&!ad.includes(em.split('@')[1])))return{denied:true,email:em,signOut:()=>app.logoutRedirect({account:acct})}}
  app.setActiveAccount(acct);
- const token=async()=>{try{return(await app.acquireTokenSilent({scopes:SCOPES,account:acct})).accessToken}catch(e){await app.acquireTokenRedirect({scopes:SCOPES,account:acct});throw e}};
- const gx=async(path,opt={})=>{const t=await token();for(let i=0;i<4;i++){const r=await fetch(path.startsWith('http')?path:G+path,{...opt,headers:{Authorization:'Bearer '+t,...(opt.body&&!(opt.body instanceof Blob)?{'Content-Type':'application/json'}:{}),...(opt.headers||{})}});
+ const token=async()=>{try{return(await app.acquireTokenSilent({scopes:SCOPES,account:acct})).accessToken}catch(e){if(netErr(e)){const x=new Error('offline');x.offline=true;throw x}
+  if(navigator.onLine&&(e instanceof msal.InteractionRequiredAuthError||/interaction_required|login_required|consent_required|no_tokens_found|token_refresh_required/i.test(e.errorCode||''))){await app.acquireTokenRedirect({scopes:SCOPES,account:acct})}throw e}};
+ const gx=async(path,opt={})=>{const t=await token();for(let i=0;i<4;i++){let r;try{r=await fetch(path.startsWith('http')?path:G+path,{...opt,headers:{Authorization:'Bearer '+t,...(opt.body&&!(opt.body instanceof Blob)?{'Content-Type':'application/json'}:{}),...(opt.headers||{})}})}catch(e){const x=new Error('offline');x.offline=true;throw x}
    if(r.status===429||r.status===503){await new Promise(z=>setTimeout(z,(+r.headers.get('Retry-After')||2)*1000));continue}
    if(!r.ok){let m='';try{m=(await r.json()).error?.message}catch{}const e=new Error(m||('SharePoint request failed ('+r.status+')'));e.code=r.status===403?'forbidden':r.status===404?'not_found':'unavailable';throw e}
    return r.status===204?null:r.json()}};
  const [sHost,sPath]=(()=>{let h=String(cfg.siteHost||'').trim(),pa=String(cfg.sitePath||'').trim();const full=/^https?:\/\//i.test(pa)?pa:/^https?:\/\//i.test(h)?h:'';if(full){try{const u=new URL(full);h=u.hostname;if(!pa||/^https?:/i.test(pa)||pa===full)pa=u.pathname}catch(e){}}h=h.replace(/^https?:\/\//i,'').replace(/\/.*$/,'');pa=pa.replace(/^https?:\/\/[^/]+/i,'');const m=pa.match(/\/(sites|teams)\/[^/?#]+/i);pa=m?m[0]:('/'+pa.replace(/^\/+|\/+$/g,''));return[h,pa]})();
- let site;try{site=await gx(sPath==='/'?`/sites/${sHost}`:`/sites/${sHost}:${sPath}`)}catch(e){throw new Error(`could not find the SharePoint site ${sHost}${sPath}. In config.js set siteHost to "${sHost}" and sitePath to the part after it, like "/sites/YourSite". (${e.message||e})`)}const S=`/sites/${site.id}`;
  const COLS={rfis:{name:'AKQ RFIs',cols:[['DocId','text'],['Villa','number'],['RFIDate','dateTime'],['Activity','text'],['SubStage','text'],['PrePost','text'],['Floor','text'],['Status','text'],['Contractor','text'],['RaisedBy','text'],['Major','number'],['Minor','number'],['NC','number'],['ClosedDate','dateTime'],['Forced','boolean'],['Payload','note']]},
   dpr:{name:'AKQ DPR',cols:[['DocId','text'],['DPRDate','dateTime'],['Villas','text'],['Activity','text'],['Engineer','text'],['Progress','number'],['Reviewed','boolean'],['Payload','note']]},
   progress:{name:'AKQ Progress',cols:[['DocId','text'],['ReportDate','dateTime'],['Villas','number'],['FileName','text'],['Payload','note']]},
   progmap:{name:'AKQ Progress Readings',cols:[['DocId','text'],['Payload','note']]},
   defects:{name:'AKQ Defects',cols:[['DocId','text'],['Villa','number'],['DefectDate','dateTime'],['Severity','text'],['Defect','note'],['Activity','text'],['Floor','text'],['Area','text'],['Contractor','text'],['FoundBy','text'],['Status','text'],['VerifiedOn','dateTime'],['Photos','number'],['Payload','note']]}};
  const colDef=([n,t])=>({name:n,...(t==='text'?{text:{}}:t==='note'?{text:{allowMultipleLines:true,linesForEditing:4}}:t==='number'?{number:{}}:t==='boolean'?{boolean:{}}:{dateTime:{format:'dateOnly'}})});
- const lists=(await gx(`${S}/lists?$select=id,displayName&$top=200`)).value;const LID={};
- for(const [k,d] of Object.entries(COLS)){let l=lists.find(x=>x.displayName===d.name);
-  if(!l)l=await gx(`${S}/lists`,{method:'POST',body:JSON.stringify({displayName:d.name,columns:d.cols.map(colDef),list:{template:'genericList'}})});LID[k]=l.id}
+ const MK='meta:'+sHost+sPath+':'+(acct.homeAccountId||acct.username||'');let meta=await IDB.get('kv',MK).catch(()=>null),site,S,LID={},me={};
+ const goOnline=async()=>{try{site=await gx(sPath==='/'?`/sites/${sHost}`:`/sites/${sHost}:${sPath}`)}catch(e){if(e.offline)throw e;throw new Error(`could not find the SharePoint site ${sHost}${sPath}. In config.js set siteHost to "${sHost}" and sitePath to the part after it, like "/sites/YourSite". (${e.message||e})`)}
+  S=`/sites/${site.id}`;const lists=(await gx(`${S}/lists?$select=id,displayName&$top=200`)).value;
+  for(const [k,d] of Object.entries(COLS)){let l=lists.find(x=>x.displayName===d.name);if(!l)l=await gx(`${S}/lists`,{method:'POST',body:JSON.stringify({displayName:d.name,columns:d.cols.map(colDef),list:{template:'genericList'}})});LID[k]=l.id}
+  me=await gx('/me?$select=displayName,id').catch(()=>({}));meta={siteId:site.id,webUrl:site.webUrl,LID:{...LID},me,at:new Date().toISOString()};IDB.put('kv',meta,MK).catch(()=>{})};
+ try{if(!navigator.onLine)throw Object.assign(new Error('offline'),{offline:true});await Promise.race([goOnline(),new Promise((_,no)=>setTimeout(()=>no(Object.assign(new Error('offline'),{offline:true})),15000))])}
+ catch(e){if(!netErr(e))throw e;if(!meta?.siteId)throw new Error('No internet connection. Open AK Quality once while online on this device; after that it also works offline.');
+  site={id:meta.siteId,webUrl:meta.webUrl};S=`/sites/${site.id}`;Object.assign(LID,meta.LID);me=meta.me||{};SYNC.off=true}
  const dt=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s+'T00:00:00Z':null;const t255=s=>String(s??'').slice(0,255);
  const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==null&&v!==undefined));const fieldsOf=(col,id,d)=>clean(col==='progress'?{Title:t255('Status '+d.date),DocId:id,ReportDate:dt(d.date),Villas:(d.rows||[]).length,FileName:t255(d.file),Payload:JSON.stringify(d)}:col==='progmap'?{Title:id,DocId:id,Payload:JSON.stringify(d)}:col==='defects'?{Title:t255('Villa '+d.plot+' · '+(d.desc||'').slice(0,200)),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,DefectDate:dt(d.date),Severity:t255(d.sev),Defect:String(d.desc||''),Activity:t255(ACT[d.actId]?.name||''),Floor:t255(d.floor),Area:t255(d.area),Contractor:t255(d.contractor),FoundBy:t255(d.raisedBy),Status:t255(d.status),VerifiedOn:dt(d.closedDate),Photos:(d.photos||[]).length,Payload:JSON.stringify(d)}:col==='rfis'?{Title:t255(d.rfiNo||id),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,RFIDate:dt(d.date),Activity:t255(d.category),SubStage:t255(d.subName),PrePost:t255(d.prePost),Floor:t255(d.stage),Status:t255(d.status),Contractor:t255(d.contractor),RaisedBy:t255(d.raisedBy),
    Major:(d.points||[]).filter(p=>p.sev==='Major').length,Minor:(d.points||[]).filter(p=>p.sev!=='Major').length,NC:(d.checklist||[]).filter(c=>/^(nc|not ?ok)/i.test(c.res||'')).length,ClosedDate:dt(d.closedDate),Forced:!!d.forced?.on,Payload:JSON.stringify(d)}
   :{Title:t255((d.plots||[]).join(', ')||id),DocId:id,DPRDate:dt(d.date),Villas:t255((d.plots||[]).join(', ')),Activity:t255(d.activity||d.category),Engineer:t255(d.engineer),Progress:d.progress===''||d.progress==null?null:+d.progress,Reviewed:!!d.reviewed,Payload:JSON.stringify(d)});
  const ITEM={rfis:new Map(),dpr:new Map(),defects:new Map(),progress:new Map(),progmap:new Map()},DATA={rfis:new Map(),dpr:new Map(),defects:new Map(),progress:new Map(),progmap:new Map()},SUBS={rfis:[],dpr:[],defects:[],progress:[],progmap:[]};
+ const CK=col=>'col:'+site.id+':'+col;const OUT=(await IDB.all('outbox').catch(()=>[])).filter(e=>e.site===site.id);
+ const overlay=col=>{for(const e of OUT)if(e.col===col){if(e.op==='del')DATA[col].delete(e.id);else DATA[col].set(e.id,e.data)}};
+ let cT={};const saveCache=col=>{clearTimeout(cT[col]);cT[col]=setTimeout(()=>{IDB.put('kv',{d:[...DATA[col]],i:[...ITEM[col]],at:Date.now()},CK(col)).catch(()=>{})},400)};
+ // what this device saved last time, shown straight away (and the only data when offline)
+ for(const col of Object.keys(COLS)){const c=await IDB.get('kv',CK(col)).catch(()=>null);if(c){DATA[col]=new Map(c.d);ITEM[col]=new Map(c.i)}overlay(col)}
+ for(const k of await IDB.keys('photos').catch(()=>[])){if(String(k).startsWith('local:')&&!SPURL.has(k)){const b=await IDB.get('photos',k).catch(()=>null);if(b)SPURL.set(k,URL.createObjectURL(b))}}
+ SYNC.n=OUT.length;syncUI();
  async function load(col){let url=`${S}/lists/${LID[col]}/items?$expand=fields($select=DocId,Payload)&$top=999`;const im=new Map(),dm=new Map();
   while(url){const r=await gx(url);for(const it of r.value){const f=it.fields||{};if(!f.DocId)continue;let d={};try{d=JSON.parse(f.Payload||'{}')}catch{}im.set(f.DocId,it.id);dm.set(f.DocId,d)}url=r['@odata.nextLink']}
-  ITEM[col]=im;DATA[col]=dm;emit(col)}
+  ITEM[col]=im;DATA[col]=dm;overlay(col);saveCache(col);emit(col)}
  function emit(col){const docs=[...DATA[col]].map(([id,d])=>({id,exists:true,data:()=>d,metadata:{fromCache:false}}));const snap={docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false},docChanges:()=>[]};SUBS[col].forEach(([n])=>n(snap))}
- let poll=0,offline=false;const refreshAll=()=>Promise.all(Object.keys(LID).map(c=>load(c).then(()=>{if(offline){offline=false;banner('')}}).catch(()=>{offline=true;banner('Connection lost — showing the last loaded records. Retrying…')})));
+ let poll=0;const refreshAll=async()=>{if(OUT.length&&navigator.onLine)await flush();if(!navigator.onLine){SYNC.off=true;syncUI();return}
+  await Promise.all(Object.keys(LID).map(c=>load(c).then(()=>{if(SYNC.off){SYNC.off=false;syncUI()}}).catch(e=>{if(netErr(e)){SYNC.off=true;syncUI()}})))};
  const startPoll=()=>{if(poll)return;poll=setInterval(()=>{if(!document.hidden)refreshAll()},30000)};document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAll()});
- const db={collection:col=>({onSnapshot(next,err){SUBS[col].push([next,err]);if(DATA[col].size)setTimeout(()=>emit(col));load(col).catch(e=>err?.(e));startPoll();return()=>{SUBS[col]=SUBS[col].filter(x=>x[0]!==next)}},
-  doc:id=>({async set(d){const f=fieldsOf(col,id,d);const iid=ITEM[col].get(id);if(iid)await gx(`${S}/lists/${LID[col]}/items/${iid}/fields`,{method:'PATCH',body:JSON.stringify(f)});else{const it=await gx(`${S}/lists/${LID[col]}/items`,{method:'POST',body:JSON.stringify({fields:f})});ITEM[col].set(id,it.id)}DATA[col].set(id,JSON.parse(JSON.stringify(d)));emit(col)},
-   async delete(){const iid=ITEM[col].get(id);if(iid)await gx(`${S}/lists/${LID[col]}/items/${iid}`,{method:'DELETE'});ITEM[col].delete(id);DATA[col].delete(id);emit(col)}})})};
+ /* every save goes to this device first, then to SharePoint in the order it was made */
+ async function queue(e){e.site=site.id;e.at=new Date().toISOString();for(const o of OUT.filter(o=>o.col===e.col&&o.id===e.id&&!o.sending)){OUT.splice(OUT.indexOf(o),1);await IDB.del('outbox',o.k).catch(()=>{})}
+  if(e.op==='del'&&!ITEM[e.col].has(e.id)){SYNC.n=OUT.length;syncUI();return}e.k=await IDB.put('outbox',e);OUT.push(e);SYNC.n=OUT.length;syncUI()}
+ const PML=new Map();
+ async function upPhotos(d){let t=JSON.stringify(d);const ids=[...new Set(t.match(/local:[a-z0-9]+/g)||[])];if(!ids.length)return d;
+  for(const lid of ids){let sid=PML.get(lid)||await IDB.get('kv','pm:'+lid).catch(()=>null);
+   if(!sid){const b=await IDB.get('photos',lid);if(!b)continue;const it=await put(`Photos/${today().slice(0,7)}/${lid.slice(6)}.jpg`,b,'image/jpeg');sid='sp:'+it.id;await IDB.put('kv',sid,'pm:'+lid);if(SPURL.has(lid))SPURL.set(sid,SPURL.get(lid))}
+   PML.set(lid,sid);t=t.split(lid).join(sid)}return JSON.parse(t)}
+ async function sendOne(e){const {col,id}=e,L=`${S}/lists/${LID[col]}/items`;
+  if(e.op==='del'){const iid=ITEM[col].get(id);if(iid){try{await gx(`${L}/${iid}`,{method:'DELETE'})}catch(x){if(x.code!=='not_found')throw x}}ITEM[col].delete(id);saveCache(col);return}
+  const d=await upPhotos(e.data),f=fieldsOf(col,id,d),iid=ITEM[col].get(id);
+  if(iid){try{await gx(`${L}/${iid}/fields`,{method:'PATCH',body:JSON.stringify(f)})}catch(x){if(x.code!=='not_found')throw x;ITEM[col].delete(id);const it=await gx(L,{method:'POST',body:JSON.stringify({fields:f})});ITEM[col].set(id,it.id)}}
+  else{const it=await gx(L,{method:'POST',body:JSON.stringify({fields:f})});ITEM[col].set(id,it.id)}
+  if(d!==e.data&&!OUT.some(o=>o!==e&&o.col===col&&o.id===id)){DATA[col].set(id,d);emit(col)}saveCache(col)}
+ let flushP=null;
+ function flush(){if(flushP)return flushP;if(!OUT.length){SYNC.fail=0;syncUI();return Promise.resolve()}if(!navigator.onLine){SYNC.off=true;syncUI();return Promise.resolve()}
+  flushP=(async()=>{SYNC.busy=true;SYNC.fail=0;syncUI();let sent=0;
+   for(const e of [...OUT]){if(!OUT.includes(e))continue;e.sending=true;try{await sendOne(e);OUT.splice(OUT.indexOf(e),1);await IDB.del('outbox',e.k).catch(()=>{});sent++;SYNC.n=OUT.length;syncUI()}
+    catch(x){e.sending=false;if(netErr(x)){SYNC.off=true;break}SYNC.fail++;e.msg=x.message;console.warn('Not sent',e.col,e.id,x)}finally{e.sending=false}}
+   SYNC.busy=false;SYNC.n=OUT.length;if(sent&&!SYNC.off)SYNC.off=false;syncUI();
+   if(sent&&!OUT.length){toast(`${sent} change${sent==1?'':'s'} made offline ${sent==1?'is':'are'} now in SharePoint.`);for(const k of await IDB.keys('photos').catch(()=>[]))if(await IDB.get('kv','pm:'+k).catch(()=>null))IDB.del('photos',k).catch(()=>{})}
+   else if(SYNC.fail)toast(`${SYNC.fail} change${SYNC.fail==1?'':'s'} could not be sent: ${OUT.find(o=>o.msg)?.msg||'SharePoint refused it'}. They stay on this device; tap Retry.`,6000)})().finally(()=>{flushP=null});return flushP}
+ let fT=0;const flushSoon=()=>{clearTimeout(fT);fT=setTimeout(flush,300)};
+ addEventListener('online',()=>{SYNC.off=false;syncUI();refreshAll()});addEventListener('offline',()=>{SYNC.off=true;syncUI()});
+ const db={collection:col=>({onSnapshot(next,err){SUBS[col].push([next,err]);setTimeout(()=>emit(col));if(navigator.onLine&&!SYNC.off)load(col).catch(e=>{if(netErr(e)){SYNC.off=true;syncUI()}else err?.(e)});startPoll();return()=>{SUBS[col]=SUBS[col].filter(x=>x[0]!==next)}},
+  doc:id=>({async set(d){d=JSON.parse(JSON.stringify(d));DATA[col].set(id,d);await queue({col,id,op:'set',data:d});emit(col);saveCache(col);flushSoon()},
+   async delete(){DATA[col].delete(id);await queue({col,id,op:'del'});emit(col);saveCache(col);flushSoon()}})})};
  const enc=p=>p.split('/').map(encodeURIComponent).join('/');const base=(cfg.folder||'AKQ Quality').replace(/^\/|\/$/g,'');
  const put=async(path,blob,type)=>gx(`${S}/drive/root:/${enc(base+'/'+path)}:/content?@microsoft.graph.conflictBehavior=rename`,{method:'PUT',body:blob,headers:{'Content-Type':type||blob.type||'application/octet-stream'}});
- const assets={async upload(blob){const m=today().slice(0,7);const it=await put(`Photos/${m}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}.jpg`,blob,'image/jpeg');const id='sp:'+it.id;SPURL.set(id,URL.createObjectURL(blob));return{id,url:SPURL.get(id)}}};
- const me=await gx('/me?$select=displayName,id').catch(()=>({}));
+ const assets={async upload(blob){if(navigator.onLine&&!SYNC.off){try{const m=today().slice(0,7);const it=await put(`Photos/${m}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}.jpg`,blob,'image/jpeg');const id='sp:'+it.id;SPURL.set(id,URL.createObjectURL(blob));keepPhoto(id,blob);return{id,url:SPURL.get(id)}}catch(e){if(!netErr(e))throw e;SYNC.off=true;syncUI()}}
+  const id='local:'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await IDB.put('photos',blob,id);SPURL.set(id,URL.createObjectURL(blob));return{id,url:SPURL.get(id)}}};
  const user={can:async()=>true,id:async()=>me.id||acct.localAccountId,me:async()=>({name:me.displayName||acct.name||''})};
  const dls={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  if(/\.xlsx$/i.test(filename)&&!/template/i.test(filename))put('Exports/'+filename,b,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').then(()=>toast('Saved to SharePoint › '+base+' › Exports')).catch(e=>toast('Download saved; SharePoint copy failed: '+e.message));return{status:'saved'}}};
- let rT=0;const resolve=id=>{if(SPPEND.has(id))return;SPPEND.add(id);gx(`${S}/drive/items/${id.slice(3)}?$select=id,@microsoft.graph.downloadUrl`).then(r=>{SPURL.set(id,r['@microsoft.graph.downloadUrl']);clearTimeout(rT);rT=setTimeout(()=>{refresh();if(ED){renderPts();renderG();renderCl()}if(DE)renderDph();if(FE&&$('#defM').classList.contains('on'))renderDefPh()},150)}).catch(()=>{}).finally(()=>SPPEND.delete(id))};
- const photoBlob=async id=>{const t=await token();const r=await fetch(`${G}${S}/drive/items/${id.slice(3)}/content`,{headers:{Authorization:'Bearer '+t}});if(!r.ok)throw new Error('photo '+r.status);return r.blob()};
- return{db,assets,user,dls,resolve,photoBlob,site,signOut:()=>app.logoutRedirect({account:acct}),webUrl:site.webUrl}}
+  if(/\.xlsx$/i.test(filename)&&!/template/i.test(filename)&&navigator.onLine&&!SYNC.off)put('Exports/'+filename,b,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').then(()=>toast('Saved to SharePoint › '+base+' › Exports')).catch(e=>toast('Download saved; SharePoint copy failed: '+e.message));return{status:'saved'}}};
+ let rT=0;const reRender=()=>{clearTimeout(rT);rT=setTimeout(()=>{refresh();if(ED){renderPts();renderG();renderCl()}if(DE)renderDph();if(FE&&$('#defM').classList.contains('on'))renderDefPh()},150)};
+ const itemUrl=async id=>{const r=await gx(`${S}/drive/items/${id.slice(3)}`);return r['@microsoft.graph.downloadUrl']||''};
+ /* photo link: ask for the item (its download link comes with it); if SharePoint gives none, download the photo itself */
+ const resolve=id=>{if(SPPEND.has(id))return;SPPEND.add(id);(async()=>{if(id.startsWith('local:')){const b=await IDB.get('photos',id).catch(()=>null);const sid=b?null:await IDB.get('kv','pm:'+id).catch(()=>null);if(b)SPURL.set(id,URL.createObjectURL(b));else if(sid){SPURL.set(id,spPhoto(sid))}else SPBAD.add(id);return reRender()}
+  if(!navigator.onLine||SYNC.off){const b=await IDB.get('photos',id).catch(()=>null);if(b){SPURL.set(id,URL.createObjectURL(b));reRender()}return}
+  let url='';try{url=await itemUrl(id)}catch(e){if(netErr(e)){const b=await IDB.get('photos',id).catch(()=>null);if(b){SPURL.set(id,URL.createObjectURL(b));reRender()}return}}
+  if(url){SPURL.set(id,url);SPAT.set(id,Date.now());SPBAD.delete(id);fetch(url).then(r=>r.ok?r.blob():null).then(b=>b&&keepPhoto(id,b)).catch(()=>{})}
+  else{try{const b=await photoBlob(id);SPURL.set(id,URL.createObjectURL(b));SPAT.delete(id);SPBAD.delete(id);keepPhoto(id,b)}catch(e){console.warn('Photo could not be loaded from SharePoint',id,e);SPBAD.add(id)}}
+  reRender()})().finally(()=>SPPEND.delete(id))};
+ /* photos seen online are kept on the device (newest 600) so they still show offline */
+ async function keepPhoto(id,b){try{if(await IDB.get('photos',id))return;await IDB.put('photos',b,id);const L=(await IDB.get('kv','spkeep'))||[];L.push(id);while(L.length>600)IDB.del('photos',L.shift()).catch(()=>{});await IDB.put('kv',L,'spkeep')}catch(e){}}
+ async function photoBlob(id){if(id.startsWith('sp:')){const b=await IDB.get('photos',id).catch(()=>null);if(b)return b}if(id.startsWith('local:')){const b=await IDB.get('photos',id);if(b)return b}try{const u=await itemUrl(id);if(u){const r=await fetch(u);if(r.ok)return r.blob()}}catch(e){}return photoBlobG(id)}
+ const photoBlobG=async id=>{const t=await token();const r=await fetch(`${G}${S}/drive/items/${id.slice(3)}/content`,{headers:{Authorization:'Bearer '+t}});if(!r.ok)throw new Error('photo '+r.status);return r.blob()};
+ if(!SYNC.off)setTimeout(flush,1500);
+ return{db,assets,user,dls,resolve,photoBlob,flush,site,signOut:()=>app.logoutRedirect({account:acct}),webUrl:site.webUrl}}
 /* ---------- sign-in gate (Microsoft only) + install as an app ---------- */
 $('#gbg').setAttribute('viewBox',`${SB.x-30} ${SB.y-30} ${SB.w+60} ${SB.h+60}`);$('#gbg').innerHTML=`<path class="gs1" d="${ring(GEO.site)}"/><path class="gr" fill-rule="evenodd" d="${GEO.roads.map(r=>ring(r.o)+r.h.map(ring).join('')).join('')}"/>`+[120,198,356,7,3,378].map((p,i)=>{const g=GP[p];return g?`<circle class="${i>3?'y':''}" cx="${g[0]+g[2]/2}" cy="${g[1]+g[3]/2}" r="9" style="animation-delay:${i*.35}s"/>`:''}).join('');
 const MSL='<svg class="msl" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>';
@@ -2179,7 +2306,7 @@ compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requ
  const CFG=window.AKQ_CONFIG;const inClaude=!!window.claude?.use;
  if(!inClaude&&CFG){clearTimeout(tmr);
   if(!CFG.clientId||(!CFG.siteHost&&!CFG.sitePath)){gate('config');return}
-  gate('loading');let r;try{r=await spInit(CFG)}catch(e){gate('error',{msg:(navigator.onLine?'Sign-in / SharePoint error: '+(e&&(e.errorMessage||e.message)||(e&&e.type?'network error ('+e.type+')':String(e))):'You are offline. Connect to the internet and try again.')});return}
+  gate('loading');let r;try{r=await spInit(CFG)}catch(e){gate('error',{msg:/^No internet/.test(e?.message||'')?e.message:(navigator.onLine?'Sign-in / SharePoint error: '+(e&&(e.errorMessage||e.message)||(e&&e.type?'network error ('+e.type+')':String(e))):'You are offline. Connect to the internet and try again.')});return}
   if(r.signIn){gate('signin',{signIn:r.signIn});return}
   if(r.denied){gate('denied',r);return}
   SP=r;db=r.db;assets=r.assets;user=r.user;dls=r.dls;banner('');unlock();r.user.me().then(m=>$('#spWho').textContent=m.name||'Signed in');
