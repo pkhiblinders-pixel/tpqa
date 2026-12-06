@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-06.5">
+<meta name="akq-build" content="2026-12-06.6">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -897,17 +897,23 @@ body.pmode #pins,body.pmode #glows{display:none}
 .tl>span:not(:first-child){font:500 13px var(--fm)}.tl .o{color:var(--red)}
 .tn{display:flex;align-items:center;gap:8px;min-width:0}.tn>span:last-child{display:flex;flex-direction:column;min-width:0}.tn b{font-size:13px;line-height:1.3}.tn small{font-size:10.5px;color:var(--mute);line-height:1.3}
 @media(max-width:420px){.tlh,.tl{grid-template-columns:minmax(0,1fr) 42px 38px 36px 42px}}
+
+.instb{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:rgba(30,20,13,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);font:600 14px var(--fu);cursor:pointer;flex:none}
+.instb[hidden]{display:none}.instb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+:root[data-theme=light] .instb{background:rgba(255,252,247,.8);border-color:rgba(90,55,25,.1)}
+@media(max-width:900px){.instb{position:fixed;top:calc(14px + env(safe-area-inset-top));right:62px;z-index:30;width:40px;height:40px;padding:0;justify-content:center}.instb span{display:none}.instb{background:var(--acc)!important;color:#fff!important;border:0;box-shadow:0 6px 16px -6px rgba(192,96,26,.7)}}
+.ioshow ol svg{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.9}
+.ilink{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px}.ilink code{flex:1 1 200px;min-width:0;font:12px var(--fm);padding:8px 10px;border-radius:10px;background:var(--track);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all}
+.ilink .btn{text-decoration:none}
+#iosHow{z-index:200}
+@media(max-width:900px){body:has(#instTop:not([hidden])) .sync{right:110px;max-width:calc(100vw - 296px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gWord"><svg class="gbg" id="gbg" aria-hidden="true"></svg>
  <div class="gcard glass lg"><div class="word gword" id="gWord">AK Quality<b>.</b></div><p class="gtag">Third-party quality · APR township</p><div id="gbody"><p class="gs"><i class="spin"></i>Loading…</p></div></div>
  <div id="ginst"></div></div>
-<div class="ioshow glass lg" id="iosHow" hidden role="dialog" aria-labelledby="iosT"><h3 id="iosT">Add AK Quality to your Home Screen</h3>
- <ol><li><span class="n">1</span><span>Open this page in <b>Safari</b> and tap <b>Share</b> <svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg> in the toolbar.</span></li>
- <li><span class="n">2</span><span>Scroll down and tap <b>Add to Home Screen</b> <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>.</span></li>
- <li><span class="n">3</span><span>Tap <b>Add</b>. Open AK Quality from your Home Screen and sign in once.</span></li></ol>
- <button class="btn pri" id="iosClose">Done</button></div>
+<div class="ioshow glass lg" id="iosHow" hidden role="dialog" aria-modal="true" aria-labelledby="iosT"><div id="instBody"></div><button class="btn pri" id="iosClose" type="button">Done</button></div>
 <div id="world">
  <svg id="map" role="img" aria-label="Site layout plan with villa status" preserveAspectRatio="xMidYMid meet"></svg>
  <div id="map3d" aria-label="3D site view"></div>
@@ -929,6 +935,7 @@ body.pmode #pins,body.pmode #glows{display:none}
  <button class="btn" id="bDef"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Log defect</span></button>
  <button class="btn" id="bDpr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>DPR update</span></button>
  <button class="btn pri" id="bRfi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Raise RFI</span></button>
+ <button class="instb" id="instTop" type="button" hidden aria-label="Install the app"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Install app</span></button>
  <button class="thb" id="thBtn" aria-label="Switch light or dark mode" title="Light / dark"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
  <div class="who" id="who"><span class="av" id="whoAv">QC</span><div><b id="whoN">Site QC</b><small>Third-party quality</small></div></div>
 </header>
@@ -2458,11 +2465,40 @@ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigat
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dInst=e;renderInstall()});
 addEventListener('appinstalled',()=>{dInst=null;renderInstall();toast('AK Quality is on your home screen.')});
 const DLI='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',SHI='<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
-function installHTML(){if(window.claude||!window.AKQ_CONFIG||isStandalone())return'';if(dInst)return`<button class="lp inst" data-inst>${DLI}<span>Install app</span></button>`;
- if(isIOS)return`<button class="lp inst" data-ios>${SHI}<span>Add to Home Screen</span></button>`;if(/android/i.test(navigator.userAgent))return`<p class="gnote">To install: open the browser menu ⋮ and tap “Install app” or “Add to Home screen”.</p>`;return''}
-function renderInstall(){for(const el of [$('#ginst'),$('#spInst')])if(el)el.innerHTML=installHTML()}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-inst],[data-ios]');if(!b)return;if('inst' in b.dataset&&dInst){dInst.prompt();try{await dInst.userChoice}catch{}dInst=null;renderInstall()}else if('ios' in b.dataset){$('#iosHow').hidden=false}});
+/* install: one button everywhere; installs directly where the browser allows, otherwise shows the steps for this phone and browser */
+const UA=navigator.userAgent;
+const INAPP=/FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|MicrosoftTeams|Teams\/|LinkedInApp|GSA\/|Snapchat|Twitter|; wv\)|\bwv\b.*Chrome/i.test(UA);
+const plat=()=>{const a=/android/i.test(UA);if(INAPP)return isIOS?'ios-inapp':a?'and-inapp':'inapp';
+ if(isIOS)return/CriOS|EdgiOS|FxiOS|OPiOS/.test(UA)?'ios-other':'ios-safari';
+ if(a)return/SamsungBrowser/.test(UA)?'samsung':/Firefox/.test(UA)?'and-firefox':'and-chrome';
+ if(/Edg\//.test(UA))return'edge';if(/Firefox/.test(UA))return'firefox';if(/Chrome\//.test(UA))return'chrome';if(/Safari\//.test(UA)&&/Macintosh/.test(UA))return'mac-safari';return'other'};
+const IC2={share:'<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>',add:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg>',inst:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M12 8v6M9 11l3 3 3-3"/></svg>'};
+function installHTML(){if(isStandalone())return'';return`<button class="lp inst" type="button" data-inst>${DLI}<span>${dInst?'Install app':'How to install the app'}</span></button>`}
+function renderInstall(){const show=!isStandalone();for(const el of [$('#ginst'),$('#spInst')])if(el)el.innerHTML=installHTML();const t=$('#instTop');if(t){t.hidden=!show;t.querySelector('span').textContent=dInst?'Install app':'Get the app'}}
+function instSteps(){const url=location.href.split('#')[0],P=plat(),li=(n,h)=>`<li><span class="n">${n}</span><span>${h}</span></li>`;
+ if(window.claude)return`<h3 id="iosT">Install AK Quality</h3><p class="gnote">This is the preview inside Claude, which can't be installed on a phone. Open your GitHub Pages link (the address in README.md) on the phone, then tap <b>Get the app</b> there.</p>`;
+ const steps={
+  'ios-safari':[`Tap <b>Share</b> ${IC2.share} at the bottom of Safari (on iPad it is at the top).`,`Scroll down and tap <b>Add to Home Screen</b> ${IC2.add}.`,'Tap <b>Add</b>. Open AK Quality from the Home Screen and sign in once.'],
+  'ios-other':[`Tap <b>Share</b> ${IC2.share} in the address bar.`,`Tap <b>Add to Home Screen</b> ${IC2.add}. If you don't see it, tap <b>Copy link</b> below and open it in <b>Safari</b> instead.`,'Tap <b>Add</b> and open AK Quality from the Home Screen.'],
+  'ios-inapp':[`This link opened inside another app (WhatsApp, Teams, Gmail…), which can't install apps.`,`Tap the <b>⋯</b> or <b>Share</b> ${IC2.share} button and choose <b>Open in Safari</b>, or tap <b>Copy link</b> below and paste it into Safari.`,`In Safari: <b>Share</b> ${IC2.share} → <b>Add to Home Screen</b> ${IC2.add} → <b>Add</b>.`],
+  'and-inapp':[`This link opened inside another app (WhatsApp, Teams, Gmail…), which can't install apps.`,`Tap <b>Open in Chrome</b> below (or the ${IC2.dots} menu → <b>Open in Chrome</b>).`,`In Chrome tap <b>Get the app</b> again, or ${IC2.dots} → <b>Install app</b>.`],
+  'and-chrome':[`Tap the ${IC2.dots} menu at the top right of Chrome.`,`Tap <b>Install app</b> ${IC2.inst} (on some phones: <b>Add to Home screen</b> → <b>Install</b>).`,'Open AK Quality from the home screen or app drawer and sign in once.'],
+  'samsung':[`Tap the <b>≡</b> menu at the bottom right.`,`Tap <b>Add page to</b> → <b>Home screen</b> (or the install icon ${IC2.inst} in the address bar).`,'Open AK Quality from the home screen.'],
+  'and-firefox':[`Tap the ${IC2.dots} menu.`,`Tap <b>Install</b> or <b>Add to Home screen</b>.`,'For the best results use Chrome.'],
+  'chrome':[`Click the install icon ${IC2.inst} at the right end of the address bar.`,`Or open the ${IC2.dots} menu → <b>Cast, save and share</b> → <b>Install page as app</b>.`,'AK Quality opens in its own window and appears in your apps.'],
+  'edge':[`Click the install icon ${IC2.inst} in the address bar.`,`Or open the <b>⋯</b> menu → <b>Apps</b> → <b>Install this site as an app</b>.`,'AK Quality opens in its own window.'],
+  'mac-safari':['In the menu bar choose <b>File</b> → <b>Add to Dock</b>.','Click <b>Add</b>.','AK Quality appears in the Dock.'],
+  'firefox':['Firefox on a computer cannot install web apps.','Open this page in <b>Chrome</b> or <b>Edge</b> (tap <b>Copy link</b> below) and click the install icon in the address bar.'],
+  'other':['Open this page in <b>Chrome</b> (Android or computer), <b>Safari</b> (iPhone) or <b>Edge</b>.','Use the browser menu → <b>Install app</b> / <b>Add to Home Screen</b>.']}[P];
+ const intent=P==='and-inapp'?`intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`:'';
+ return`<h3 id="iosT">Install AK Quality</h3><ol>${steps.map((h,i)=>li(i+1,h)).join('')}</ol>
+ <div class="ilink"><code>${esc(url)}</code><button class="btn sm" type="button" id="instCopy">Copy link</button>${intent?`<a class="btn sm pri" href="${esc(intent)}">Open in Chrome</a>`:''}</div>
+ <p class="gnote">After installing, it opens full screen like any app, works offline and updates itself.</p>`}
+function openInst(){$('#instBody').innerHTML=instSteps();$('#iosHow').hidden=false;const c=$('#instCopy');if(c)c.onclick=async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);c.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('#iosHow .ilink code'));getSelection().removeAllRanges();getSelection().addRange(r);c.textContent='Select & copy'}}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-inst],#instTop');if(!b)return;
+ if(dInst){dInst.prompt();try{const r=await dInst.userChoice;if(r?.outcome!=='accepted')openInst()}catch{}dInst=null;renderInstall()}else openInst()});
 $('#iosClose').onclick=()=>$('#iosHow').hidden=true;
+renderInstall();
 /* updates: the installed app checks for a newer index.html whenever it is opened or comes back to the front, and every 10 minutes.
    A new version loads by itself when nothing is open; if a form is open it waits and offers a banner instead. */
 const BUILD=document.querySelector('meta[name=akq-build]')?.content||'';let updReady=false;
