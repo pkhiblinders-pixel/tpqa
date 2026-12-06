@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-06.3">
+<meta name="akq-build" content="2026-12-06.5">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -870,6 +870,33 @@ body.pmode #pins,body.pmode #glows{display:none}
 :root[data-theme=light] .sev.NC{color:#8f2f3b}
 :root[data-theme=light] :is(.insf input[type=search],.insf select){background:#fff}
 @media(max-width:900px){.isev{width:100%}.isev button{flex:1;padding:0 6px;font-size:13px}.pg>summary{padding:10px}.whod>.pgb,.actd>.pgb{padding-left:0}}
+
+.sev.U{background:var(--track2);color:var(--ink);font-family:var(--fm)}
+.cnt{font:600 12px var(--fm);color:var(--onc);background:var(--acc);padding:3px 10px;border-radius:999px}
+.rmth{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--track);font-size:13px;line-height:1.5}.rmth label{flex:1 1 320px}
+.rmth input{width:54px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);text-align:center;font:600 14px var(--fm);margin:0 4px}
+.rmr{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--track);overflow:hidden}.rmr .pg{border:0;border-radius:0;background:none}
+.rmc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 12px 10px 12px}
+.sugg{flex:1 1 200px;font-size:12px;color:var(--mute)}.sugg b{color:var(--ink)}.sugg.s-Major b{color:var(--red)}
+.rmb{display:inline-flex;gap:4px;flex-wrap:wrap}.rmb button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font:600 12.5px var(--fu);cursor:pointer}
+.rmb button.sug[data-cls=Major],.rmb button[data-recls=Major]:hover{background:var(--red);color:#fff;border-color:transparent}.rmb button.sug[data-cls=Minor],.rmb button[data-recls=Minor]:hover{background:#e5a000;color:#24170d;border-color:transparent}
+.rmb button:disabled{opacity:.45;cursor:default}
+.pgm em.nw{color:var(--acc);font-style:normal;font-weight:600}
+.rdl{display:flex;flex-direction:column;gap:2px}.rdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 4px;border-bottom:1px solid var(--line)}.rdt{flex:1 1 220px;font-size:13.5px}
+:root[data-theme=light] :is(.rmth input,.rmb button:not(.sug)){background:#fff}
+@media(max-width:900px){.rmb{width:100%}.rmb button{flex:1;padding:0 8px}}
+
+.team{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--track);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.tav{display:flex;flex:none}.tav .av{margin-left:-7px;box-shadow:0 0 0 2px var(--glass2)}.tav .av:first-child{margin-left:0}.tav .more{background:var(--track2);color:var(--ink);font-size:10px}
+.ttx{flex:1;min-width:0;font-size:13px;line-height:1.35}.ttx b{font:500 16px var(--fd)}.ttx small{display:block;font-size:11.5px;color:var(--mute)}
+.team .chev{width:16px;height:16px;fill:none;stroke:var(--mute);stroke-width:2;flex:none;transition:transform .2s}.team[aria-expanded=true] .chev{transform:rotate(180deg)}
+.tlist{margin-top:8px;display:flex;flex-direction:column}
+.tlh,.tl{display:grid;grid-template-columns:minmax(0,1fr) 44px 40px 38px 44px;gap:4px;align-items:center}
+.tlh{font:600 9.5px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:4px 6px}.tlh span:not(:first-child),.tl>span:not(:first-child){text-align:center}
+.tl{padding:7px 6px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:500 13px var(--fu);cursor:pointer;text-align:left}.tl:hover{background:var(--track)}
+.tl>span:not(:first-child){font:500 13px var(--fm)}.tl .o{color:var(--red)}
+.tn{display:flex;align-items:center;gap:8px;min-width:0}.tn>span:last-child{display:flex;flex-direction:column;min-width:0}.tn b{font-size:13px;line-height:1.3}.tn small{font-size:10.5px;color:var(--mute);line-height:1.3}
+@media(max-width:420px){.tlh,.tl{grid-template-columns:minmax(0,1fr) 42px 38px 36px 42px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -1332,6 +1359,20 @@ function donut(parts,total){const r=52,c=2*Math.PI*r;let off=0,segs='';const sum
  if(sum)for(const p of parts){if(!p.v)continue;const len=p.v/sum*c;segs+=`<circle cx="66" cy="66" r="${r}" fill="none" style="stroke:${p.c}" stroke-width="14" stroke-dasharray="${Math.max(0,len-6)} ${c}" stroke-dashoffset="${-off}" stroke-linecap="round" transform="rotate(-90 66 66)"/>`;off+=len}
  return`<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${r}" fill="none" style="stroke:var(--track)" stroke-width="14"/><circle cx="66" cy="66" r="36" fill="none" style="stroke:var(--track)" stroke-width="1"/>${segs}<text x="66" y="68" text-anchor="middle" style="font:250 30px Outfit,sans-serif;fill:var(--ink)">${total}</text><text x="66" y="84" text-anchor="middle" style="font:500 7.5px 'IBM Plex Mono',monospace;fill:var(--mute);letter-spacing:.14em">OPEN ERRORS</text></svg>`}
 let botMin=false;
+/* people on the RFIs: engineers who raised them and QC inspectors who inspected them (same name in any case counts once) */
+let teamOpen=false;
+function teamStats(all){const P=new Map(),mStart=today().slice(0,8)+'01';
+ const get=n=>{n=String(n||'').trim().replace(/\s+/g,' ');if(!n)return null;const k=n.toLowerCase();let x=P.get(k);if(!x)P.set(k,x={k,names:{},raised:0,insp:0,open:0,month:0,last:''});x.names[n]=(x.names[n]||0)+1;return x};
+ for(const r of all){const d=rDate(r)||'';const a=get(r.raisedBy),b=get(r.inspector);
+  if(a){a.raised++;if(!isClosed(r.status))a.open++;if(d>=mStart)a.month++;if(d>a.last)a.last=d}
+  if(b){b.insp++;if(b!==a&&d>=mStart)b.month++;if(d>b.last)b.last=d}}
+ const L=[...P.values()].map(x=>({...x,name:Object.entries(x.names).sort((a,b)=>b[1]-a[1]||(/[A-Z]/.test(b[0])-/[A-Z]/.test(a[0])))[0][0]}));
+ for(const x of L)if(x.name===x.name.toLowerCase())x.name=x.name.replace(/\b[a-z]/g,c=>c.toUpperCase());
+ return{L:L.sort((a,b)=>(b.raised+b.insp)-(a.raised+a.insp)),eng:L.filter(x=>x.raised).length,ins:L.filter(x=>x.insp).length,act:L.filter(x=>x.month).length}}
+function teamHTML(all){const T=teamStats(all);if(!T.L.length)return'';const top=T.L.slice(0,5);
+ return`<button class="team" type="button" data-team aria-expanded="${teamOpen}"><span class="tav">${top.map(x=>`<span class="av sm" title="${esc(x.name)}">${esc(initials(x.name.split('·').pop()))}</span>`).join('')}${T.L.length>5?`<span class="av sm more">+${T.L.length-5}</span>`:''}</span>
+  <span class="ttx"><b>${T.eng}</b> engineer${T.eng==1?'':'s'} raised RFIs · <b>${T.ins}</b> QC inspector${T.ins==1?'':'s'} inspected<small>${T.act} active this month · ${T.L.length} people in all</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+ ${teamOpen?`<div class="tlist"><div class="tlh"><span>Name</span><span>Raised</span><span>Insp.</span><span>Open</span><span>Month</span></div>${T.L.map(x=>`<button class="tl" type="button" data-who="${esc(x.name)}"><span class="tn"><span><b>${esc(x.name)}</b><small>${[x.raised?'Site engineer':'',x.insp?'QC inspector':''].filter(Boolean).join(' · ')}${x.last?' · last '+fmtD(x.last):''}</small></span></span><span>${x.raised||'–'}</span><span>${x.insp||'–'}</span><span class="${x.open?'o':''}">${x.open||'–'}</span><span>${x.month||'–'}</span></button>`).join('')}</div>`:''}`}
 function renderDash(){if(!$('#rcol'))return;const all=[...RFIS.values()],td=today();const c={red:0,yellow:0};for(const v of Object.values(V))if(c[v.state]!=null)c[v.state]++;
  // open RFIs per day, last 30 days
  const days=[...Array(30)].map((_,i)=>addDays(td,i-29));const openOn=d=>all.filter(r=>rDate(r)&&rDate(r)<=d&&!(isClosed(r.status)&&(r.closedDate||rDate(r))<=d)).length;const openSeries=days.map(openOn);
@@ -1350,7 +1391,7 @@ function renderDash(){if(!$('#rcol'))return;const all=[...RFIS.values()],td=toda
  let h=`<section class="card2 glass lg ov"><h3><span>Site overview<small>${N} villas · ${all.length} RFIs logged</small></span><button class="ib2" data-goto="insights" aria-label="Open insights"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></button></h3>
  <div class="ovgrid"><button class="hero" data-fit aria-label="Show villas under watch on the map">${mini}<span class="ib3">${I(IC.target)}</span><span class="hcap"><span class="ht">Under watch</span><span class="hs">${c.red} villa${c.red==1?'':'s'} · ${c.yellow} DPR</span></span></button>
  <div class="metric"><span class="eb">Avg days to close</span><span class="ib3 sm">${I(IC.clock)}</span><span class="mv">${avg==null?'–':avg.toFixed(1)}<i>days</i></span><span class="pbar" role="img" aria-label="${onTime}% closed within 3 days"><i style="width:${Math.max(onTime,2)}%"></i></span><span class="mc">${closed.length?onTime+'% closed within 3 days':'No closures yet'}</span></div></div>
- <div class="quad">${[[IC.alert,openN,'Open RFIs','r'],[IC.flag,eM,'Major'],[IC.nc,enc,'NCs'],[IC.cal,thisW,'This week']].map(([ic,v,l,cl])=>`<div class="qt${cl&&v?' '+cl:''}"><span class="qi">${I(ic)}</span><b class="qv">${v}</b><span class="ql">${l}</span></div>`).join('')}</div>${emptyNote}</section>`;
+ <div class="quad">${[[IC.alert,openN,'Open RFIs','r'],[IC.flag,eM,'Major'],[IC.nc,enc,'NCs'],[IC.cal,thisW,'This week']].map(([ic,v,l,cl])=>`<div class="qt${cl&&v?' '+cl:''}"><span class="qi">${I(ic)}</span><b class="qv">${v}</b><span class="ql">${l}</span></div>`).join('')}</div>${teamHTML(all)}${emptyNote}</section>`;
  if(latest){const s=SUB[latest.subId],cl=latest.checklist||[];const seg=cl.length?cl.slice(0,12).map(x=>`<i class="${normRes(x.res)==='OK'?'ok':normRes(x.res)==='NC'?'nc':normRes(x.res)==='N/A'?'na':''}"></i>`).join(''):'<i></i><i></i><i></i><i></i>';const done=cl.filter(x=>x.res).length;
   h+=`<section class="card2 glass lg trip"><div class="tt"><div class="grow"><div class="k1">${esc(latest.rfiNo||'RFI')} · ${fmtD(rDate(latest))}</div><div class="k2">Villa ${esc(latest.plot||'?')} · ${esc(s?s.name:(actOf(latest)?.name||latest.category||'Activity pending'))}</div></div><span class="av sm">${esc(initials(latest.raisedBy))}</span><div><div class="k1">Raised by</div><div style="font-size:13.5px;font-weight:600">${esc(latest.raisedBy||'—')}</div></div><button class="ib2" data-rfi="${esc(latest._id)}" aria-label="Open RFI"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;color:var(--mute)"><span>Checklist ${done}/${cl.length}${latest.prePost?' · '+esc(latest.prePost):''}</span><span class="tag ${isClosed(latest.status)?'c':'o'}">${esc(latest.status||'Open')}</span></div><div class="segs">${seg}</div></section>`}
@@ -1368,14 +1409,16 @@ $('#bot').onclick=e=>{if(e.target.closest('#hideBot')){botMin=true;$('#bot').cla
 $('#showBot').onclick=()=>{botMin=false;$('#bot').classList.remove('min');if(mode==='2d')fit()};
 
 /* ---------- sample data preview (in memory only) ---------- */
-let DEMO=false;const REAL={r:new Map(),d:new Map(),f:new Map(),pg:new Map(),pm:new Map()};
+let DEMO=false;const REAL={r:new Map(),d:new Map(),f:new Map(),pg:new Map(),pm:new Map(),rl:new Map()};
 function demoData(){let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
  const cons=['Sri Sai Constructions','Vijaya Builders','Lakshmi Infra','Om Shakti Works'],eng=['Ravi Kumar','Anil Reddy','Suresh Babu','Priya Nair','Kiran Rao'],ins=['Bhaaje QC · Harish','Bhaaje QC · Meena'];
- const acts=['SUP-02','SUP-01','FIN-02','FIN-03','FIN-04','FIN-05','FIN-06','FIN-08','SUB-03','SUB-05','FIN-10','EXT-01'];const R=new Map(),D=new Map();const td=today();
+ const acts=['SUP-02','SUP-01','FIN-02','FIN-03','FIN-04','FIN-05','FIN-06','FIN-08','SUB-03','SUB-05','FIN-10','EXT-01']; const RMK=['Chipping & mesh packing: complete surface chipping first, then carry out mesh packing before plaster','chipping and mesh packing to be completed before plastering','Mesh not fixed at RCC and block junction','mesh not provided at column-wall junction','Curing not done properly','curing not maintained, wet gunny bags not provided','Debris to be cleared before next activity','clear debris and cement waste from slab','Crack observed at lintel level, to be repaired','Hairline crack at beam bottom','Line and level of skirting to be maintained','Cover blocks not provided at beam bottom','Housekeeping to be improved','Workers without helmet on scaffold','Grooves to be filled with mortar before plaster','Corner beading not fixed'];
+ const demoRem=()=>{const n=rnd()<.45?0:1+Math.floor(rnd()*3);const L=[];for(let i=0;i<n;i++){const t=pick(RMK);if(!L.includes(t))L.push(t)}return L.length>1?L.map(t=>'• '+t).join('\n'):L[0]||''};
+ const R=new Map(),D=new Map();const td=today();
  for(let i=0;i<72;i++){const a=ACT[pick(acts)],s=pick(a.subs),ph=rnd()<.5?'Pre':'Post',date=addDays(td,-Math.floor(rnd()*80)),plot=1+Math.floor(rnd()*N);const closedP=dayDiff(date,td)>6&&rnd()<.72;
   const cl=tpl(s.id,ph).map(c=>({...c,res:closedP?(rnd()<.9?'OK':'N/A'):(rnd()<.18?'NC':rnd()<.75?'OK':''),rm:''}));cl.forEach(c=>{if(c.res==='NC')c.rm=pick(['Rectify before next stage','Observed at grid B-2','Repeat test required'])});
   const pts=closedP?[]:[...Array(Math.floor(rnd()*3))].map(()=>({id:'p'+i+Math.floor(rnd()*1e4),sev:rnd()<.35?'Major':'Minor',text:pick(['Cover blocks missing at edge beam','Honeycomb at column base','Plumb out 8 mm at wall','Hollow sound at 3 tiles','Conduit exposed above plaster line','Pipe joint sweating at manifold','Shuttering gap > 3 mm at beam bottom','Curing log not maintained']),photos:[],done:false}));
-  const id='r-DEMO-'+(1000+i);R.set(id,{_id:id,rfiNo:'RFI-'+(1000+i),date,plot,actId:a.id,subId:s.id,subName:s.name,category:a.name,stage:pick(['Ground floor','First floor','Terrace','Plinth']),prePost:ph,activity:s.name+' check',contractor:pick(cons),raisedBy:pick(eng),inspector:pick(ins),dprRaised:rnd()<.8?'Yes':'No',status:closedP?pick(['Closed','Verified']):pick(['Open','Open','Re-inspection']),closedDate:closedP?addDays(date,1+Math.floor(rnd()*5)):'',points:pts,checklist:cl,photos:[],forced:{on:closedP&&rnd()<.08,by:'PM'},createdAt:date+'T10:00:00Z',updatedAt:(closedP?addDays(date,2):date)+'T1'+Math.floor(rnd()*9)+':00:00Z'})}
+  const id='r-DEMO-'+(1000+i);R.set(id,{_id:id,rfiNo:'RFI-'+(1000+i),date,plot,actId:a.id,subId:s.id,subName:s.name,category:a.name,stage:pick(['Ground floor','First floor','Terrace','Plinth']),prePost:ph,activity:s.name+' check',contractor:pick(cons),raisedBy:pick(eng),inspector:pick(ins),dprRaised:rnd()<.8?'Yes':'No',status:closedP?pick(['Closed','Verified']):pick(['Open','Open','Re-inspection']),closedDate:closedP?addDays(date,1+Math.floor(rnd()*5)):'',points:pts,checklist:cl,remarks:demoRem(),photos:[],forced:{on:closedP&&rnd()<.08,by:'PM'},createdAt:date+'T10:00:00Z',updatedAt:(closedP?addDays(date,2):date)+'T1'+Math.floor(rnd()*9)+':00:00Z'})}
  for(let i=0;i<10;i++){const p=1+Math.floor(rnd()*N),date=addDays(td,-Math.floor(rnd()*3));const id='d-DEMO-'+i;D.set(id,{_id:id,date,plots:[p,p+1].filter(x=>x<=N),category:pick(['Blockwork / masonry','Beams & slab','Internal plastering']),activity:pick(['GF blockwork 60%','FF slab shuttering done','Internal plaster bedroom 1']),engineer:pick(eng),progress:Math.floor(rnd()*90)+10,photos:[],createdAt:date+'T08:00:00Z'})}
  const F=new Map(),dtx=['Hollow sound at 3 floor tiles near door','Paint patch and brush marks on living room wall','Gap between door frame and wall, 6 mm','Skirting tile lipping 2 mm','Water stagnation on terrace near outlet','Window sash not closing fully','Switch board not in level','Grout missing at shower wall joints','Plaster crack above lintel, bedroom 2','Sealant missing around WC base'],fl=['GF','FF','Terrace','External'],ar=['Living','Master bedroom','Kitchen','Bedroom 2','Toilet 1','Balcony'],da=['FIN-02','FIN-03','FIN-04','FIN-05','FIN-06','FIN-08','EXT-01'];
  for(let i=0;i<26;i++){const date=addDays(td,-Math.floor(rnd()*40)),st=rnd()<.5?'Open':rnd()<.5?'Rectified':'Verified';const id='f-DEMO-'+i;F.set(id,{_id:id,plot:1+Math.floor(rnd()*N),date,actId:ACT[pick(da)]?.id||'',sev:rnd()<.3?'Major':'Minor',desc:pick(dtx),floor:pick(fl),area:pick(ar),contractor:pick(cons),raisedBy:pick(eng),status:st,closedDate:st==='Verified'?addDays(date,2+Math.floor(rnd()*6)):'',remarks:'',photos:[],createdAt:date+'T11:00:00Z'})}
@@ -1384,7 +1427,7 @@ function demoData(){let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/214
  const P=new Map(),mk=(date,shift)=>{const rows=[];for(let p=1;p<=N;p++){const base=p<=252?17-p/252*9:p<=416?9-(p-252)/164*6:12-(p-416)/73*7;let k=Math.round(base+(rnd()-.5)*5-shift);k=Math.max(0,Math.min(PH.length-1,k));rows.push([p,Math.round(160+rnd()*140),rnd()<.5?'EAST':'WEST',PH[k],p<=252?'ANJANEYULU':p<=416?'SREEDHAR':'ANVESH','',p%21===0?1:0])}return{_id:'pg-'+date,date,file:'MONTHLY_STATUS_sample.xlsx',rows}};
  const d2=addDays(td,-8),d1=addDays(d2,-30);P.set('pg-'+d1,mk(d1,2.2));P.set('pg-'+d2,mk(d2,0));
  return{R,D,F,P}}
-function syncData(){RFIS.clear();DPRS.clear();DEFS.clear();PROG.clear();const S=DEMO||{R:REAL.r,D:REAL.d,F:REAL.f,P:REAL.pg};(S.P||new Map()).forEach((v,k)=>PROG.set(k,v));PMAP=DEMO?{}:(REAL.pm.get('phrases')?.map||{});S.R.forEach((v,k)=>RFIS.set(k,v));S.D.forEach((v,k)=>DPRS.set(k,v));(S.F||new Map()).forEach((v,k)=>DEFS.set(k,v))}
+function syncData(){RFIS.clear();DPRS.clear();DEFS.clear();PROG.clear();const S=DEMO||{R:REAL.r,D:REAL.d,F:REAL.f,P:REAL.pg};(S.P||new Map()).forEach((v,k)=>PROG.set(k,v));PMAP=DEMO?{}:(REAL.pm.get('phrases')?.map||{});RLX.map=DEMO?(DEMO.RL??={}):JSON.parse(JSON.stringify(REAL.rl.get('remarks')?.map||{}));S.R.forEach((v,k)=>RFIS.set(k,v));S.D.forEach((v,k)=>DPRS.set(k,v));(S.F||new Map()).forEach((v,k)=>DEFS.set(k,v))}
 let wasWrite=true;function setDemo(on){if(on){DEMO=demoData();wasWrite=canWrite;canWrite=false}else{DEMO=false;canWrite=wasWrite}$('#demoBar').hidden=!on;applyWrite();syncData();refresh()}
 $('#demoOff').onclick=()=>setDemo(false);
 
@@ -1561,11 +1604,11 @@ function renderIns(){const all=[...RFIS.values()];const closed=all.filter(r=>isC
  <div class="glass"><h3>Issue classification by activity</h3>${cat.length?hb(cat.map(x=>({...x,lab:`${x.M} maj · ${x.m} min · ${x.nc} NC`})),cmax,[['M','var(--red)'],['nc','#8f2f3b'],['m','var(--amb)']]):'<p class="empty">No data yet.</p>'}</div>
  <div class="glass"><h3>Contractors · open vs total RFIs</h3>${con.length?hb(con.map(x=>({...x,c:x.n-x.o,lab:`${x.o} open / ${x.n}${x.f?' · '+x.f+' forced':''}`})),omax,[['o','var(--red)'],['c','var(--grn)']]):'<p class="empty">No data yet.</p>'}</div>
  <div class="glass"><h3>Engineers · average days to close</h3>${eng.length?hb(eng.map(x=>{const a=x.days.length?x.days.reduce((p,q)=>p+q,0)/x.days.length:0;return{...x,a,lab:`${x.days.length?a.toFixed(1)+' d':'–'} · ${x.n} RFIs`}}),emax,[['a','var(--acc)']]):'<p class="empty">No data yet.</p>'}</div>
- <div class="glass insw" id="insPts"></div><div class="glass insw" id="insAct"></div><div class="glass insw" id="insRep"></div>`;renderPoints()}
+ <div class="glass insw" id="insRem"></div><div class="glass insw" id="insPts"></div><div class="glass insw" id="insAct"></div><div class="glass insw" id="insRep"></div>`;renderPoints()}
 
 /* ---------- insights: the points themselves ---------- */
-const STOPW=new Set('the a an of to in on at for and or is are be with by from as not no near all any this that it its was were has have had shall should done do provide provided required found observed given same also into per'.split(' '));
-const toks=t=>[...new Set(String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOPW.has(w)&&!/^\d+$/.test(w)).map(w=>w.replace(/(ings|ing|ies|ed|es|s)$/,'')).filter(Boolean))];
+const STOPW=new Set('the a an of to in on at for and or is are be with by from as not no near all any this that it its was were has have had shall should done do provide provided required found observed given same also into per before after then first carry carried out properly proper pending complete completed completion still yet being been must need needs needed ensure kindly please noted'.split(' '));
+const toks=t=>[...new Set(String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOPW.has(w)&&!/^\d+$/.test(w)).map(w=>w.replace(/(ings|ing|ies|ied|ed|es|s)$/,'').replace(/e$/,'')).filter(w=>w.length>1))];
 function allPoints(){const P=[];
  for(const r of RFIS.values()){const a=actOf(r);const b={r,src:'rfi',villa:r.plot,date:rDate(r),act:a?.name||r.category||'Unclassified',actId:a?.id||'_',con:(r.contractor||'').trim()||'Contractor not given',eng:(r.raisedBy||'').trim()||'Engineer not given',ropen:!isClosed(r.status)};
   for(const x of r.points||[]){if(!x.text&&!x.photos?.length)continue;P.push({...b,sev:x.sev==='Major'?'Major':'Minor',text:x.text||'(photo only)',rm:x.rm||'',photos:x.photos||[],open:b.ropen&&!x.done})}
@@ -1573,10 +1616,10 @@ function allPoints(){const P=[];
  for(const d of DEFS.values())P.push({d,src:'def',villa:d.plot,date:dDate(d),act:ACT[d.actId]?.name||'Unclassified',actId:d.actId||'_',con:(d.contractor||'').trim()||'Contractor not given',eng:(d.raisedBy||'').trim()||'Engineer not given',sev:d.sev==='Major'?'Major':'Minor',text:d.desc||'(photo only)',rm:[d.floor,d.area,d.remarks].filter(Boolean).join(' · '),photos:d.photos||[],open:defOpen(d)});
  return P}
 /* the same point written slightly differently counts as one: same severity and at least half the key words shared */
-function clusterPts(L){const C=[];for(const p of L){const tk=p.tk||(p.tk=toks(p.text));let best=null,bs=0;
-  for(const c of C){if(c.sev!==p.sev)continue;if(c.low===p.text.trim().toLowerCase()){best=c;bs=1;break}if(!tk.length)continue;const n=tk.filter(w=>c.ts.has(w)).length;let j=n/(tk.length+c.ts.size-n||1);if(n>=3&&n/Math.min(tk.length,c.ts.size)>=.99)j=Math.max(j,.5);if(j>bs){bs=j;best=c}}
+function clusterPts(L,loose){const C=[];for(const p of L){const tk=p.tk||(p.tk=toks(p.text));let best=null,bs=0;
+  for(const c of C){if(c.sev!==p.sev)continue;if(c.low===p.text.trim().toLowerCase()){best=c;bs=1;break}if(!tk.length)continue;const n=tk.filter(w=>c.ts.has(w)).length;let j=n/(tk.length+c.ts.size-n||1);if(n>=(loose?2:3)&&n/Math.min(tk.length,c.ts.size)>=.99)j=Math.max(j,.5);if(j>bs){bs=j;best=c}}
   if(best&&bs>=.5)best.items.push(p);else C.push({sev:p.sev,low:p.text.trim().toLowerCase(),ts:new Set(tk),items:[p]})}
- for(const c of C){const f={};for(const p of c.items)f[p.text]=(f[p.text]||0)+1;c.text=Object.entries(f).sort((a,b)=>b[1]-a[1])[0][0];c.vars=Object.keys(f).length}
+ for(const c of C){const f={};for(const p of c.items)f[p.text]=(f[p.text]||0)+1;c.text=Object.entries(f).sort((a,b)=>b[1]-a[1]||a[0].length-b[0].length)[0][0];c.vars=Object.keys(f).length}
  return C.sort((a,b)=>b.items.length-a.items.length||(b.items.some(p=>p.open)-a.items.some(p=>p.open)))}
 const tally=L=>{const t={};for(const x of L)t[x]=(t[x]||0)+1;return Object.entries(t).sort((a,b)=>b[1]-a[1])};
 const sevLab=s=>s==='NC'?'Checklist NC':s;
@@ -1591,6 +1634,63 @@ function ptGroup(c,{who}={}){const it=c.items,vil=[...new Set(it.map(p=>p.villa)
  const nm=L=>{const t=tally(L);return t.slice(0,3).map(([n,x])=>esc(n)+(x>1?' ×'+x:'')).join(', ')+(t.length>3?' +'+(t.length-3):'')};const by=[who==='con'?'raised by '+nm(it.map(p=>p.eng)):nm(it.map(p=>p.con))];
  return`<details class="pg" data-lz="${k}"><summary><span class="sev ${c.sev}">${c.sev==='NC'?'NC':c.sev}</span><span class="pgt">${esc(c.text)}${c.vars>1?`<small> · written ${c.vars} ways</small>`:''}</span><b class="pgn">${it.length>1?'×'+it.length:''}</b>
  <span class="pgm">${vil.length>1?vil.length+' villas: ':'Villa '}${vil.slice(0,8).join(', ')}${vil.length>8?'…':''} · ${open?`<em>${open} open</em>`:'all resolved'}${by.length?' · '+by.join(', '):''}</span></summary><div class="pgb"></div></details>`}
+/* ---------- points written only in remarks: split, group, classify ---------- */
+const RLX={map:{}};const remRules=()=>RLX.map;
+let REMS={th:5,lim:25,showDone:false};
+const MAJW=/crack|honeycomb|cover\b|cover block|rebar|reinforce|lap\b|leak|seep|dampness|water ?proof|structural|safety|scaffold|harness|collapse|dismantl|demolish|redo|re-?do|reject|break|chip(?:p)?ing out|cut and|plumb out|out of plumb|level difference|slope|ponding|stagnat|short ?circuit|earthing|live wire|gas|fire|spalling|corrosion|rust|deflection|sag/i;
+const OKW=/^(ok|okay|noted|nil|na|n\/a|none|approved|accepted|done|completed|satisfactory|good|fine|checked|verified|closed|as per drawing)\.?$/i;
+function remPieces(t){if(!t)return[];let L=String(t).replace(/\r/g,'').split(/\n+|(?:^|\s)[•●▪◦·]\s*|;\s+|(?:^|\s)\d{1,2}[.)]\s+|(?:^|\s)[-–*]\s+(?=[A-Za-z])/);
+ const out=[];for(let x of L){x=x.replace(/^[\s•●▪◦·\-–*:,.]+|[\s,;:]+$/g,'').trim();if(!x)continue;
+  const parts=x.split(/(?<=[a-z0-9)])\.\s+(?=[A-Z])/);for(let y of parts){y=y.trim().replace(/\.$/,'');if(y.length<8||OKW.test(y)||!/[a-z]/i.test(y))continue;out.push(y)}}return out}
+const nk=t=>toks(t).sort().join(' ');
+function remSuggest(c,th){const n=c.items.length,m=c.text.match(MAJW);if(m)return{sev:'Major',why:`mentions “${m[0].toLowerCase()}”`};if(n>=th)return{sev:'Major',why:`repeated ${n} times (${th}+ is Major)`};return{sev:'Minor',why:n>1?`repeated ${n} times (under ${th})`:'reported once'}}
+function ruleFor(text){const R=remRules(),tk=toks(text),low=text.toLowerCase();let best=null,bs=0;for(const [k,r] of Object.entries(R)){const ts=new Set(k.split(' ').filter(Boolean));if(!ts.size)continue;const n=tk.filter(w=>ts.has(w)).length;let j=n/(tk.length+ts.size-n||1);if(n>=3&&n/Math.min(tk.length,ts.size)>=.99)j=Math.max(j,.5);if((r.text||'').toLowerCase()===low)j=1;if(j>bs){bs=j;best=[k,r]}}return bs>=.5?best:null}
+function remItems(){const L=[];for(const r of RFIS.values()){const have=new Set((r.points||[]).map(p=>nk(p.text||'')));for(const t of remPieces(r.remarks)){L.push({r,text:t,villa:r.plot,date:rDate(r),con:(r.contractor||'').trim()||'Contractor not given',eng:(r.raisedBy||'').trim()||'Engineer not given',act:actOf(r)?.name||r.category||'Unclassified',sev:'U',done:have.has(nk(t)),photos:[]})}}return L}
+function renderRemarks(){const el=$('#insRem');if(!el)return;const all=remItems();const C=clusterPts(all,1);
+ for(const c of C){const rl=ruleFor(c.text);c.rule=rl?rl[1]:null;c.rk=rl?rl[0]:nk(c.text);c.pend=c.items.filter(p=>!p.done);c.sug=remSuggest(c,REMS.th)}
+ const open=C.filter(c=>c.pend.length&&(!c.rule||c.rule.sev!=='Ignore')),done=C.filter(c=>!c.pend.length||c.rule);const rfiN=new Set(all.map(p=>p.r._id)).size;
+ if(!all.length){el.innerHTML=`<div class="insh"><h3>Points written only in remarks</h3></div><p class="note insn">No remarks with points in them yet. When engineers write observations in the Remarks box (or the Remarks column of the Excel) instead of as Major / Minor points, they appear here to be classified.</p>`;return}
+ const row=c=>{const vil=[...new Set(c.items.map(p=>p.villa))].sort((a,b)=>a-b),k='m'+(++lzN),pre=c.rule&&c.rule.sev!=='Ignore'?c.rule.sev:c.sug.sev;
+  LZ.set(k,()=>`<ul class="occ">${c.items.map(p=>`<li><button type="button" class="occb" data-edit="${esc(p.r._id)}"><span class="oc1"><b>Villa ${esc(p.villa??'–')}</b><span>RFI ${esc(p.r.rfiNo||'—')}</span><span>${fmtD(p.date)}</span>${p.done?'<span class="tag c">added as point</span>':''}</span><span class="oc2">${esc(p.text)}</span><span class="oc3">${esc(p.act)} · ${esc(p.con)} · raised by ${esc(p.eng)}</span></button></li>`).join('')}</ul>`);
+  return`<div class="rmr" data-rk="${esc(c.rk)}"><details class="pg" data-lz="${k}"><summary><span class="sev U">${c.items.length>1?'×'+c.items.length:'×1'}</span><span class="pgt">${esc(c.text)}${c.vars>1?`<small> · written ${c.vars} ways</small>`:''}</span><b class="pgn"></b>
+  <span class="pgm">${vil.length>1?vil.length+' villas: ':'Villa '}${vil.slice(0,8).join(', ')}${vil.length>8?'…':''} · ${tally(c.items.map(p=>p.con)).slice(0,2).map(([n,x])=>esc(n)+(x>1?' ×'+x:'')).join(', ')}${c.rule&&c.rule.sev!=='Ignore'?` · <em class="nw">${c.pend.length} new since you classified it ${c.rule.sev}</em>`:''}</span></summary><div class="pgb"></div></details>
+  <div class="rmc"><span class="sugg s-${c.sug.sev}">Suggested <b>${c.sug.sev}</b> · ${esc(c.sug.why)}</span><span class="rmb" role="group" aria-label="Classify">${['Major','Minor','Ignore'].map(x=>`<button type="button" data-cls="${x}" class="${x===pre?'sug':''}"${canWrite?'':' disabled'}>${x==='Ignore'?'Not a point':x}</button>`).join('')}</span></div></div>`};
+ const decided=Object.entries(remRules());
+ el.innerHTML=`<div class="insh"><h3>Points written only in remarks</h3>${open.length?`<span class="cnt">${open.reduce((a,c)=>a+c.pend.length,0)} to classify</span>`:''}</div>
+ <p class="note insn">${all.length} point${all.length==1?'':'s'} found in the remarks of ${rfiN} RFI${rfiN==1?'':'s'}, grouped into ${C.length} issue${C.length==1?'':'s'}, most repeated first. Choose <b>Major</b> or <b>Minor</b> and it becomes a proper point on every RFI it was written in; later RFIs with the same remark show up here again ready to apply. <b>Not a point</b> hides general instructions.</p>
+ ${canWrite&&open.length?`<div class="rmth"><label>Suggest Major when repeated <input type="number" id="remTh" min="2" max="50" value="${REMS.th}"> times or more, or when it mentions cracks, cover, leaks, safety, plumb and similar.</label><button class="btn sm pri" type="button" id="remAll">Apply suggestions to all ${open.length}</button></div>`:''}
+ ${!canWrite&&open.length?'<p class="note">Classifying needs edit access.</p>':''}
+ <div class="pgl">${open.slice(0,REMS.lim).map(row).join('')||'<p class="empty">Everything in the remarks has been classified.</p>'}</div>${open.length>REMS.lim?`<button class="btn more" type="button" id="remMore">Show ${Math.min(25,open.length-REMS.lim)} more</button>`:''}
+ ${decided.length?`<details class="allp" id="remDone"${REMS.showDone?' open':''}><summary>Your classifications (${decided.length})</summary><div class="rdl">${decided.sort((a,b)=>(b[1].n||0)-(a[1].n||0)).map(([k,r])=>`<div class="rdr" data-rk="${esc(k)}"><span class="sev ${r.sev==='Ignore'?'U':r.sev}">${r.sev==='Ignore'?'Not a point':r.sev}</span><span class="rdt">${esc(r.text)}</span><span class="rmb">${['Major','Minor','Ignore'].filter(x=>x!==r.sev).map(x=>`<button type="button" data-recls="${x}"${canWrite?'':' disabled'}>${x==='Ignore'?'Not a point':x}</button>`).join('')}<button type="button" data-unrule="1"${canWrite?'':' disabled'}>Undo</button></span></div>`).join('')}</div></details>`:''}`}
+async function saveRules(){await write('rules','remarks',{map:remRules(),updatedAt:new Date().toISOString()})}
+/* apply a decision to every matching remark line: add it as a point (or change its severity) on those RFIs */
+async function applyRemark(clusters,sev,{quiet}={}){const by=new Map();let n=0;
+ for(const c of clusters){remRules()[c.rk]={sev,text:c.text,n:c.items.length,at:new Date().toISOString()};if(sev==='Ignore')continue;
+  for(const p of c.pend){const L=by.get(p.r._id)||[];if(!L.some(x=>nk(x)===nk(p.text)))L.push(p.text);by.set(p.r._id,L)}}
+ for(const [id,L] of by){const r=RFIS.get(id);if(!r)continue;const pts=[...(r.points||[])];for(const t of L){if(pts.some(x=>nk(x.text||'')===nk(t)))continue;pts.push({sev,text:t,photos:[],src:'remarks'});n++}
+  try{await write('rfis',id,{...strip(r),points:pts,updatedAt:new Date().toISOString()})}catch(e){toast('Could not update RFI '+(r.rfiNo||'')+': '+(e?.message||e?.code))}}
+ try{await saveRules()}catch(e){}
+ if(!quiet)toast(sev==='Ignore'?`Hidden: ${clusters.length} remark${clusters.length==1?'':'s'} marked as not a point.`:`${n} ${sev.toLowerCase()} point${n==1?'':'s'} added to ${by.size} RFI${by.size==1?'':'s'}.`);return n}
+async function reclassify(rk,sev){const r=remRules()[rk];if(!r)return;const old=r.sev;r.sev=sev;let n=0;
+ for(const R of RFIS.values()){const hit=(R.points||[]).filter(p=>p.src==='remarks'&&ruleFor(p.text)?.[0]===rk);if(!hit.length&&!(old==='Ignore'))continue;
+  let pts=R.points||[];if(sev==='Ignore')pts=pts.filter(p=>!(p.src==='remarks'&&ruleFor(p.text)?.[0]===rk));else pts=pts.map(p=>p.src==='remarks'&&ruleFor(p.text)?.[0]===rk?{...p,sev}:p);
+  if(old==='Ignore'&&sev!=='Ignore'){const have=new Set(pts.map(p=>nk(p.text||'')));for(const t of remPieces(R.remarks))if(ruleFor(t)?.[0]===rk&&!have.has(nk(t))){pts=[...pts,{sev,text:t,photos:[],src:'remarks'}];have.add(nk(t))}}
+  if(JSON.stringify(pts)!==JSON.stringify(R.points||[])){n++;await write('rfis',R._id,{...strip(R),points:pts,updatedAt:new Date().toISOString()}).catch(()=>{})}}
+ await saveRules().catch(()=>{});toast(`Changed to ${sev==='Ignore'?'not a point':sev} on ${n} RFI${n==1?'':'s'}.`)}
+async function unRule(rk){const r=remRules()[rk];if(!r)return;let n=0;
+ for(const R of RFIS.values()){const pts=(R.points||[]).filter(p=>!(p.src==='remarks'&&ruleFor(p.text)?.[0]===rk));if(pts.length!==(R.points||[]).length){n++;await write('rfis',R._id,{...strip(R),points:pts,updatedAt:new Date().toISOString()}).catch(()=>{})}}
+ delete remRules()[rk];await saveRules().catch(()=>{});toast(`Undone: removed from ${n} RFI${n==1?'':'s'}; it is back in the list to classify.`)}
+let remBusy=false;
+$('#ins').addEventListener('click',async e=>{const b=e.target.closest('#insRem [data-cls],#insRem [data-recls],#insRem [data-unrule],#remAll,#remMore');if(!b||remBusy)return;e.stopPropagation();
+ if(b.id==='remMore'){REMS.lim+=25;renderRemarks();return}
+ const C=clusterPts(remItems(),1);for(const c of C){const rl=ruleFor(c.text);c.rule=rl?rl[1]:null;c.rk=rl?rl[0]:nk(c.text);c.pend=c.items.filter(p=>!p.done);c.sug=remSuggest(c,REMS.th)}
+ remBusy=true;b.disabled=true;const lab=b.textContent;b.textContent='Saving…';
+ try{if(b.id==='remAll'){const open=C.filter(c=>c.pend.length&&(!c.rule||c.rule.sev!=='Ignore'));const M=open.filter(c=>(c.rule?.sev||c.sug.sev)==='Major'),m=open.filter(c=>(c.rule?.sev||c.sug.sev)==='Minor');const a=await applyRemark(M,'Major',{quiet:1}),bb=await applyRemark(m,'Minor',{quiet:1});toast(`${a} major and ${bb} minor point${a+bb==1?'':'s'} added from remarks.`)}
+  else if(b.dataset.cls){const rk=b.closest('.rmr').dataset.rk;const c=C.find(x=>x.rk===rk);if(c)await applyRemark([c],b.dataset.cls)}
+  else if(b.dataset.recls){REMS.showDone=true;await reclassify(b.closest('.rdr').dataset.rk,b.dataset.recls)}
+  else if(b.dataset.unrule){REMS.showDone=true;await unRule(b.closest('.rdr').dataset.rk)}}
+ finally{remBusy=false;b.disabled=false;b.textContent=lab;renderPoints()}},true);
+$('#ins').addEventListener('change',e=>{if(e.target.id==='remTh'){REMS.th=Math.max(2,+e.target.value||5);renderRemarks()}},true);
 let INS={sev:'Major',q:'',act:'',con:'',eng:'',open:false,lim:30,rep:'con'};
 function renderPoints(){const P=allPoints(),el=$('#insPts');if(!el)return;LZ.clear();
  const n=s=>P.filter(p=>p.sev===s).length,f=P.filter(p=>p.sev===INS.sev&&(!INS.act||p.actId===INS.act)&&(!INS.con||p.con===INS.con)&&(!INS.eng||p.eng===INS.eng)&&(!INS.open||p.open)&&(!INS.q||[p.text,p.rm,p.villa,p.con,p.eng,p.act].join(' ').toLowerCase().includes(INS.q)));
@@ -1599,7 +1699,7 @@ function renderPoints(){const P=allPoints(),el=$('#insPts');if(!el)return;LZ.cle
  <div class="insf"><input type="search" id="iq" placeholder="Search the points…" value="${esc(INS.q)}"><select id="iAct">${opts(tally(P.map(p=>p.actId+'|'+p.act)).map(([k])=>k.split('|')),INS.act,'All activities')}</select><select id="iCon">${opts(tally(P.map(p=>p.con)).map(([k])=>[k,k]),INS.con,'All contractors')}</select><select id="iEng">${opts(tally(P.map(p=>p.eng)).map(([k])=>[k,k]),INS.eng,'All engineers')}</select><label class="ck"><input type="checkbox" id="iOpen"${INS.open?' checked':''}> Open only</label></div>
  <p class="note insn">${f.length} ${sevLab(INS.sev).toLowerCase()} point${f.length==1?'':'s'} in ${C.length} distinct issue${C.length==1?'':'s'}${rep?`, <b>${rep} repeated</b> on more than one villa or RFI`:''}. Tap an issue to see every place it was reported.</p>
  <div class="pgl">${C.slice(0,INS.lim).map(c=>ptGroup(c)).join('')||'<p class="empty">No points match.</p>'}</div>${C.length>INS.lim?`<button class="btn more" type="button" id="iMore">Show ${Math.min(30,C.length-INS.lim)} more issues</button>`:''}`;
- renderByAct(P);renderRepeat(P)}
+ renderByAct(P);renderRepeat(P);renderRemarks()}
 function renderByAct(P){const el=$('#insAct');if(!el)return;const A={};for(const p of P){const a=A[p.actId]??={id:p.actId,name:p.act,L:[]};a.L.push(p)}
  const L=Object.values(A).sort((a,b)=>b.L.length-a.L.length);
  el.innerHTML=`<div class="insh"><h3>Issue classification · what was found</h3><span class="note">by activity, with the actual points</span></div>`+(L.map(a=>{const c=s=>a.L.filter(p=>p.sev===s).length,o=a.L.filter(p=>p.open).length,k='a'+(++lzN);
@@ -1619,6 +1719,9 @@ $('#ins').addEventListener('click',e=>{const b=e.target.closest('[data-isev],[da
  else if(b.dataset.edit){e.preventDefault();openRFI(b.dataset.edit)}else if(b.dataset.def){e.preventDefault();openDef(b.dataset.def)}});
 $('#ins').addEventListener('change',e=>{const t=e.target;if(t.id==='iAct')INS.act=t.value;else if(t.id==='iCon')INS.con=t.value;else if(t.id==='iEng')INS.eng=t.value;else if(t.id==='iOpen')INS.open=t.checked;else return;INS.lim=30;renderPoints()});
 $('#ins').addEventListener('input',e=>{if(e.target.id!=='iq')return;INS.q=e.target.value.trim().toLowerCase();clearTimeout(renderPoints.t);renderPoints.t=setTimeout(()=>{const pos=e.target.selectionStart;renderPoints();const q=$('#iq');q.focus();q.setSelectionRange(pos,pos)},200)});
+document.addEventListener('click',e=>{const t=e.target.closest('#rcol [data-team],#rcol [data-who]');if(!t)return;
+ if(t.dataset.team!=null){teamOpen=!teamOpen;renderDash();return}
+ const q=$('#q');location.hash='register';if(q){q.value=t.dataset.who;q.dispatchEvent(new Event('input',{bubbles:true}))}});
 /* ---------- RFI editor ---------- */
 let ED=null,busy=0;const F=$('#edF');
 $('#actSel').innerHTML='<option value="">Choose activity</option>'+QC.groups.map(g=>`<optgroup label="${esc(g)}">${QC.acts.filter(a=>a.g===g).map(a=>`<option value="${a.id}">${a.id} · ${esc(a.name)}</option>`).join('')}</optgroup>`).join('');
@@ -2260,6 +2363,7 @@ async function spInit(cfg){
   dpr:{name:'AKQ DPR',cols:[['DocId','text'],['DPRDate','dateTime'],['Villas','text'],['Activity','text'],['Engineer','text'],['Progress','number'],['Reviewed','boolean'],['Payload','note']]},
   progress:{name:'AKQ Progress',cols:[['DocId','text'],['ReportDate','dateTime'],['Villas','number'],['FileName','text'],['Payload','note']]},
   progmap:{name:'AKQ Progress Readings',cols:[['DocId','text'],['Payload','note']]},
+  rules:{name:'AKQ Settings',cols:[['DocId','text'],['Payload','note']]},
   defects:{name:'AKQ Defects',cols:[['DocId','text'],['Villa','number'],['DefectDate','dateTime'],['Severity','text'],['Defect','note'],['Activity','text'],['Floor','text'],['Area','text'],['Contractor','text'],['FoundBy','text'],['Status','text'],['VerifiedOn','dateTime'],['Photos','number'],['Payload','note']]}};
  const colDef=([n,t])=>({name:n,...(t==='text'?{text:{}}:t==='note'?{text:{allowMultipleLines:true,linesForEditing:4}}:t==='number'?{number:{}}:t==='boolean'?{boolean:{}}:{dateTime:{format:'dateOnly'}})});
  const MK='meta:'+sHost+sPath+':'+(acct.homeAccountId||acct.username||'');let meta=await IDB.get('kv',MK).catch(()=>null),site,S,LID={},me={};
@@ -2271,10 +2375,10 @@ async function spInit(cfg){
  catch(e){if(!netErr(e))throw e;if(!meta?.siteId)throw new Error('No internet connection. Open AK Quality once while online on this device; after that it also works offline.');
   site={id:meta.siteId,webUrl:meta.webUrl};S=`/sites/${site.id}`;Object.assign(LID,meta.LID);me=meta.me||{};SYNC.off=true}
  const dt=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s+'T00:00:00Z':null;const t255=s=>String(s??'').slice(0,255);
- const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==null&&v!==undefined));const fieldsOf=(col,id,d)=>clean(col==='progress'?{Title:t255('Status '+d.date),DocId:id,ReportDate:dt(d.date),Villas:(d.rows||[]).length,FileName:t255(d.file),Payload:JSON.stringify(d)}:col==='progmap'?{Title:id,DocId:id,Payload:JSON.stringify(d)}:col==='defects'?{Title:t255('Villa '+d.plot+' · '+(d.desc||'').slice(0,200)),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,DefectDate:dt(d.date),Severity:t255(d.sev),Defect:String(d.desc||''),Activity:t255(ACT[d.actId]?.name||''),Floor:t255(d.floor),Area:t255(d.area),Contractor:t255(d.contractor),FoundBy:t255(d.raisedBy),Status:t255(d.status),VerifiedOn:dt(d.closedDate),Photos:(d.photos||[]).length,Payload:JSON.stringify(d)}:col==='rfis'?{Title:t255(d.rfiNo||id),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,RFIDate:dt(d.date),Activity:t255(d.category),SubStage:t255(d.subName),PrePost:t255(d.prePost),Floor:t255(d.stage),Status:t255(d.status),Contractor:t255(d.contractor),RaisedBy:t255(d.raisedBy),
+ const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==null&&v!==undefined));const fieldsOf=(col,id,d)=>clean(col==='progress'?{Title:t255('Status '+d.date),DocId:id,ReportDate:dt(d.date),Villas:(d.rows||[]).length,FileName:t255(d.file),Payload:JSON.stringify(d)}:col==='progmap'||col==='rules'?{Title:id,DocId:id,Payload:JSON.stringify(d)}:col==='defects'?{Title:t255('Villa '+d.plot+' · '+(d.desc||'').slice(0,200)),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,DefectDate:dt(d.date),Severity:t255(d.sev),Defect:String(d.desc||''),Activity:t255(ACT[d.actId]?.name||''),Floor:t255(d.floor),Area:t255(d.area),Contractor:t255(d.contractor),FoundBy:t255(d.raisedBy),Status:t255(d.status),VerifiedOn:dt(d.closedDate),Photos:(d.photos||[]).length,Payload:JSON.stringify(d)}:col==='rfis'?{Title:t255(d.rfiNo||id),DocId:id,Villa:typeof d.plot==='number'?d.plot:null,RFIDate:dt(d.date),Activity:t255(d.category),SubStage:t255(d.subName),PrePost:t255(d.prePost),Floor:t255(d.stage),Status:t255(d.status),Contractor:t255(d.contractor),RaisedBy:t255(d.raisedBy),
    Major:(d.points||[]).filter(p=>p.sev==='Major').length,Minor:(d.points||[]).filter(p=>p.sev!=='Major').length,NC:(d.checklist||[]).filter(c=>/^(nc|not ?ok)/i.test(c.res||'')).length,ClosedDate:dt(d.closedDate),Forced:!!d.forced?.on,Payload:JSON.stringify(d)}
   :{Title:t255((d.plots||[]).join(', ')||id),DocId:id,DPRDate:dt(d.date),Villas:t255((d.plots||[]).join(', ')),Activity:t255(d.activity||d.category),Engineer:t255(d.engineer),Progress:d.progress===''||d.progress==null?null:+d.progress,Reviewed:!!d.reviewed,Payload:JSON.stringify(d)});
- const ITEM={rfis:new Map(),dpr:new Map(),defects:new Map(),progress:new Map(),progmap:new Map()},DATA={rfis:new Map(),dpr:new Map(),defects:new Map(),progress:new Map(),progmap:new Map()},SUBS={rfis:[],dpr:[],defects:[],progress:[],progmap:[]};
+ const ITEM={rfis:new Map(),dpr:new Map(),defects:new Map(),progress:new Map(),progmap:new Map(),rules:new Map()},DATA={rfis:new Map(),dpr:new Map(),defects:new Map(),progress:new Map(),progmap:new Map(),rules:new Map()},SUBS={rfis:[],dpr:[],defects:[],progress:[],progmap:[],rules:[]};
  const CK=col=>'col:'+site.id+':'+col;const OUT=(await IDB.all('outbox').catch(()=>[])).filter(e=>e.site===site.id);
  const overlay=col=>{for(const e of OUT)if(e.col===col){if(e.op==='del')DATA[col].delete(e.id);else DATA[col].set(e.id,e.data)}};
  let cT={};const saveCache=col=>{clearTimeout(cT[col]);cT[col]=setTimeout(()=>{IDB.put('kv',{d:[...DATA[col]],i:[...ITEM[col]],at:Date.now()},CK(col)).catch(()=>{})},400)};
@@ -2411,7 +2515,7 @@ compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requ
  if(user){const c=await user.can('data.write').catch(()=>null);if(c===false){canWrite=false;applyWrite()}Promise.resolve(user.me?.()).then(me=>{const n=me?.name||'';if(n){$('#whoN').textContent=n;$('#whoAv').textContent=initials(n)}}).catch(()=>{})}
  let got={r:0,d:0};const ok=()=>{if(got.r&&got.d){clearTimeout(tmr);banner('')}};
  const sub=(col,map,k)=>db.collection(col).onSnapshot(s=>{map.clear();s.docs.forEach(d=>map.set(d.id,{...d.data(),_id:d.id}));syncData();if(!s.metadata.fromCache){got[k]=1;ok()}refresh()},e=>{clearTimeout(tmr);banner('Live updates stopped ('+(e?.code||'error')+'). Reload the page to reconnect.')});
- sub('rfis',REAL.r,'r');sub('dpr',REAL.d,'d');sub('defects',REAL.f,'f');sub('progress',REAL.pg,'pg');sub('progmap',REAL.pm,'pm')})();
+ sub('rfis',REAL.r,'r');sub('dpr',REAL.d,'d');sub('defects',REAL.f,'f');sub('progress',REAL.pg,'pg');sub('progmap',REAL.pm,'pm');sub('rules',REAL.rl,'rl')})();
 }
 </script>
 </body></html>
