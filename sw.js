@@ -2,7 +2,7 @@
    App files: network first, revalidated every time (so updates arrive), cached copy when offline.
    Libraries (3D, Excel, PDF) and fonts: downloaded once into their own cache, so the app works offline.
    Microsoft sign-in, Graph and SharePoint are never cached. */
-const V = 'akq-v6', LIB = 'akq-lib-v1';
+const V = 'akq-v7', LIB = 'akq-lib-v1';
 const LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',
   'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',

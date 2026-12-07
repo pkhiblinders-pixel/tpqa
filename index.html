@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-06.7">
+<meta name="akq-build" content="2026-12-07.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -909,6 +909,32 @@ body.pmode #pins,body.pmode #glows{display:none}
 @media(max-width:900px){body:has(#instTop:not([hidden])) .sync{right:110px;max-width:calc(100vw - 296px)}}
 .ilink a.btn{display:inline-flex;align-items:center;gap:7px}.ilink a.btn:not(.pri){color:var(--ink)}.ilink a.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 .ioshow details.alt{margin-top:8px}.ioshow details.alt summary{cursor:pointer;font-size:13px;color:var(--mute)}
+
+/* issues map */
+body.imode #pins,body.imode #glows{display:none}
+.p.im{stroke:rgba(20,12,6,.3);stroke-width:.5;transition:fill .18s,opacity .18s}.p.im.hl{stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 0 4px rgba(255,120,60,.9))}.p.im.dim{opacity:.1}
+:root[data-theme=light] .p.im{stroke:rgba(60,35,15,.3)}:root[data-theme=light] .p.im.hl{stroke:#23170e}
+@media(min-width:901px){body.pv-issues .layers,body.pv-issues .zoom2{right:452px}body.pv-issues .chiprow{max-width:calc(100vw - 560px)}}
+@media(min-width:901px) and (max-width:1180px){body.pv-issues .layers,body.pv-issues .zoom2{right:392px}}
+.ileg span{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 8px;font:500 12px var(--fu);color:var(--ink)}.ileg i{width:10px;height:10px;border-radius:3px}.ileg .note{font-size:11.5px;color:var(--mute)}
+.isk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}.isk div{display:flex;flex-direction:column}.isk b{font:300 30px/1 var(--fd);letter-spacing:-.02em}.isk span{font-size:12px;color:var(--mute);margin-top:4px}
+.iscol .isev{display:flex;width:100%}.iscol .isev button{flex:1;padding:0 4px;font-size:12.5px}
+.isf2{display:flex;gap:8px;align-items:center;margin:10px 0 8px}.isf2 input[type=search]{flex:1;min-width:0;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);padding:0 12px;font:14px var(--fu)}
+.isf2 .ck{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}.isf2 .ck input{width:16px;height:16px;accent-color:var(--acc)}
+.ishint{display:flex;align-items:center;gap:8px;min-height:34px;padding:8px 10px;border-radius:12px;background:var(--track);font-size:13px;line-height:1.4}.ishint span:not(.sevd){flex:1}.ishint .note{font-size:12px}
+.sevd{flex:none;width:11px;height:11px;border-radius:50%;display:inline-block}
+.isl{display:flex;flex-direction:column;gap:4px}
+.isr{border-radius:14px;border:1px solid transparent;transition:background .12s}.isr:hover{background:var(--track)}.isr.on{border-color:var(--acc);background:var(--track);box-shadow:0 0 0 2px rgba(240,164,90,.3)}
+.isb{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;width:100%;padding:10px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.isb .sevd{margin-top:4px}
+.ist{display:flex;flex-direction:column;gap:2px;min-width:0}.ist b{font-size:13.5px;font-weight:600;line-height:1.35}.ist small{font-size:11.5px;color:var(--mute)}
+.isn{font:600 14px var(--fm);color:var(--acc)}
+.isx{padding:0 10px 12px 31px;display:flex;flex-direction:column;gap:8px}.isv{display:flex;flex-wrap:wrap;gap:5px}
+.vchip{min-width:38px;height:28px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font:600 12px var(--fm);cursor:pointer}.vchip:hover{border-color:var(--acc)}
+.isc{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute)}
+.tph{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px;margin-top:6px}.tph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.tip.wide{width:340px}.atl{display:flex;flex-direction:column;gap:10px;margin-top:8px}.att{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4}.atp .tph{grid-template-columns:repeat(3,1fr)}.atp .note{margin:4px 0 0;font-size:11.5px}
+.kpl li.hit span:last-child{font-weight:700}
+:root[data-theme=light] :is(.isf2 input[type=search],.vchip){background:#fff}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -947,6 +973,7 @@ body.pmode #pins,body.pmode #glows{display:none}
  <button class="nav" data-v="dpr" aria-label="DPR log" title="DPR log"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
  <button class="nav" data-v="defects" aria-label="Defects" title="Defects"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg></button>
  <button class="nav" data-v="progress" aria-label="Progress" title="Progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+ <button class="nav" data-v="issues" aria-label="Issues map" title="Issues map"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></button>
  <button class="nav" data-v="insights" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg></button>
  <i class="navsep"></i>
  <button class="nav" id="navImport" aria-label="Import RFI Excel" title="Import RFI Excel"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button>
@@ -959,7 +986,7 @@ body.pmode #pins,body.pmode #glows{display:none}
 <div class="fabm glass" id="fabm" hidden><button data-a="rfi"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/></svg>Raise RFI</button><button data-a="dpr"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>DPR update</button><button data-a="def"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg>Log defect</button><button data-a="imp"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Import RFI Excel</button></div>
 <div class="demo glass" id="demoBar" hidden><span class="dl">Sample data preview — nothing here is saved.</span><span class="ds">Sample data</span><button class="btn sm pri" id="demoOff">Exit preview</button></div>
 <main>
-<div class="shead"><span class="grab" aria-hidden="true"></span><nav class="segtab" aria-label="Sections"><button data-v="map" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Overview</span></button><button data-v="register"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg><span>RFIs</span></button><button data-v="dpr"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>DPR</span></button><button data-v="defects"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg><span>Defects</span></button><button data-v="progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button><button data-v="insights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 4.5"/></svg><span>Insights</span></button></nav></div>
+<div class="shead"><span class="grab" aria-hidden="true"></span><nav class="segtab" aria-label="Sections"><button data-v="map" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Overview</span></button><button data-v="register"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg><span>RFIs</span></button><button data-v="dpr"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>DPR</span></button><button data-v="defects"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h2.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H8z"/><path d="M12 10v4M12 17h.01"/></svg><span>Defects</span></button><button data-v="progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button><button data-v="issues"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Issues</span></button><button data-v="insights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 4.5"/></svg><span>Insights</span></button></nav></div>
 <div class="sbody">
 <section class="view on" id="v-map">
  <aside class="rcol" id="rcol"></aside>
@@ -1004,6 +1031,8 @@ body.pmode #pins,body.pmode #glows{display:none}
 </section>
 
 <section class="view" id="v-progress"><aside class="pgcol" id="pgcol"></aside><input type="file" id="pgFile" accept=".xlsx,.xls" hidden></section>
+
+<section class="view" id="v-issues"><aside class="pgcol iscol" id="iscol"></aside></section>
 
 <section class="view" id="v-insights"><div class="ins" id="ins"></div></section>
 </div>
@@ -1241,18 +1270,24 @@ const endP=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(drag&&ptrs.
 svg.addEventListener('pointerup',endP);svg.addEventListener('pointercancel',endP);
 $('#zin').onclick=()=>zoom(1/1.5);$('#zout').onclick=()=>zoom(1.5);$('#zfit').onclick=()=>mode==='3d'?S3?.home():fit();
 let fitT,wasNarrow=innerWidth<=1180;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{if((innerWidth<=1180)!==wasNarrow){wasNarrow=!wasNarrow;renderDash()}if(mode==='2d')fit()},120)});
+/* zoom so a set of villas fills the map (leaving room for the side panel on desktop) */
+function fitVillas(set){const L=[...set].map(p=>GP[p]).filter(Boolean);if(!L.length)return;
+ if(mode==='3d'){const cx=L.reduce((a,g)=>a+g[0]+g[2]/2,0)/L.length,cy=L.reduce((a,g)=>a+g[1]+g[3]/2,0)/L.length;let best=null,bd=1e9;for(const p of set){const g=GP[p];if(!g)continue;const d=(g[0]-cx)**2+(g[1]-cy)**2;if(d<bd){bd=d;best=p}}if(best)S3?.focus(best);return}
+ let x0=Math.min(...L.map(g=>g[0])),y0=Math.min(...L.map(g=>g[1])),x1=Math.max(...L.map(g=>g[0]+g[2])),y1=Math.max(...L.map(g=>g[1]+g[3]));const pad=40;x0-=pad;y0-=pad;x1+=pad;y1+=pad;
+ const el=svg.getBoundingClientRect(),panel=innerWidth>900?Math.min(470,el.width*.42):0,ar=el.height/el.width;let w=Math.max(x1-x0,W/8),h=w*ar;if(y1-y0>h){h=y1-y0;w=h/ar}
+ const usable=(el.width-panel)/el.width;w=w/usable;h=w*ar;vb={x:x0-(w*usable-(x1-x0))/2,y:y0-(h-(y1-y0))/2,w,h};setVB()}
 function focusVilla(p){const r=GP[p];if(!r)return;if(mode==='3d'){S3?.focus(p);return}const w=W/4.5;const el=svg.getBoundingClientRect();const h=w*el.height/el.width;vb={x:r[0]+r[2]/2-w/2-(innerWidth>1100?w*.18:0),y:r[1]+r[3]/2-h/2,w,h};setVB();const e=RE[p];e.classList.add('hit');setTimeout(()=>e.classList.remove('hit'),1600)}
 $('#findF').onsubmit=e=>{e.preventDefault();const q=$('#findI').value.trim();if(!q)return;const p=parseInt(q);
  if(/^\d+$/.test(q)){if(V[p]){focusVilla(p);selectVilla(p)}else toast('Villa '+q+' is not on this layout (1–489).');return}
  const r=[...RFIS.values()].find(r=>String(r.rfiNo||'').toLowerCase()===q.toLowerCase())||[...RFIS.values()].find(r=>String(r.rfiNo||'').toLowerCase().includes(q.toLowerCase()));
  if(r)openRFI(r._id);else toast('No villa or RFI matches “'+q+'”.')};
-function paint(){document.body.classList.toggle('pmode',PM());if(PM()){paintP();S3?.paint();return}let g='';for(const [p,el] of Object.entries(RE)){const s=V[p].state;el.style.fill='';el.setAttribute('class','p s-'+s+(sel==p?' sel':'')+(show[s]?'':' dim'));TX[p].setAttribute('class',s==='green'||s==='yellow'?'dk':s==='red'?'wh':'');
+function paint(){document.body.classList.toggle('pmode',PM());document.body.classList.toggle('imode',IM());if(PM()){paintP();S3?.paint();return}if(IM()){paintI();S3?.paint();return}let g='';for(const [p,el] of Object.entries(RE)){const s=V[p].state;el.style.fill='';el.setAttribute('class','p s-'+s+(sel==p?' sel':'')+(show[s]?'':' dim'));TX[p].setAttribute('class',s==='green'||s==='yellow'?'dk':s==='red'?'wh':'');
   if(show[s]&&(s==='red'||s==='yellow')){const [x,y,w,h]=GP[p];g+=`<rect class="gl ${s[0]}" x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" rx="5" filter="url(#fGlow)"/>`}}
  $('#glows').innerHTML=g;S3?.paint()}
 
 /* ---------- pins (alerts) over both views ---------- */
 let PINS=[];const ALERT='<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>';
-function buildPins(){if(PM()){$('#pins').innerHTML='';PINS=[];return}const red=Object.values(V).filter(v=>v.state==='red').map(v=>({v,c:classify(v)})).sort((a,b)=>(b.c.M*100+b.c.nc*10+b.c.m)-(a.c.M*100+a.c.nc*10+a.c.m)).slice(0,5);
+function buildPins(){if(PM()||IM()){$('#pins').innerHTML='';PINS=[];return}const red=Object.values(V).filter(v=>v.state==='red').map(v=>({v,c:classify(v)})).sort((a,b)=>(b.c.M*100+b.c.nc*10+b.c.m)-(a.c.M*100+a.c.nc*10+a.c.m)).slice(0,5);
  const yel=Object.values(V).filter(v=>v.state==='yellow').sort((a,b)=>(b.pend[0]?.date||'').localeCompare(a.pend[0]?.date||'')).slice(0,3);
  PINS=[...red.map(({v,c})=>({p:v.p,cls:'r',html:`${ALERT}Villa ${v.p} <i>· ${c.M?c.M+' major':c.nc?c.nc+' NC':c.m?c.m+' minor':'RFI open'}</i>`})),...yel.map(v=>({p:v.p,cls:'y',html:`Villa ${v.p} <i>· DPR to inspect</i>`}))];
  $('#pins').innerHTML=PINS.map((x,i)=>`<button class="pin ${x.cls}" data-i="${i}" data-go="${x.p}"><span class="pl">${x.html}</span><i class="stem"></i><i class="pt"></i></button>`).join('');placePins()}
@@ -1317,7 +1352,7 @@ function buildSite3D(el){const T=THREE,reduce=matchMedia('(prefers-reduced-motio
   labels(on){if(on&&!labels)makeLabels();if(labels)labels.visible=on},
   theme(d){const L=d==='light',c=(m,v)=>m.color.setHex(v);scene.fog.color.setHex(L?0xeee2d2:0x2a190e);c(TH3.ground,L?0xe8dccb:0x3b2516);c(TH3.site,L?0xf2e6d6:0x8a5a31);TH3.parks.forEach(m=>c(m,L?0xc3cf92:0x5f6230));TH3.roads.forEach(m=>c(m,L?0xfffcf7:0x2a1a10));hemi.groundColor.setHex(L?0xcbb59a:0x3a2414);hemi.intensity=L?.85:.7;if(typeof treeM!=='undefined')treeM.color.setHex(L?0x8fa45a:0x6f7a35)},
   project(p){const g=GP[p];const v=new T.Vector3(g[0]+g[2]/2-cx,16,g[1]+g[3]/2-cz).project(cam);if(v.z>1)return null;const r=el.getBoundingClientRect();return{x:(v.x+1)/2*r.width,y:(1-v.y)/2*r.height}},
-  paint(){halos.forEach(h=>scene.remove(h));halos.length=0;const pm=PM();for(const [k,b] of Object.entries(B)){if(pm){const f=pFill(k);b.material=f&&pMatch(k)?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.dim;continue}const s=V[k].state;b.material=show[s]?M[s]:M.dim;
+  paint(){halos.forEach(h=>scene.remove(h));halos.length=0;const pm=PM(),im=IM();for(const [k,b] of Object.entries(B)){if(im){const f=iFill(k);b.material=f===null?M.dim:f?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.none;continue}if(pm){const f=pFill(k);b.material=f&&pMatch(k)?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.dim;continue}const s=V[k].state;b.material=show[s]?M[s]:M.dim;
    if(show[s]&&(s==='red'||s==='yellow')){const h=new T.Mesh(haloG,haloM[s]);h.rotation.x=-Math.PI/2;h.position.set(b.position.x,2.9,b.position.z);h.userData.ph=Math.random();scene.add(h);halos.push(h)}}
    if(sel&&B[sel]){selRing.visible=true;selRing.position.set(B[sel].position.x,3,B[sel].position.z)}else selRing.visible=false}}}
 
@@ -1331,15 +1366,15 @@ function classify(v){const cats={};let M=0,m=0,nc=0;const kp=[];let photo=null;
  if(!photo)for(const d of v.pend)if(d.photos?.length){photo=d.photos[0];break}
  kp.sort((a,b)=>RANK[a.sev]-RANK[b.sev]);return{cats,M,m,nc,kp,photo}}
 const clsTable=c=>{const e=Object.values(c.cats);return e.length?`<div class="cls"><span class="h">Activity</span><span class="h">Maj</span><span class="h">Min</span><span class="h">NC</span>${e.map(x=>`<span>${esc(x.name)}</span><span>${x.M}</span><span>${x.m}</span><span>${x.nc}</span>`).join('')}</div>`:''};
-function tipHTML(v){if(PM())return pTipHTML(v.p);const c=classify(v);const o=v.rfis.filter(r=>!isClosed(r.status));
+function tipHTML(v){if(PM())return pTipHTML(v.p);if(IM())return iTipHTML(v.p);const c=classify(v);const o=v.rfis.filter(r=>!isClosed(r.status));
  let h=`<h4>Villa ${v.p}<span class="st"><i class="dot d-${v.state}"></i>${stName[v.state]}</span></h4><div class="note">${v.rfis.length} RFI${v.rfis.length==1?'':'s'} · ${o.length} open${v.defs.length?` · ${v.openD} open defect${v.openD==1?'':'s'}`:''} · ${c.M} major · ${c.m} minor · ${c.nc} checklist NC</div>`+clsTable(c);
  if(c.kp.length)h+=`<ul class="kpl">${c.kp.slice(0,3).map(p=>`<li><span class="sev ${p.sev}">${p.sev}</span><span>${esc(p.text)}</span></li>`).join('')}</ul>`;
  else if(o.length)h+=`<ul class="kpl">${o.slice(0,2).map(r=>`<li><span class="sev Major" style="background:var(--mute)">${esc(r.rfiNo||'RFI')}</span><span>${esc(r.activity||r.category||'Details pending')}</span></li>`).join('')}</ul>`;
  if(v.pend.length){const d=v.pend[0];h+=`<div class="note" style="margin-top:6px">DPR ${fmtD(d.date)}: ${esc(d.activity||d.category||'update')}${d.engineer?' · '+esc(d.engineer):''}</div>`}
  if(c.photo)h+=`<img src="${blob(c.photo)}" alt="">`;return h+'<div class="note" style="margin-top:6px">Tap for 3D view and full error list</div>'}
-function placeTip(e){const w=300,hh=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+hh>innerHeight-8)y=Math.max(8,innerHeight-hh-8);tip.style.left=x+'px';tip.style.top=y+'px'}
-function hideTip(){tip.style.display='none';tipP=null}
-svg.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||drag?.moved>4)return;const r=e.target.closest('rect.p');if(!r)return;tipP=+r.dataset.p;tip.innerHTML=tipHTML(V[tipP]);tip.style.display='block';placeTip(e)});
+function placeTip(e){const w=tip.offsetWidth||300,hh=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+hh>innerHeight-8)y=Math.max(8,innerHeight-hh-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.display='none';tip.classList.remove('wide');tipP=null}
+svg.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||drag?.moved>4)return;const r=e.target.closest('rect.p');if(!r)return;tipP=+r.dataset.p;tip.classList.remove('wide');tip.innerHTML=tipHTML(V[tipP]);tip.style.display='block';placeTip(e)});
 svg.addEventListener('pointermove',e=>{if(tipP&&e.pointerType==='mouse')placeTip(e)});
 svg.addEventListener('pointerout',e=>{if(e.target.closest('rect.p'))hideTip()});
 
@@ -1350,7 +1385,7 @@ const addDays=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);retu
 const weekStart=s=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
 const shortD=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 function legend(){const c={red:0,yellow:0,green:0,none:0};for(const v of Object.values(V))c[v.state]++;
- $('#legend').innerHTML=modeSeg()+(PM()?pLegend():['red','yellow','green','none'].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${!!show[s]}"><i class="dot d-${s}"></i>${stName[s]} <b>· ${c[s]}</b></button>`).join(''));renderDash()}
+ $('#legend').innerHTML=modeSeg()+(IM()?iLegend():PM()?pLegend():['red','yellow','green','none'].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${!!show[s]}"><i class="dot d-${s}"></i>${stName[s]} <b>· ${c[s]}</b></button>`).join(''));renderDash()}
 $('#legend').onclick=e=>{const mm=e.target.closest('[data-mm]');if(mm){setMapMode(mm.dataset.mm);return}const ps=e.target.closest('[data-ps]');if(ps){const k=ps.dataset.ps,only=Object.keys(PSHOW).every(x=>x===k?PSHOW[x]:!PSHOW[x]);for(const x in PSHOW)PSHOW[x]=only?1:x===k?1:0;paint();legend();if(location.hash==='#progress')renderProg();return}const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;const only=Object.keys(show).every(k=>k===s?show[k]:!show[k]);
  if(only)for(const k in show)show[k]=1;else if(e.shiftKey)show[s]=show[s]?0:1;else for(const k in show)show[k]=k===s?1:0;legend();paint();buildPins()};
 function spark(vals,W2=150,H2=56,fill=true){const mx=Math.max(1,...vals),n=vals.length;const pts=vals.map((v,i)=>[i/(n-1||1)*W2,H2-4-(v/mx)*(H2-12)]);const d='M'+pts.map(p=>p.map(x=>x.toFixed(1)).join(',')).join('L');const l=pts[pts.length-1];
@@ -2110,10 +2145,10 @@ function pFill(p){const v=PV[p];if(!v||v.o.pct==null)return null;return PCOL==='
 function pMatch(p){const v=PV[p];if(!v)return false;if(PF.inc&&v.inc!==PF.inc)return false;if(PF.act&&!(v.o.acts.includes(PF.act)||PF.next&&v.o.nextAct===PF.act))return false;if(PF.grp&&v.o.label!==PF.grp)return false;if(!PSHOW[v.o.stage||'none'])return false;return true}
 const lum=c=>{const m=c.match(/\d+/g)||[];let r,g,b;if(c[0]==='#'){const n=parseInt(c.slice(1),16);r=n>>16;g=n>>8&255;b=n&255}else [r,g,b]=m.map(Number);return(.299*r+.587*g+.114*b)/255};
 function paintP(){for(const [p,el] of Object.entries(RE)){const f=pFill(p),m=pMatch(p);el.setAttribute('class','p pm'+(sel==p?' sel':'')+(m?'':' dim')+(PV[p]?.prio?' prio':''));el.style.fill=f||'';TX[p].setAttribute('class',f&&m?(lum(f)<.5?'wh':'dk'):'')}$('#glows').innerHTML=''}
-function setMapMode(m){if(m==='p'&&!PCUR){toast('Upload a monthly status Excel in the Progress tab first.');m='q'}if(MAPMODE===m)return;MAPMODE=m;document.body.classList.toggle('pmode',PM());hideTip();paint();legend();buildPins();if(location.hash==='#progress')renderProg()}
+function setMapMode(m){if(m==='p'&&!PCUR){toast('Upload a monthly status Excel in the Progress tab first.');m='q'}if(MAPMODE===m)return;MAPMODE=m;IF.hover=null;document.body.classList.toggle('pmode',PM());document.body.classList.toggle('imode',IM());hideTip();paint();legend();buildPins();if(location.hash==='#progress')renderProg();if(location.hash==='#issues')renderIssues()}
 function pLegend(){const c={};for(const k in PV){const s=PV[k].o.stage||'none';c[s]=(c[s]||0)+1}const none=N-Object.keys(PV).length;
  return`<span class="pleg">${PSTAGES.filter(s=>c[s.k]).map(s=>`<button data-ps="${s.k}" aria-pressed="${!!PSHOW[s.k]}" title="${s.n}: ${c[s.k]} villas"><i style="background:${s.c}"></i>${s.s} <b>${c[s.k]}</b></button>`).join('')}${c.none||none?`<button data-ps="none" aria-pressed="${!!PSHOW.none}"><i class="nd"></i>No status <b>${(c.none||0)+none}</b></button>`:''}</span>`}
-const modeSeg=()=>PCUR?`<span class="mseg" role="group" aria-label="Map shows"><button data-mm="q" aria-pressed="${MAPMODE==='q'}">Quality</button><button data-mm="p" aria-pressed="${MAPMODE==='p'}">Progress</button></span>`:'';
+const modeSeg=()=>`<span class="mseg" role="group" aria-label="Map shows"><button data-mm="q" aria-pressed="${MAPMODE==='q'}">Quality</button><button data-mm="i" aria-pressed="${MAPMODE==='i'}">Issues</button>${PCUR?`<button data-mm="p" aria-pressed="${MAPMODE==='p'}">Progress</button>`:''}</span>`;
 function pTipHTML(p){const v=PV[p];if(!v)return`<div class="pt1"><span class="pv">Villa <b>${p}</b></span></div><p class="note" style="margin:6px 0 0">Not in the ${fmtD(PCUR.date)} status report.</p>`;const o=v.o,S=stOf(o.stage);
  return`<div class="pt1"><span class="pv">Villa <b>${p}</b></span>${v.prio?'<span class="tag f">Priority</span>':''}<span class="pinc"><i style="background:${incC(v.inc)}"></i>${esc(v.inc||'No incharge')}</span></div>
  <div class="pt2"><span class="pp">${o.pct??'–'}<small>%</small></span><span class="pbar2"><i style="width:${o.pct||0}%;background:${pctC(o.pct||0)}"></i></span></div>
@@ -2210,6 +2245,62 @@ $('#pvSave').onclick=async()=>{const p=PVE,rows=PCUR.rows.map(a=>a.slice());let 
  a[3]=$('#pvSt').value.replace(/\s+/g,' ').trim();if(a[7]&&normStatus(a[7])===normStatus(a[3]))a[7]='';else if(a[7]&&$('#pvSt').value!==PV[p]?.status)a[7]='';a[4]=$('#pvInc').value.trim().toUpperCase();a[5]=$('#pvRm').value.trim();a[6]=$('#pvPr').checked?1:0;
  try{await write('progress',PCUR._id,{...strip(PCUR),rows,editedAt:new Date().toISOString()});closeAll();toast(`Villa ${p} updated in the ${fmtD(PCUR.date)} report.`)}catch(e){toast('Could not save: '+(e?.message||e?.code))}};
 
+/* ================= Issues map: every point on the site plan; hover an issue to see where it happens ================= */
+const ISC={Major:'#ff5a3c',Minor:'#ffc94a',NC:'#d35d8a',R:'#ef8a3a'};const ISN={Major:'Major',Minor:'Minor',NC:'Checklist NC',R:'In remarks'};
+const IF={sev:'all',open:true,q:'',hover:null,lock:null,lim:40};let ISSD=null;
+const IM=()=>MAPMODE==='i';
+function issueData(){if(ISSD)return ISSD;const P=allPoints();
+ for(const x of remItems()){if(x.done)continue;const rl=ruleFor(x.text);if(rl&&rl[1].sev==='Ignore')continue;P.push({...x,sev:'R',src:'rfi',actId:actOf(x.r)?.id||'_',open:!isClosed(x.r.status),ropen:!isClosed(x.r.status),photos:[]})}
+ const C=[];for(const sv of ['Major','Minor','NC','R']){for(const c of clusterPts(P.filter(p=>p.sev===sv),sv==='R'?1:0)){c.vil=new Set(c.items.map(p=>+p.villa).filter(Boolean));c.open=c.items.filter(p=>p.open).length;c.ph=c.items.flatMap(p=>p.photos||[]);C.push(c)}}
+ C.sort((a,b)=>b.items.length-a.items.length);C.forEach((c,i)=>c.i=i);return ISSD={P,C}}
+function issVis(){const {C}=issueData();const q=IF.q;return C.filter(c=>(IF.sev==='all'||c.sev===IF.sev)&&(!IF.open||c.open)&&(!q||(c.text+' '+c.items.map(p=>p.text+' '+p.villa+' '+p.con).join(' ')).toLowerCase().includes(q)))}
+function issCounts(){const {P}=issueData(),m={};for(const p of P){if(IF.open&&!p.open)continue;if(IF.sev!=='all'&&p.sev!==IF.sev)continue;const v=+p.villa;if(v)m[v]=(m[v]||0)+1}return m}
+const heatC=n=>!n?'':n<=2?'#f6d27a':n<=5?'#f0a45a':n<=10?'#e5673a':'#c23a24';
+function issHL(){const {C}=issueData();const c=C[IF.hover??IF.lock];return c?{c,set:c.vil}:null}
+function iFill(p){const h=issHL();if(h)return h.set.has(+p)?ISC[h.c.sev]:null;return heatC(issCounts()[p]||0)}
+function paintI(){const h=issHL(),cnt=h?null:issCounts();for(const [p,el] of Object.entries(RE)){let f,dim=false;
+  if(h){if(h.set.has(+p))f=ISC[h.c.sev];else dim=true}else f=heatC(cnt[p]||0);
+  el.setAttribute('class','p im'+(sel==p?' sel':'')+(dim?' dim':'')+(h&&!dim?' hl':''));el.style.fill=f||'';TX[p].setAttribute('class',f?(lum(f)<.5?'wh':'dk'):'')}$('#glows').innerHTML=''}
+let iRaf=0;const iRepaint=()=>{cancelAnimationFrame(iRaf);iRaf=requestAnimationFrame(()=>{paint();const b=$('#isHint');if(b)b.innerHTML=issHint()})};
+function issHint(){const h=issHL();if(!h)return`<span class="note">Colour = number of ${IF.open?'open ':''}points on each villa. Hover an issue to see where it happens; tap to keep it on the map.</span>`;
+ return`<span class="sevd" style="background:${ISC[h.c.sev]}"></span><span><b>${esc(h.c.text)}</b> · ${h.c.vil.size} villa${h.c.vil.size==1?'':'s'}</span>${IF.lock!=null?'<button class="btn sm" type="button" id="isClr">Clear</button>':''}`}
+const iLegend=()=>`<span class="pleg ileg">${[['1–2','#f6d27a'],['3–5','#f0a45a'],['6–10','#e5673a'],['11+','#c23a24']].map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}<span class="note">${IF.open?'open ':''}points per villa</span></span>`;
+function iTipHTML(p){const {P}=issueData(),L=P.filter(x=>+x.villa===+p&&(!IF.open||x.open));const h=issHL();
+ if(!L.length)return`<div class="pt1"><span class="pv">Villa <b>${p}</b></span></div><p class="note" style="margin:6px 0 0">No ${IF.open?'open ':''}points on this villa.</p>`;
+ const cnt=s=>L.filter(x=>x.sev===s).length,first=h?L.filter(x=>h.c.items.includes(x)):[],rest=L.filter(x=>!first.includes(x));
+ const ord=[...first,...rest.sort((a,b)=>({Major:0,NC:1,Minor:2,R:3}[a.sev]-{Major:0,NC:1,Minor:2,R:3}[b.sev]))];const ph=[...first,...L.filter(x=>x.sev==='Major')].flatMap(x=>x.photos||[]);
+ return`<div class="pt1"><span class="pv">Villa <b>${p}</b></span><span class="pinc">${L.length} point${L.length==1?'':'s'}</span></div>
+ <div class="pt3" style="margin-top:6px">${['Major','NC','Minor','R'].filter(cnt).map(s=>`<span class="stc" style="--c:${ISC[s]}">${cnt(s)} ${ISN[s].toLowerCase()}</span>`).join('')}</div>
+ <ul class="kpl">${ord.slice(0,6).map(x=>`<li${first.includes(x)?' class="hit"':''}><span class="sev ${x.sev==='R'?'U':x.sev}">${x.sev==='R'?'Remark':x.sev}</span><span>${esc(x.text)}</span></li>`).join('')}</ul>${ord.length>6?`<div class="note">+${ord.length-6} more</div>`:''}
+ ${ph.length?`<div class="tph">${[...new Set(ph)].slice(0,4).map(id=>`<img src="${blob(id)}" alt="">`).join('')}</div>`:''}`}
+function renderIssues(){const el=$('#iscol');if(!el)return;const {P,C}=issueData();const vis=issVis();
+ const n=s=>C.filter(c=>c.sev===s&&(!IF.open||c.open)).length,pts=P.filter(p=>!IF.open||p.open),vill=new Set(pts.map(p=>+p.villa).filter(Boolean)).size;
+ el.innerHTML=`<div class="card2 lg"><span class="eb">Issues on the map</span>
+  <div class="isk"><div><b>${vis.length}</b><span>issue${vis.length==1?'':'s'}</span></div><div><b>${pts.length}</b><span>${IF.open?'open ':''}points</span></div><div><b>${vill}</b><span>villas affected</span></div></div>
+  <div class="seg3 isev" role="group" aria-label="Kind">${[['all','All'],['Major','Major'],['Minor','Minor'],['NC','NC'],['R','Remarks']].map(([k,t])=>`<button type="button" data-isf="${k}" aria-pressed="${IF.sev===k}">${t}${k!=='all'?` <b>${n(k)}</b>`:''}</button>`).join('')}</div>
+  <div class="isf2"><input type="search" id="isQ" placeholder="Search issues, villas, contractors…" value="${esc(IF.q)}"><label class="ck"><input type="checkbox" id="isOpen"${IF.open?' checked':''}> Open only</label></div>
+  <div class="ishint" id="isHint">${issHint()}</div></div>
+ <div class="card2 lg"><div class="isl">${vis.slice(0,IF.lim).map(c=>{const on=IF.lock===c.i;return`<div class="isr${on?' on':''}" data-ci="${c.i}"><button class="isb" type="button" data-ci="${c.i}"><i class="sevd" style="background:${ISC[c.sev]}"></i><span class="ist"><b>${esc(c.text)}</b><small>${ISN[c.sev]} · ${c.vil.size} villa${c.vil.size==1?'':'s'}${c.open?` · ${c.open} open`:' · all resolved'}${c.vars>1?` · written ${c.vars} ways`:''}</small></span><span class="isn">×${c.items.length}</span></button>
+  ${on?`<div class="isx"><div class="isv">${[...c.vil].sort((a,b)=>a-b).map(v=>`<button type="button" class="vchip" data-iv="${v}">${v}</button>`).join('')}</div>${c.ph.length?`<div class="tph">${[...new Set(c.ph)].slice(0,8).map(id=>`<img src="${blob(id)}" alt="" loading="lazy">`).join('')}</div>`:'<p class="note">No photos attached to this issue.</p>'}
+   <div class="isc">${tally(c.items.map(p=>p.con)).slice(0,3).map(([k,x])=>`<span>${esc(k)} ×${x}</span>`).join('')}</div></div>`:''}</div>`}).join('')||'<p class="empty">No issues match.</p>'}</div>
+  ${vis.length>IF.lim?`<button class="btn more" type="button" id="isMore">Show ${Math.min(40,vis.length-IF.lim)} more</button>`:''}</div>`}
+document.addEventListener('pointerover',e=>{const r=e.target.closest('#iscol .isr');if(!r||e.pointerType!=='mouse')return;const ci=+r.dataset.ci;if(IF.hover!==ci){IF.hover=ci;iRepaint()}});
+document.addEventListener('pointerout',e=>{const r=e.target.closest('#iscol .isr');if(!r||r.contains(e.relatedTarget))return;if(IF.hover!=null){IF.hover=null;iRepaint()}});
+document.addEventListener('click',e=>{const t=e.target.closest('#iscol [data-isf],#iscol .isb,#iscol [data-iv],#isClr,#isMore');if(!t)return;
+ if(t.dataset.isf){IF.sev=t.dataset.isf;IF.lock=IF.hover=null;IF.lim=40}else if(t.classList.contains('isb')){const ci=+t.dataset.ci;IF.lock=IF.lock===ci?null:ci;IF.hover=null;if(IF.lock!=null){if(isM())setDetent('half');const c=issueData().C[ci];if(c)setTimeout(()=>fitVillas(c.vil),isM()?350:0)}}
+ else if(t.dataset.iv){const v=+t.dataset.iv;focusVilla(v);sel=v;paint();return}else if(t.id==='isClr'){IF.lock=null}else if(t.id==='isMore'){IF.lim+=40}
+ renderIssues();paint()});
+document.addEventListener('change',e=>{if(e.target.id==='isOpen'){IF.open=e.target.checked;IF.lock=IF.hover=null;renderIssues();paint();legend()}});
+document.addEventListener('input',e=>{if(e.target.id!=='isQ')return;IF.q=e.target.value.trim().toLowerCase();clearTimeout(renderIssues.t);renderIssues.t=setTimeout(()=>{const pos=e.target.selectionStart;renderIssues();const q=$('#isQ');q.focus();q.setSelectionRange(pos,pos)},200)});
+/* alert pins: hover shows the major points with their photos */
+function alertTipHTML(p){const v=V[p];if(v.state==='yellow'&&!v.open){const d=v.pend[0];return`<div class="pt1"><span class="pv">Villa <b>${p}</b></span><span class="pinc">DPR to inspect</span></div><p class="pread" style="margin-top:6px">${esc(d?.activity||d?.category||'DPR update')}${d?.engineer?' · '+esc(d.engineer):''}</p>${(d?.photos||[]).length?`<div class="tph">${d.photos.slice(0,4).map(id=>`<img src="${blob(id)}" alt="">`).join('')}</div>`:''}`}
+ const c=classify(v),mg=L0=>{const m=new Map();for(const k of L0){const key=k.sev+'|'+k.text.trim().toLowerCase();const x=m.get(key);if(x){x.n++;x.photos=[...x.photos,...(k.photos||[])]}else m.set(key,{...k,n:1,photos:[...(k.photos||[])]})}return[...m.values()].sort((a,b)=>b.n-a.n)},maj=mg(c.kp.filter(k=>k.sev==='Major')),oth=mg(c.kp.filter(k=>k.sev!=='Major')),L=maj.length?maj:oth;
+ return`<div class="pt1"><span class="pv">Villa <b>${p}</b></span><span class="pinc">${c.M} major · ${c.nc} NC · ${c.m} minor</span></div>
+ <div class="atl">${L.slice(0,4).map(k=>`<div class="atp"><div class="att"><span class="sev ${k.sev}">${k.sev}</span><span>${esc(k.text)}${k.n>1?` <b>×${k.n}</b>`:''}</span></div>${(k.photos||[]).length?`<div class="tph">${k.photos.slice(0,3).map(id=>`<img src="${blob(id)}" alt="">`).join('')}</div>`:'<p class="note">No photo attached.</p>'}</div>`).join('')}${L.length>4?`<p class="note">+${L.length-4} more ${maj.length?'major':''} points</p>`:''}</div>
+ <div class="note" style="margin-top:6px">Tap for the 3D view and full list</div>`}
+$('#pins').addEventListener('pointerover',e=>{const b=e.target.closest('.pin');if(!b||e.pointerType!=='mouse')return;const p=+b.dataset.go;tipP=null;tip.innerHTML=alertTipHTML(p);tip.classList.add('wide');tip.style.display='block';placeTip(e)});
+$('#pins').addEventListener('pointermove',e=>{if(e.target.closest('.pin')&&tip.style.display==='block')placeTip(e)});
+$('#pins').addEventListener('pointerout',e=>{const b=e.target.closest('.pin');if(b&&!b.contains(e.relatedTarget)){hideTip();tip.classList.remove('wide')}});
 /* ---------- DPR editor ---------- */
 let DE=null;const DF=$('#dprF');
 function openDPR(id,plots){if(!canWrite&&!id)return;const d=id?DPRS.get(id):null;DE=d?structuredClone(strip(d)):{date:today(),plots:plots?parsePlots(plots):[],category:'',stage:'',engineer:'',progress:'',activity:'',remarks:'',photos:[]};DE._id=id||null;DE.photos??=[];
@@ -2547,11 +2638,11 @@ function closeAll(){const opened=$$('.drawer.on,.modal.on'),had=opened.length,ip
  exitSheets(list,()=>{opened.forEach(x=>x.classList.remove('on'));if(shut){$('#insp').classList.remove('on');M3?.pause();if(ip&&!had){sel=null;paint()}}})}
 $$('[data-close]').forEach(b=>b.onclick=closeAll);$('#scrim').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lpop').hidden||!$('#fabm').hidden){$('#lpop').hidden=true;closeFab()}else closeAll()}});
 $('#bRfi').onclick=()=>openRFI(null,sel);$('#bDpr').onclick=()=>openDPR(null,sel?String(sel):'');$('#navImport').onclick=openImport;
-const VIEWS=['map','register','dpr','defects','progress','insights'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';document.body.className=document.body.className.replace(/\bpv-\S+/g,'').trim();document.body.classList.add('pv-'+v);$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.nav[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='insights')renderIns();if(v==='register')renderReg();if(v==='dpr')renderDpr();if(v==='defects')renderDef();if(v==='progress'){if(PCUR&&MAPMODE!=='p')setMapMode('p');renderProg()}else if(['register','dpr','defects','insights'].includes(v)&&MAPMODE==='p')setMapMode('q');world.classList.toggle('dim',v!=='map'&&v!=='progress'&&!isM());$$('.segtab [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(isM()&&v!=='map'&&v!=='progress'&&SH.det!=='full'&&location.hash.slice(1)===v)setDetent('full');if(isM()&&v==='progress'&&SH.det==='peek')setDetent('half');if(v==='map'||v==='progress'){if(mode==='3d')S3?.start();else requestAnimationFrame(fit)}else{S3?.pause();hideTip()}}
+const VIEWS=['map','register','dpr','defects','progress','issues','insights'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';document.body.className=document.body.className.replace(/\bpv-\S+/g,'').trim();document.body.classList.add('pv-'+v);$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.nav[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='insights')renderIns();if(v==='register')renderReg();if(v==='dpr')renderDpr();if(v==='defects')renderDef();if(v==='progress'){if(PCUR&&MAPMODE!=='p')setMapMode('p');renderProg()}else if(v==='issues'){if(MAPMODE!=='i')setMapMode('i');renderIssues()}else if(['register','dpr','defects','insights'].includes(v)&&MAPMODE!=='q')setMapMode('q');world.classList.toggle('dim',v!=='map'&&v!=='progress'&&v!=='issues'&&!isM());$$('.segtab [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(isM()&&v!=='map'&&v!=='progress'&&v!=='issues'&&SH.det!=='full'&&location.hash.slice(1)===v)setDetent('full');if(isM()&&(v==='progress'||v==='issues')&&SH.det==='peek')setDetent('half');if(v==='map'||v==='progress'||v==='issues'){if(mode==='3d')S3?.start();else requestAnimationFrame(fit)}else{S3?.pause();hideTip()}}
 $$('.nav[data-v],.segtab [data-v]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v==='map'?'':b.dataset.v;if(b.dataset.v==='map')route();if(isM())$('.sbody').scrollTop=0});addEventListener('hashchange',route);
 function applyWrite(){if(!canWrite&&rSel)selMode(false);$('#bSel').hidden=!canWrite;$('#bRfi').hidden=$('#bDpr').hidden=$('#bDef').hidden=$('#bDefImp').hidden=$('#navImport').hidden=$('#fab').hidden=!canWrite;renderVilla()}
-let raf=0;function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{compute();computeProg();if(MAPMODE==='p'&&!PCUR)MAPMODE='q';paint();legend();renderVilla();fillLists();const v=location.hash.slice(1);if(v==='register')renderReg();else if(v==='dpr')renderDpr();else if(v==='defects')renderDef();else if(v==='progress')renderProg();else if(v==='insights')renderIns();if(tipP)tip.innerHTML=tipHTML(V[tipP]);renderInsp()})}
+let raf=0;function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{compute();computeProg();ISSD=null;if(MAPMODE==='p'&&!PCUR)MAPMODE='q';paint();legend();renderVilla();fillLists();const v=location.hash.slice(1);if(v==='register')renderReg();else if(v==='dpr')renderDpr();else if(v==='defects')renderDef();else if(v==='progress')renderProg();else if(v==='issues')renderIssues();else if(v==='insights')renderIns();if(tipP)tip.innerHTML=tipHTML(V[tipP]);renderInsp()})}
 compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requestAnimationFrame(fit);
 (async()=>{const tmr=setTimeout(()=>banner('Still connecting to the shared QC records… the map will light up as soon as they load.'),10000);
  const CFG=window.AKQ_CONFIG;const inClaude=!!window.claude?.use;
