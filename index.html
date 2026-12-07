@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-07.1">
+<meta name="akq-build" content="2026-12-07.3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -907,12 +907,12 @@ body.pmode #pins,body.pmode #glows{display:none}
 .ilink .btn{text-decoration:none}
 #iosHow{z-index:200}
 @media(max-width:900px){body:has(#instTop:not([hidden])) .sync{right:110px;max-width:calc(100vw - 296px)}}
-.ilink a.btn{display:inline-flex;align-items:center;gap:7px}.ilink a.btn:not(.pri){color:var(--ink)}.ilink a.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.ilink a.btn{display:inline-flex;align-items:center;gap:7px}.ilink a.btn:not(.pri){color:var(--ink)}.ilink a.btn svg,.ilink button.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}.ilink button.btn{display:inline-flex;align-items:center;gap:7px}.gnote svg{width:15px;height:15px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2}
 .ioshow details.alt{margin-top:8px}.ioshow details.alt summary{cursor:pointer;font-size:13px;color:var(--mute)}
 
 /* issues map */
-body.imode #pins,body.imode #glows{display:none}
-.p.im{stroke:rgba(20,12,6,.3);stroke-width:.5;transition:fill .18s,opacity .18s}.p.im.hl{stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 0 4px rgba(255,120,60,.9))}.p.im.dim{opacity:.1}
+body.imode #pins{display:none}
+.p.im{stroke:rgba(20,12,6,.3);stroke-width:.5;transition:fill .18s,opacity .18s}.p.im.hl{stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 0 4px rgba(255,120,60,.9))}.p.im.dim{opacity:.12}#map text.xd{opacity:.15}.gl.ihl{fill:none;stroke-width:3;filter:drop-shadow(0 0 6px rgba(255,110,40,.95))}.ihd{opacity:.55;filter:drop-shadow(0 0 8px rgba(255,110,40,.9))}.ihr{fill:none;stroke-width:2.5;opacity:.85;animation:ihp 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ihp{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.25);opacity:0}}
 :root[data-theme=light] .p.im{stroke:rgba(60,35,15,.3)}:root[data-theme=light] .p.im.hl{stroke:#23170e}
 @media(min-width:901px){body.pv-issues .layers,body.pv-issues .zoom2{right:452px}body.pv-issues .chiprow{max-width:calc(100vw - 560px)}}
 @media(min-width:901px) and (max-width:1180px){body.pv-issues .layers,body.pv-issues .zoom2{right:392px}}
@@ -1272,7 +1272,7 @@ $('#zin').onclick=()=>zoom(1/1.5);$('#zout').onclick=()=>zoom(1.5);$('#zfit').on
 let fitT,wasNarrow=innerWidth<=1180;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{if((innerWidth<=1180)!==wasNarrow){wasNarrow=!wasNarrow;renderDash()}if(mode==='2d')fit()},120)});
 /* zoom so a set of villas fills the map (leaving room for the side panel on desktop) */
 function fitVillas(set){const L=[...set].map(p=>GP[p]).filter(Boolean);if(!L.length)return;
- if(mode==='3d'){const cx=L.reduce((a,g)=>a+g[0]+g[2]/2,0)/L.length,cy=L.reduce((a,g)=>a+g[1]+g[3]/2,0)/L.length;let best=null,bd=1e9;for(const p of set){const g=GP[p];if(!g)continue;const d=(g[0]-cx)**2+(g[1]-cy)**2;if(d<bd){bd=d;best=p}}if(best)S3?.focus(best);return}
+ if(mode==='3d'){return;const cx=L.reduce((a,g)=>a+g[0]+g[2]/2,0)/L.length,cy=L.reduce((a,g)=>a+g[1]+g[3]/2,0)/L.length;let best=null,bd=1e9;for(const p of set){const g=GP[p];if(!g)continue;const d=(g[0]-cx)**2+(g[1]-cy)**2;if(d<bd){bd=d;best=p}}if(best)S3?.focus(best);return}
  let x0=Math.min(...L.map(g=>g[0])),y0=Math.min(...L.map(g=>g[1])),x1=Math.max(...L.map(g=>g[0]+g[2])),y1=Math.max(...L.map(g=>g[1]+g[3]));const pad=40;x0-=pad;y0-=pad;x1+=pad;y1+=pad;
  const el=svg.getBoundingClientRect(),panel=innerWidth>900?Math.min(470,el.width*.42):0,ar=el.height/el.width;let w=Math.max(x1-x0,W/8),h=w*ar;if(y1-y0>h){h=y1-y0;w=h/ar}
  const usable=(el.width-panel)/el.width;w=w/usable;h=w*ar;vb={x:x0-(w*usable-(x1-x0))/2,y:y0-(h-(y1-y0))/2,w,h};setVB()}
@@ -1283,7 +1283,7 @@ $('#findF').onsubmit=e=>{e.preventDefault();const q=$('#findI').value.trim();if(
  if(r)openRFI(r._id);else toast('No villa or RFI matches “'+q+'”.')};
 function paint(){document.body.classList.toggle('pmode',PM());document.body.classList.toggle('imode',IM());if(PM()){paintP();S3?.paint();return}if(IM()){paintI();S3?.paint();return}let g='';for(const [p,el] of Object.entries(RE)){const s=V[p].state;el.style.fill='';el.setAttribute('class','p s-'+s+(sel==p?' sel':'')+(show[s]?'':' dim'));TX[p].setAttribute('class',s==='green'||s==='yellow'?'dk':s==='red'?'wh':'');
   if(show[s]&&(s==='red'||s==='yellow')){const [x,y,w,h]=GP[p];g+=`<rect class="gl ${s[0]}" x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" rx="5" filter="url(#fGlow)"/>`}}
- $('#glows').innerHTML=g;S3?.paint()}
+ $('#glows').innerHTML=g;$('#ihlay')?.replaceChildren();S3?.paint()}
 
 /* ---------- pins (alerts) over both views ---------- */
 let PINS=[];const ALERT='<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>';
@@ -1322,7 +1322,7 @@ function buildSite3D(el){const T=THREE,reduce=matchMedia('(prefers-reduced-motio
  const trees=new T.InstancedMesh(treeG,treeM,tp.length);const mx=new T.Matrix4();tp.forEach(([x,y,s],i)=>{mx.compose(new T.Vector3(x-cx,2.4+4*s,y-cz),new T.Quaternion(),new T.Vector3(s,s*1.3,s));trees.setMatrixAt(i,mx)});trees.castShadow=true;scene.add(trees);
  const am=GEO.amen;const amb=new T.Mesh(new T.BoxGeometry(am[2]*.8,9,am[3]*.7),new T.MeshLambertMaterial({color:0xc9b08e}));amb.position.set(am[0]+am[2]/2-cx,6.5,am[1]+am[3]/2-cz);amb.castShadow=amb.receiveShadow=true;scene.add(amb);
  // villas
- const PMAT={};const M={none:new T.MeshLambertMaterial({color:0xe2cfb2}),green:new T.MeshLambertMaterial({color:0x9fd08a}),yellow:new T.MeshLambertMaterial({color:0xffc94a,emissive:0xffa000,emissiveIntensity:.4}),red:new T.MeshLambertMaterial({color:0xff5a3c,emissive:0xff2a00,emissiveIntensity:.6}),dim:new T.MeshLambertMaterial({color:0x6b4a32,transparent:true,opacity:.35})};
+ const PMAT={};const M={none:new T.MeshLambertMaterial({color:0xe2cfb2}),green:new T.MeshLambertMaterial({color:0x9fd08a}),yellow:new T.MeshLambertMaterial({color:0xffc94a,emissive:0xffa000,emissiveIntensity:.4}),red:new T.MeshLambertMaterial({color:0xff5a3c,emissive:0xff2a00,emissiveIntensity:.6}),dim:new T.MeshLambertMaterial({color:0x6b4a32,transparent:true,opacity:.35}),dimI:new T.MeshLambertMaterial({color:0x3a3330,transparent:true,opacity:.18})};
  const roof=new T.MeshLambertMaterial({color:0x8d6a4c}),pad=new T.MeshLambertMaterial({color:0xa3784f});
  const B={},picks=[];const padG=new T.BoxGeometry(1,1,1);
  for(const [k,[x,y,w,h]] of Object.entries(GP)){const px=x+w/2-cx,pz=y+h/2-cz;const pd=new T.Mesh(padG,pad);pd.scale.set(w,1,h);pd.position.set(px,2.3,pz);pd.receiveShadow=true;scene.add(pd);
@@ -1352,7 +1352,7 @@ function buildSite3D(el){const T=THREE,reduce=matchMedia('(prefers-reduced-motio
   labels(on){if(on&&!labels)makeLabels();if(labels)labels.visible=on},
   theme(d){const L=d==='light',c=(m,v)=>m.color.setHex(v);scene.fog.color.setHex(L?0xeee2d2:0x2a190e);c(TH3.ground,L?0xe8dccb:0x3b2516);c(TH3.site,L?0xf2e6d6:0x8a5a31);TH3.parks.forEach(m=>c(m,L?0xc3cf92:0x5f6230));TH3.roads.forEach(m=>c(m,L?0xfffcf7:0x2a1a10));hemi.groundColor.setHex(L?0xcbb59a:0x3a2414);hemi.intensity=L?.85:.7;if(typeof treeM!=='undefined')treeM.color.setHex(L?0x8fa45a:0x6f7a35)},
   project(p){const g=GP[p];const v=new T.Vector3(g[0]+g[2]/2-cx,16,g[1]+g[3]/2-cz).project(cam);if(v.z>1)return null;const r=el.getBoundingClientRect();return{x:(v.x+1)/2*r.width,y:(1-v.y)/2*r.height}},
-  paint(){halos.forEach(h=>scene.remove(h));halos.length=0;const pm=PM(),im=IM();for(const [k,b] of Object.entries(B)){if(im){const f=iFill(k);b.material=f===null?M.dim:f?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.none;continue}if(pm){const f=pFill(k);b.material=f&&pMatch(k)?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.dim;continue}const s=V[k].state;b.material=show[s]?M[s]:M.dim;
+  paint(){halos.forEach(h=>scene.remove(h));halos.length=0;const pm=PM(),im=IM();for(const [k,b] of Object.entries(B)){if(im){const f=iFill(k),hl=!!issHL();if(hl){if(f){b.material=PMAT['hl'+f]??=new T.MeshLambertMaterial({color:new T.Color(f),emissive:new T.Color(f),emissiveIntensity:.85});const h=new T.Mesh(haloG,haloM.red);h.rotation.x=-Math.PI/2;h.scale.setScalar(1.25);h.position.set(b.position.x,2.9,b.position.z);h.userData.ph=Math.random();scene.add(h);halos.push(h)}else b.material=M.dimI;continue}b.material=f?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.none;continue}if(pm){const f=pFill(k);b.material=f&&pMatch(k)?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.dim;continue}const s=V[k].state;b.material=show[s]?M[s]:M.dim;
    if(show[s]&&(s==='red'||s==='yellow')){const h=new T.Mesh(haloG,haloM[s]);h.rotation.x=-Math.PI/2;h.position.set(b.position.x,2.9,b.position.z);h.userData.ph=Math.random();scene.add(h);halos.push(h)}}
    if(sel&&B[sel]){selRing.visible=true;selRing.position.set(B[sel].position.x,3,B[sel].position.z)}else selRing.visible=false}}}
 
@@ -2144,7 +2144,7 @@ const incC=n=>n?INCC[Math.max(0,INCS.indexOf(n))%INCC.length]:'#8d8d8d';
 function pFill(p){const v=PV[p];if(!v||v.o.pct==null)return null;return PCOL==='pct'?pctC(v.o.pct):PCOL==='inc'?incC(v.inc):stC(v.o.stage)}
 function pMatch(p){const v=PV[p];if(!v)return false;if(PF.inc&&v.inc!==PF.inc)return false;if(PF.act&&!(v.o.acts.includes(PF.act)||PF.next&&v.o.nextAct===PF.act))return false;if(PF.grp&&v.o.label!==PF.grp)return false;if(!PSHOW[v.o.stage||'none'])return false;return true}
 const lum=c=>{const m=c.match(/\d+/g)||[];let r,g,b;if(c[0]==='#'){const n=parseInt(c.slice(1),16);r=n>>16;g=n>>8&255;b=n&255}else [r,g,b]=m.map(Number);return(.299*r+.587*g+.114*b)/255};
-function paintP(){for(const [p,el] of Object.entries(RE)){const f=pFill(p),m=pMatch(p);el.setAttribute('class','p pm'+(sel==p?' sel':'')+(m?'':' dim')+(PV[p]?.prio?' prio':''));el.style.fill=f||'';TX[p].setAttribute('class',f&&m?(lum(f)<.5?'wh':'dk'):'')}$('#glows').innerHTML=''}
+function paintP(){for(const [p,el] of Object.entries(RE)){const f=pFill(p),m=pMatch(p);el.setAttribute('class','p pm'+(sel==p?' sel':'')+(m?'':' dim')+(PV[p]?.prio?' prio':''));el.style.fill=f||'';TX[p].setAttribute('class',f&&m?(lum(f)<.5?'wh':'dk'):'')}$('#glows').innerHTML='';$('#ihlay')?.replaceChildren()}
 function setMapMode(m){if(m==='p'&&!PCUR){toast('Upload a monthly status Excel in the Progress tab first.');m='q'}if(MAPMODE===m)return;MAPMODE=m;IF.hover=null;document.body.classList.toggle('pmode',PM());document.body.classList.toggle('imode',IM());hideTip();paint();legend();buildPins();if(location.hash==='#progress')renderProg();if(location.hash==='#issues')renderIssues()}
 function pLegend(){const c={};for(const k in PV){const s=PV[k].o.stage||'none';c[s]=(c[s]||0)+1}const none=N-Object.keys(PV).length;
  return`<span class="pleg">${PSTAGES.filter(s=>c[s.k]).map(s=>`<button data-ps="${s.k}" aria-pressed="${!!PSHOW[s.k]}" title="${s.n}: ${c[s.k]} villas"><i style="background:${s.c}"></i>${s.s} <b>${c[s.k]}</b></button>`).join('')}${c.none||none?`<button data-ps="none" aria-pressed="${!!PSHOW.none}"><i class="nd"></i>No status <b>${(c.none||0)+none}</b></button>`:''}</span>`}
@@ -2260,7 +2260,9 @@ function issHL(){const {C}=issueData();const c=C[IF.hover??IF.lock];return c?{c,
 function iFill(p){const h=issHL();if(h)return h.set.has(+p)?ISC[h.c.sev]:null;return heatC(issCounts()[p]||0)}
 function paintI(){const h=issHL(),cnt=h?null:issCounts();for(const [p,el] of Object.entries(RE)){let f,dim=false;
   if(h){if(h.set.has(+p))f=ISC[h.c.sev];else dim=true}else f=heatC(cnt[p]||0);
-  el.setAttribute('class','p im'+(sel==p?' sel':'')+(dim?' dim':'')+(h&&!dim?' hl':''));el.style.fill=f||'';TX[p].setAttribute('class',f?(lum(f)<.5?'wh':'dk'):'')}$('#glows').innerHTML=''}
+  el.setAttribute('class','p im'+(sel==p?' sel':'')+(dim?' dim':'')+(h&&!dim?' hl':''));el.style.fill=f||'';TX[p].setAttribute('class',dim?'xd':f?(lum(f)<.5?'wh':'dk'):'')}
+ let g='';if(h)for(const p of h.set){const r=GP[p];if(!r)continue;const [x,y,w,hh]=r;const c=ISC[h.c.sev],R=Math.max(w,hh)*1.1+14;g+=`<circle class="ihr" cx="${x+w/2}" cy="${y+hh/2}" r="${R}" style="stroke:${c}"/><circle class="ihd" cx="${x+w/2}" cy="${y+hh/2}" r="${R*.6}" style="fill:${c}"/><rect class="gl ihl" x="${x-4}" y="${y-4}" width="${w+8}" height="${hh+8}" rx="5" style="stroke:${c}"/>`}
+ let L=$('#ihlay');if(!L){L=document.createElementNS('http://www.w3.org/2000/svg','g');L.id='ihlay';L.style.pointerEvents='none'}$('#glows').parentNode.appendChild(L);L.innerHTML=g;$('#glows').innerHTML=''}
 let iRaf=0;const iRepaint=()=>{cancelAnimationFrame(iRaf);iRaf=requestAnimationFrame(()=>{paint();const b=$('#isHint');if(b)b.innerHTML=issHint()})};
 function issHint(){const h=issHL();if(!h)return`<span class="note">Colour = number of ${IF.open?'open ':''}points on each villa. Hover an issue to see where it happens; tap to keep it on the map.</span>`;
  return`<span class="sevd" style="background:${ISC[h.c.sev]}"></span><span><b>${esc(h.c.text)}</b> · ${h.c.vil.size} villa${h.c.vil.size==1?'':'s'}</span>${IF.lock!=null?'<button class="btn sm" type="button" id="isClr">Clear</button>':''}`}
@@ -2574,7 +2576,14 @@ const plat=()=>{const a=/android/i.test(UA);if(INAPP)return isIOS?'ios-inapp':a?
 const IC2={share:'<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>',add:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',dots:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg>',inst:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M12 8v6M9 11l3 3 3-3"/></svg>'};
 function installHTML(){if(isStandalone())return'';return`<button class="lp inst" type="button" data-inst>${DLI}<span>${/android/i.test(UA)?'Get the Android app':dInst?'Install app':'How to install the app'}</span></button>`}
 function renderInstall(){const show=!isStandalone();for(const el of [$('#ginst'),$('#spInst')])if(el)el.innerHTML=installHTML();const t=$('#instTop');if(t){t.hidden=!show;t.querySelector('span').textContent=/android/i.test(UA)?'Android app':dInst?'Install app':'Get the app'}}
-const APK='AKQuality.apk';
+const APK='AKQuality.apk',CLAUDE_URL='https://claude.ai/artifact/JLE9kQuafiAPQ6vHS7tXot';
+function loadApk(){return window.AKQ_APK?Promise.resolve(window.AKQ_APK):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='apk.js';sc.onload=()=>window.AKQ_APK?ok(window.AKQ_APK):no(new Error('empty'));sc.onerror=()=>no(new Error('could not load the app file'));document.head.appendChild(sc)})}
+async function downloadApk(btn){const sp=btn?.querySelector('span'),old=sp?.textContent;if(sp)sp.textContent='Preparing…';
+ try{const b64=await loadApk(),bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const data=new Blob([u],{type:'application/vnd.android.package-archive'});
+  if(dls){await dls.save({filename:'AKQuality.apk',data})}else await saveBlob('AKQuality.apk',data);toast('AKQuality.apk downloaded. Open it to install.')}
+ catch(e){if(e?.code!=='cancelled')toast('Download failed: '+(e?.message||e))}finally{if(sp)sp.textContent=old}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-apkdl],[data-copy]');if(!t)return;if(t.dataset.copy!=null){navigator.clipboard?.writeText(t.dataset.copy).then(()=>toast('Link copied.'),()=>toast('Copy failed; press and hold the link to copy it.'));return}downloadApk(t)});
 const appLink=()=>{const u=location.href.split('#')[0].split('?')[0];return`intent://open?u=${encodeURIComponent(u)}#Intent;scheme=akquality;package=com.akquality.app;S.browser_fallback_url=${encodeURIComponent(new URL(APK,location.href).href)};end`};
 function apkHTML(){return`<h3 id="iosT">Install AK Quality on Android</h3>
  <ol><li><span class="n">1</span><span>Tap <b>Download the Android app</b>. If Chrome asks, tap <b>Download anyway</b> (the file is about 160 KB).</span></li>
@@ -2584,7 +2593,13 @@ function apkHTML(){return`<h3 id="iosT">Install AK Quality on Android</h3>
  <details class="alt"><summary>Or install it from Chrome instead</summary><p class="gnote">Chrome menu ${IC2.dots} → <b>Install app</b> / <b>Add to Home screen</b>. Some phones block this; the APK above works on them.</p></details>`}
 function instSteps(){const url=location.href.split('#')[0],P=plat(),li=(n,h)=>`<li><span class="n">${n}</span><span>${h}</span></li>`;
  if(!window.claude&&(P==='and-chrome'||P==='samsung'||P==='and-firefox'))return apkHTML()+`<div class="ilink"><code>${esc(url)}</code><button class="btn sm" type="button" id="instCopy">Copy link</button></div>`;
- if(window.claude)return`<h3 id="iosT">Install AK Quality</h3><p class="gnote">This is the preview inside Claude, which can't be installed on a phone. Open your GitHub Pages link (the address in README.md) on the phone, then tap <b>Get the app</b> there.</p>`;
+ if(window.claude)return`<h3 id="iosT">Install AK Quality on Android</h3>
+ <ol><li><span class="n">1</span><span>Tap <b>Download the Android app</b> below (about 160 KB). If Chrome asks, tap <b>Download anyway</b>.</span></li>
+ <li><span class="n">2</span><span>Open <b>AKQuality.apk</b> from your downloads and tap <b>Install</b>. If Android asks, <b>allow installs from this source</b>; if Play Protect warns, tap <b>More details → Install anyway</b>.</span></li>
+ <li><span class="n">3</span><span>Open the app. When it asks which site to open, paste the link below and tap <b>Open</b>. Then sign in to Claude (use the email code option).</span></li></ol>
+ <div class="ilink"><button class="btn pri" type="button" data-apkdl>${DLI}<span>Download the Android app</span></button></div>
+ <div class="ilink"><code>${esc(CLAUDE_URL)}</code><button class="btn sm" type="button" data-copy="${esc(CLAUDE_URL)}">Copy link</button></div>
+ <p class="gnote">On iPhone: open the same link in Safari → Share ${IC2.share} → <b>Add to Home Screen</b>.</p>`;
  const steps={
   'ios-safari':[`Tap <b>Share</b> ${IC2.share} at the bottom of Safari (on iPad it is at the top).`,`Scroll down and tap <b>Add to Home Screen</b> ${IC2.add}.`,'Tap <b>Add</b>. Open AK Quality from the Home Screen and sign in once.'],
   'ios-other':[`Tap <b>Share</b> ${IC2.share} in the address bar.`,`Tap <b>Add to Home Screen</b> ${IC2.add}. If you don't see it, tap <b>Copy link</b> below and open it in <b>Safari</b> instead.`,'Tap <b>Add</b> and open AK Quality from the Home Screen.'],
