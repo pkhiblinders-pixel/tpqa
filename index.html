@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-07.3">
+<meta name="akq-build" content="2026-12-10.2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -434,7 +434,7 @@ tbody tr:hover{background:rgba(255,235,210,.05)}
  .drawer,.modal,.insp{inset:calc(env(safe-area-inset-top,0px) + 40px) 0 0 0!important;width:auto!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none;left:0!important;border-radius:24px 24px 0 0!important;border:0;border-top:1px solid rgba(255,232,205,.16)}
  .drawer .dh,.modal .dh,.insp .dh{position:relative;padding-top:20px;touch-action:none}
  .drawer .dh::before,.modal .dh::before,.insp .dh::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,235,210,.3)}
- .insp .dh{flex-wrap:wrap}.insp .dh h2{font-size:19px}
+ .insp .dh{flex-wrap:wrap;row-gap:10px}.insp .dh h2{flex:1 1 0;min-width:0;row-gap:6px}.insp .dh h2 .st{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}.insp .dh .x{order:2;flex:none}.insp #ipBtns{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.insp #ipBtns::-webkit-scrollbar{display:none}.insp #ipBtns .btn{flex:none;white-space:nowrap}.insp .dh h2{font-size:19px}
  .ib{padding:12px}
  .df{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
  .tip{display:none!important}
@@ -935,6 +935,31 @@ body.imode #pins{display:none}
 .tip.wide{width:340px}.atl{display:flex;flex-direction:column;gap:10px;margin-top:8px}.att{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4}.atp .tph{grid-template-columns:repeat(3,1fr)}.atp .note{margin:4px 0 0;font-size:11.5px}
 .kpl li.hit span:last-child{font-weight:700}
 :root[data-theme=light] :is(.isf2 input[type=search],.vchip){background:#fff}
+.bar .fi{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);padding:0 10px;font-size:14px;width:118px;flex:none;font-family:inherit}
+.bar .fi[type=date]{width:150px}
+.bar #dRep{flex:none}.bar .note{flex:none}
+.dnote2{margin:-4px 4px 10px;font-size:12.5px}
+th[data-sk]{cursor:pointer;user-select:none;white-space:nowrap}th[data-sk]:hover{color:var(--ink)}
+th[data-sk].sa::after{content:' ▲';font-size:.8em;color:var(--acc,#e08a3c)}th[data-sk].sd::after{content:' ▼';font-size:.8em;color:var(--acc,#e08a3c)}
+.rep{border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;height:30px;padding:0 9px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.rep:hover{background:var(--glass2)}
+.rc .rep{margin-left:auto}#dCards .rid{white-space:nowrap;width:auto!important;min-width:0;flex:none;margin-right:8px}#dCards .rdt{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}div.rc{cursor:pointer;text-align:left}.bar input[type=search]{min-width:260px}@media(max-width:760px){.bar input[type=search]{min-width:0}}
+.dprev{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--glass2)}
+.dprev h4{margin:0 0 6px;font-size:13px;font-weight:600}
+.dprev .pi{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.dprev .pi:first-of-type{border-top:0}
+.dprev .pi div{flex:1;min-width:0;font-size:13px;line-height:1.35}.dprev .pi small{opacity:.7}
+.replist{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+.replist label.ri{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.replist .ri div{flex:1;min-width:0;font-size:13px;line-height:1.35}.replist .ri b{font-size:14px}
+.replist .ri input[type=number]{width:70px;height:34px;border-radius:9px;border:1px solid var(--line);background:transparent;color:inherit;padding:0 8px;font:inherit}
+.replist .ri.off{opacity:.45}
+@media(max-width:760px){.bar .fi{flex:1 1 calc(50% - 4px);width:auto;height:40px;border-radius:12px}.bar #dRep{flex:1 1 100%}.bar .note{flex:1 1 100%}}
+#lbx{position:fixed;inset:0;z-index:9999;background:rgba(8,5,3,.94);display:none;align-items:center;justify-content:center;touch-action:none}
+#lbx.on{display:flex}#lbx img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-drag:none}
+#lbx button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:46px;height:46px;border-radius:50%;font-size:24px;line-height:46px;cursor:pointer;backdrop-filter:blur(8px)}
+#lbx button:hover{background:rgba(255,255,255,.22)}#lbx .lx{top:max(14px,env(safe-area-inset-top));right:14px}#lbx .lp{left:14px;top:50%;margin-top:-23px}#lbx .ln{right:14px;top:50%;margin-top:-23px}
+#lbx .lc{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.8);font-size:13px;padding:0 60px}
+#lbx .lo{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;color:#fff;font-size:13px;text-decoration:none;background:rgba(255,255,255,.12);padding:0 14px;height:46px;line-height:46px;border-radius:23px}
+.err img,.tph img,.oc4 img,.atp img,.rc img,#insp img,.cl img{cursor:zoom-in}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -999,6 +1024,10 @@ body.imode #pins{display:none}
   <select id="fSt"><option value="">All statuses</option><option value="open">Open / pending</option><option value="closed">Closed / verified</option></select>
   <select id="fCat"><option value="">All activities</option></select>
   <select id="fCon"><option value="">All contractors</option></select>
+  <select id="fBy"><option value="">All engineers</option></select>
+  <input class="fi" id="fVil" type="number" min="1" max="489" inputmode="numeric" placeholder="Villa no.">
+  <select id="rD" title="Date"><option value="">All dates</option><option value="today">Today</option><option value="yest">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="custom">Custom range…</option></select><input type="date" class="fi" id="rFrom" hidden title="From"><input type="date" class="fi" id="rTo" hidden title="To">
+  <select id="rSort" title="Sort"><option value="date:d">Newest first</option><option value="date:a">Oldest first</option><option value="villa:a">Villa no. ↑</option><option value="villa:d">Villa no. ↓</option><option value="act:a">Activity A–Z</option><option value="by:a">Engineer A–Z</option><option value="con:a">Contractor A–Z</option><option value="status:a">Status</option><option value="major:d">Most majors</option><option value="days:d">Longest open</option><option value="id:a">RFI ID</option></select>
   <label class="ck"><input type="checkbox" id="fMiss"> Missing details</label>
   <label class="ck"><input type="checkbox" id="fForce"> Forced only</label>
   <button class="btn" id="bExport">Export Excel</button>
@@ -1006,14 +1035,24 @@ body.imode #pins{display:none}
  </div>
  <div class="selbar lg" id="rSelBar" hidden><label class="sall"><input type="checkbox" id="rAll" aria-label="Select all shown"><span id="rSelN">0 selected</span></label><button class="lnk" id="rAllM" type="button" hidden></button><span class="sp"></span><button class="btn" id="rSelX" type="button">Cancel</button><button class="btn red" id="rDel" type="button" disabled>Delete</button></div>
  <div class="dnote" id="rNote" hidden></div>
- <div class="tbl glass"><table class="stack"><thead><tr><th class="selc"><input type="checkbox" id="rAllH" aria-label="Select all shown"></th><th>RFI ID</th><th>Date</th><th>Villa</th><th>Activity · sub-stage</th><th>Pre/Post</th><th>Inspected activity</th><th>Contractor</th><th>Raised by</th><th>Major</th><th>Minor</th><th>NC</th><th>Status</th><th>Days</th><th>Flags</th></tr></thead><tbody id="rBody"></tbody></table>
+ <div class="tbl glass"><table class="stack"><thead><tr><th class="selc"><input type="checkbox" id="rAllH" aria-label="Select all shown"></th><th data-sk="id">RFI ID</th><th data-sk="date">Date</th><th data-sk="villa">Villa</th><th data-sk="act">Activity · sub-stage</th><th data-sk="pp">Pre/Post</th><th data-sk="ins">Inspected activity</th><th data-sk="con">Contractor</th><th data-sk="by">Raised by</th><th data-sk="major">Major</th><th data-sk="minor">Minor</th><th data-sk="nc">NC</th><th data-sk="status">Status</th><th data-sk="days">Days</th><th>Flags</th></tr></thead><tbody id="rBody"></tbody></table>
  <div class="cards" id="rCards"></div>
  <button class="btn more" id="rMore" hidden>Show more</button></div>
 </section>
 
 <section class="view" id="v-dpr">
- <div class="bar glass"><input type="search" id="dq" placeholder="Search villa, activity, engineer…"><span class="note">A DPR entry lights its villas amber until QC raises an RFI or marks it reviewed.</span></div>
- <div class="tbl glass"><table class="stack"><thead><tr><th>Date</th><th>Villas</th><th>Category · stage</th><th>Activity</th><th>Engineer / team</th><th>Progress</th><th>QC</th><th>Photos</th></tr></thead><tbody id="dBody"></tbody></table><div class="cards" id="dCards"></div></div>
+ <div class="bar glass"><input type="search" id="dq" placeholder="Search villa, activity, engineer…">
+  <input class="fi" id="dVil" type="number" min="1" max="489" inputmode="numeric" placeholder="Villa no.">
+  <select id="dD" title="Date"><option value="">All dates</option><option value="today">Today</option><option value="yest">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="custom">Custom range…</option></select><input type="date" class="fi" id="dFrom" hidden title="From"><input type="date" class="fi" id="dTo" hidden title="To">
+  <select id="dCat"><option value="">All categories</option></select>
+  <select id="dEng"><option value="">All engineers</option></select>
+  <select id="dQc"><option value="">Any QC status</option><option value="pend">Awaiting QC</option><option value="rfi">RFI raised</option><option value="rev">Reviewed</option></select>
+  <select id="dSort" title="Sort"><option value="date:d">Newest first</option><option value="date:a">Oldest first</option><option value="villa:a">Villa no. ↑</option><option value="villa:d">Villa no. ↓</option><option value="cat:a">Category · stage A–Z</option><option value="act:a">Activity A–Z</option><option value="eng:a">Engineer A–Z</option><option value="prog:d">Progress high–low</option></select>
+  <button class="btn" id="dRep" type="button" title="Copy a previous day's entries to today">↻ Repeat previous day</button>
+  <span class="note" id="dCount"></span>
+ </div>
+ <p class="note dnote2">A DPR entry lights its villas amber until QC raises an RFI or marks it reviewed. Tap ↻ on a row to log the same activity for today.</p>
+ <div class="tbl glass"><table class="stack"><thead><tr><th data-sk="date">Date</th><th data-sk="villa">Villas</th><th data-sk="cat">Category · stage</th><th data-sk="act">Activity</th><th data-sk="eng">Engineer / team</th><th data-sk="prog">Progress</th><th data-sk="qc">QC</th><th>Photos</th><th></th></tr></thead><tbody id="dBody"></tbody></table><div class="cards" id="dCards"></div></div>
 </section>
 
 <section class="view" id="v-defects">
@@ -1134,16 +1173,29 @@ body.imode #pins{display:none}
  <div class="df"><button class="btn" id="pvOpen" type="button">Open villa</button><span class="sp"></span><button class="btn" data-close type="button">Close</button><button class="btn pri" id="pvSave" type="button">Save</button></div></div>
 <datalist id="dlPgSt"></datalist><datalist id="dlInc"></datalist>
 
+<div id="lbx" role="dialog" aria-modal="true" aria-label="Photo"><img alt=""><button class="lx" type="button" aria-label="Close">×</button><button class="lp" type="button" aria-label="Previous photo">‹</button><button class="ln" type="button" aria-label="Next photo">›</button><a class="lo" target="_blank" rel="noopener">Open full size</a><div class="lc"></div></div>
+<div class="modal glass" id="repM" role="dialog" aria-modal="true" aria-labelledby="repT">
+ <div class="dh"><h2 id="repT">Repeat a previous day</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="db"><div class="fg">
+  <label class="f"><span>Engineer / team</span><select id="repEng"></select></label>
+  <label class="f"><span>Copy entries from</span><select id="repFrom"></select></label>
+  <label class="f"><span>Log them for</span><input type="date" id="repTo"></label>
+ </div>
+ <p class="note" style="margin:10px 0 6px">Untick anything not worked on today, and update progress where it moved.</p>
+ <div class="replist" id="repList"></div></div>
+ <div class="df"><label class="ck"><input type="checkbox" id="repAll" checked> All</label><span class="sp"></span><button class="btn" data-close type="button">Cancel</button><button class="btn pri" id="repSave" type="button">Log for today</button></div>
+</div>
 <div class="modal glass" id="dprM" role="dialog" aria-modal="true" aria-labelledby="dprT">
  <div class="dh"><h2 id="dprT">DPR update</h2><button class="x" data-close aria-label="Close">×</button></div>
  <form class="db" id="dprF" autocomplete="off"><div class="fg">
   <label class="f"><span>Date</span><input type="date" name="date"></label>
-  <label class="f"><span>Villas (e.g. 12, 14-18)</span><input name="plots"></label>
+  <label class="f"><span>Villas (e.g. 12, 14-18)</span><input name="plots" inputmode="numeric"></label>
   <label class="f"><span>Activity category</span><input name="category" list="dlCat"></label>
   <label class="f"><span>Stage</span><input name="stage" list="dlStage"></label>
   <label class="f"><span>Engineer / team</span><input name="engineer" list="dlEng"></label>
   <label class="f"><span>Progress %</span><input name="progress" type="number" min="0" max="100" inputmode="numeric"></label>
  </div>
+ <div class="dprev" id="dprPrev" hidden></div>
  <label class="f" style="margin-top:10px"><span>Work done</span><textarea name="activity" rows="2"></textarea></label>
  <label class="f" style="margin-top:10px"><span>Remarks</span><input name="remarks"></label>
  <div class="thumbs" id="dph" style="margin-top:10px"></div></form>
@@ -1332,14 +1384,26 @@ function buildSite3D(el){const T=THREE,reduce=matchMedia('(prefers-reduced-motio
  const haloG=new T.RingGeometry(9,15,40);const halos=[];const haloM={red:new T.MeshBasicMaterial({color:0xff5a3c,transparent:true,opacity:.6,depthWrite:false,side:T.DoubleSide}),yellow:new T.MeshBasicMaterial({color:0xffc94a,transparent:true,opacity:.5,depthWrite:false,side:T.DoubleSide})};
  const selRing=new T.Mesh(new T.RingGeometry(16,18.5,48),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false,side:T.DoubleSide}));selRing.rotation.x=-Math.PI/2;selRing.visible=false;scene.add(selRing);
  // plot number sprites (lazy)
- let labels=null;function makeLabels(){labels=new T.Group();for(const [k,[x,y,w,h]] of Object.entries(GP)){const c=document.createElement('canvas');c.width=64;c.height=32;const g=c.getContext('2d');g.font='700 24px Inter,sans-serif';g.lineWidth=5;g.strokeStyle='rgba(30,18,8,.85)';g.strokeText(k,32,17);g.fillStyle='#fff6ea';g.textAlign='center';g.textBaseline='middle';g.fillText(k,32,17);const t=new T.CanvasTexture(c);const s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(22,11,1);s.position.set(x+w/2-cx,19,y+h/2-cz);labels.add(s)}scene.add(labels)}
+ let labels=null,lblKey='';function makeLabels(){labels=new T.Group();for(const [k,[x,y,w,h]] of Object.entries(GP)){const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');g.font='700 34px Inter,system-ui,sans-serif';const tw=g.measureText(k).width,pw=Math.min(124,tw+26),px=(128-pw)/2;
+  g.fillStyle='rgba(26,15,7,.78)';g.beginPath();g.roundRect?g.roundRect(px,10,pw,44,22):g.rect(px,10,pw,44);g.fill();g.strokeStyle='rgba(255,236,210,.28)';g.lineWidth=2;g.stroke();
+  g.fillStyle='#fff6ea';g.textAlign='center';g.textBaseline='middle';g.fillText(k,64,33.5);const t=new T.CanvasTexture(c);t.anisotropy=4;
+  const s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:true,depthWrite:false,transparent:true}));s.scale.set(26,13,1);s.position.set(x+w/2-cx,21,y+h/2-cz);s.renderOrder=5;s.userData.w=pw/128;labels.add(s)}scene.add(labels);lblKey=''}
+ /* hide labels that would overlap a nearer one or are too small to read, so numbers never pile up */
+ const _v=new T.Vector3();function declutter(){if(!labels||!labels.visible)return;const key=cam.matrixWorld.elements.map(n=>n.toFixed(1)).join()+R.domElement.width;if(key===lblKey)return;lblKey=key;
+  const W=R.domElement.clientWidth,H=R.domElement.clientHeight,f=H/2/Math.tan(cam.fov*Math.PI/360);const L=[];
+  for(const sp of labels.children){_v.copy(sp.position).applyMatrix4(cam.matrixWorldInverse);if(_v.z>-1){sp.visible=false;continue}const d=-_v.z,hpx=13*f/d;if(hpx<11){sp.visible=false;continue}
+   _v.copy(sp.position).project(cam);const x=(_v.x+1)/2*W,y=(1-_v.y)/2*H;if(x<-40||x>W+40||y<-20||y>H+20){sp.visible=false;continue}L.push([d,sp,x,y,hpx*2*sp.userData.w*.5,hpx*.34])}
+  L.sort((a,b)=>a[0]-b[0]);const G=new Map(),C=60,acc=[];
+  for(const [d,sp,x,y,hw,hh] of L){const x0=x-hw-2,x1=x+hw+2,y0=y-hh-2,y1=y+hh+2;let hit=false;
+   for(let gx=Math.floor(x0/C);gx<=Math.floor(x1/C)&&!hit;gx++)for(let gy=Math.floor(y0/C);gy<=Math.floor(y1/C)&&!hit;gy++){for(const r of G.get(gx+','+gy)||[])if(r[0]<x1&&r[1]>x0&&r[2]<y1&&r[3]>y0){hit=true;break}}
+   sp.visible=!hit;if(hit)continue;const r=[x0,x1,y0,y1];for(let gx=Math.floor(x0/C);gx<=Math.floor(x1/C);gx++)for(let gy=Math.floor(y0/C);gy<=Math.floor(y1/C);gy++){const k=gx+','+gy;G.has(k)?G.get(k).push(r):G.set(k,[r])}}}
  const home=()=>{tgt.set(0,0,20);camGoal.set(-560,1080,1160)};const tgt=new T.Vector3(),camGoal=new T.Vector3();let fly=0;home();cam.position.set(-900,1500,1600);ctl.target.copy(tgt);fly=1;
  function size(){const r=el.getBoundingClientRect();if(!r.width)return;R.setSize(r.width,r.height,true);cam.aspect=r.width/r.height;const off=innerWidth>1100?-(440-92)/2:0;cam.setViewOffset(r.width,r.height,-off,innerWidth>1100?-40:0,r.width,r.height);cam.updateProjectionMatrix()}
  new ResizeObserver(size).observe(el);size();
  let run=false;const t0=performance.now();
  function loop(t){if(!run)return;requestAnimationFrame(loop);if(fly){ctl.target.lerp(tgt,.06);cam.position.lerp(camGoal,.05);if(cam.position.distanceTo(camGoal)<2)fly=0}
   if(!reduce){const k=.5+.5*Math.sin((t-t0)/220);M.red.emissiveIntensity=.25+.75*k;M.yellow.emissiveIntensity=.15+.5*(.5+.5*Math.sin((t-t0)/400));const ph=((t-t0)/1100)%1;haloM.red.opacity=.55*(1-ph);haloM.yellow.opacity=.45*(1-ph);const sc=1+ph*1.2;halos.forEach(h=>h.scale.set(sc,sc,sc))}
-  ctl.update();R.render(scene,cam);placePins()}
+  ctl.update();declutter();R.render(scene,cam);placePins()}
  // picking
  const ray=new T.Raycaster(),mv=new T.Vector2();let down=null;
  const pick=e=>{const b=R.domElement.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(picks,false)[0];return h?h.object.userData.p:null};
@@ -1349,7 +1413,7 @@ function buildSite3D(el){const T=THREE,reduce=matchMedia('(prefers-reduced-motio
  R.domElement.addEventListener('pointerup',e=>{if(!down||Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y)>5)return;const p=pick(e);if(p)selectVilla(p)});
  return{start(){if(run)return;run=true;size();requestAnimationFrame(loop)},pause(){run=false},home(){home();fly=1},zoom(f){const d=cam.position.clone().sub(ctl.target);camGoal.copy(ctl.target).add(d.multiplyScalar(f));tgt.copy(ctl.target);fly=1},
   focus(p){const g=GP[p];if(!g)return;tgt.set(g[0]+g[2]/2-cx,0,g[1]+g[3]/2-cz);camGoal.copy(tgt).add(new T.Vector3(-110,190,210));fly=1},
-  labels(on){if(on&&!labels)makeLabels();if(labels)labels.visible=on},
+  labels(on){if(on&&!labels)makeLabels();if(labels){labels.visible=on;lblKey=''}},
   theme(d){const L=d==='light',c=(m,v)=>m.color.setHex(v);scene.fog.color.setHex(L?0xeee2d2:0x2a190e);c(TH3.ground,L?0xe8dccb:0x3b2516);c(TH3.site,L?0xf2e6d6:0x8a5a31);TH3.parks.forEach(m=>c(m,L?0xc3cf92:0x5f6230));TH3.roads.forEach(m=>c(m,L?0xfffcf7:0x2a1a10));hemi.groundColor.setHex(L?0xcbb59a:0x3a2414);hemi.intensity=L?.85:.7;if(typeof treeM!=='undefined')treeM.color.setHex(L?0x8fa45a:0x6f7a35)},
   project(p){const g=GP[p];const v=new T.Vector3(g[0]+g[2]/2-cx,16,g[1]+g[3]/2-cz).project(cam);if(v.z>1)return null;const r=el.getBoundingClientRect();return{x:(v.x+1)/2*r.width,y:(1-v.y)/2*r.height}},
   paint(){halos.forEach(h=>scene.remove(h));halos.length=0;const pm=PM(),im=IM();for(const [k,b] of Object.entries(B)){if(im){const f=iFill(k),hl=!!issHL();if(hl){if(f){b.material=PMAT['hl'+f]??=new T.MeshLambertMaterial({color:new T.Color(f),emissive:new T.Color(f),emissiveIntensity:.85});const h=new T.Mesh(haloG,haloM.red);h.rotation.x=-Math.PI/2;h.scale.setScalar(1.25);h.position.set(b.position.x,2.9,b.position.z);h.userData.ph=Math.random();scene.add(h);halos.push(h)}else b.material=M.dimI;continue}b.material=f?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.none;continue}if(pm){const f=pFill(k);b.material=f&&pMatch(k)?(PMAT[f]??=new T.MeshLambertMaterial({color:new T.Color(f)})):M.dim;continue}const s=V[k].state;b.material=show[s]?M[s]:M.dim;
@@ -1489,6 +1553,21 @@ function openInsp(p){const va=villaActs(V[p]);ipAct=va[0]?.id||null;ipScope='act
  getModel().then(m=>{if(m&&$('#insp').classList.contains('on')){m.start();renderInsp()}})}
 const elsOf=(actId,v)=>{const a=ACT[actId];if(!a)return[];const s=new Set(a.el);if(v)for(const r of v.rfis)if(r.actId===actId&&SUB[r.subId]&&errs(r).length)SUB[r.subId].el.forEach(x=>s.add(x));return[...s]};
 function errCard(e){return`<button class="err" ${e.def?`data-def="${esc(e.def._id)}"`:`data-edit="${esc(e.r._id)}"`}><span class="sev ${e.sev}">${e.sev}</span><span>${esc(e.text)}${e.h?' <span class="hold">HOLD</span>':''}</span>${e.rm||e.ref?`<span class="m">${esc([e.rm,e.ref].filter(Boolean).join(' · '))}</span>`:''}${e.photos?.length?`<span class="thumbs">${e.photos.map(id=>`<img src="${blob(id)}" alt="">`).join('')}</span>`:''}</button>`}
+/* ---------- photo viewer: tapping any photo opens it full screen (instead of opening the RFI / defect behind it) ---------- */
+const LB={L:[],i:0,cap:''};
+function lbShow(){const el=$('#lbx'),u=LB.L[LB.i];el.querySelector('img').src=u;el.querySelector('.lo').href=u;el.querySelector('.lo').hidden=!!window.claude;const n=LB.L.length;el.querySelector('.lp').hidden=el.querySelector('.ln').hidden=n<2;el.querySelector('.lc').textContent=(n>1?`${LB.i+1} / ${n}`:'')+(LB.cap?(n>1?' · ':'')+LB.cap:'')}
+function openLB(list,i,cap){LB.L=list;LB.i=i;LB.cap=cap||'';lbShow();$('#lbx').classList.add('on')}
+function closeLB(){$('#lbx').classList.remove('on');$('#lbx img').removeAttribute('src')}
+const lbStep=d=>{if(LB.L.length<2)return;LB.i=(LB.i+d+LB.L.length)%LB.L.length;lbShow()};
+document.addEventListener('click',e=>{const img=e.target.closest?.('img');if(!img||img.closest('#lbx,.av,#map,#c3,canvas,.brand,header .logo'))return;
+ if(!img.closest('#insp,#drawer,.modal,.view,.tip,.err,.rc,.iscol,.pgcol'))return;if(img.naturalWidth&&img.naturalWidth<40)return;
+ e.preventDefault();e.stopPropagation();
+ const box=['.tph','.oc4','.thumbs','.err','.atp','.cl','.rc','.isx'].map(q=>img.closest(q)).find(Boolean)||img.parentElement.parentElement||img.parentElement;const L=[...box.querySelectorAll('img')].filter(x=>x.src&&!x.closest('.av'));
+ const cap=(img.closest('.err,.atp,.cl,.rc')?.querySelector('.et,.att span:not(.sev),.ct,.ra,span:not(.sev)')?.textContent||'').trim().slice(0,140);
+ openLB(L.map(x=>x.src),Math.max(0,L.indexOf(img)),cap)},true);
+$('#lbx').addEventListener('click',e=>{if(e.target.closest('.lp'))lbStep(-1);else if(e.target.closest('.ln'))lbStep(1);else if(e.target.closest('.lo'))return;else if(e.target.closest('.lx')||e.target.id==='lbx')closeLB()});
+document.addEventListener('keydown',e=>{if(!$('#lbx').classList.contains('on'))return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();closeLB()}else if(e.key==='ArrowLeft')lbStep(-1);else if(e.key==='ArrowRight')lbStep(1)},true);
+{let sx=null;$('#lbx').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('#lbx').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)lbStep(dx<0?1:-1)},{passive:true})}
 function rfiErrBlock(r){const E=errs(r);if(!E.length)return'';const s=SUB[r.subId];E.sort((a,b)=>RANK[a.sev]-RANK[b.sev]);
  return`<div class="eg"><span class="tag o">${esc(r.status||'Open')}</span><span>${esc(r.rfiNo||'RFI')}</span><span class="note">${esc([s?s.id+' '+s.name:(r.category||''),r.prePost,r.stage,fmtD(rDate(r))].filter(Boolean).join(' · '))}</span></div>${E.map(errCard).join('')}`}
 function defErrBlock(list){const E=list.flatMap(derrs);if(!E.length)return'';E.sort((a,b)=>RANK[a.sev]-RANK[b.sev]);return`<div class="eg"><span class="tag o">Defects</span><span>${E.length} open</span><span class="note">logged directly, no RFI</span></div>${E.map(errCard).join('')}`}
@@ -1578,11 +1657,31 @@ function fillLists(){const all=[...RFIS.values()],dp=[...DPRS.values()],df=[...D
  set('dlCat',u([...QC.acts.map(a=>a.name),...dp.map(d=>d.category)]));set('dlStage',u([...STAGES,...all.map(r=>r.stage)]));set('dlCon',u([...all.map(r=>r.contractor),...df.map(d=>d.contractor)]));
  set('dlEng',u([...all.map(r=>r.raisedBy),...dp.map(d=>d.engineer),...df.map(d=>d.raisedBy)]));set('dlIns',u(all.map(r=>r.inspector)));set('dlDept',u(['Civil','MEP','Finishing',...all.map(r=>r.department)]));set('dlType',u(['Visual','Measurement','Test',...all.map(r=>r.checkType)]));
  const opt=(id,arr,lab)=>{const s=$('#'+id),cur=s.value;s.innerHTML=`<option value="">${lab}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join('');s.value=cur};
- opt('fCat',u(all.map(r=>actOf(r)?.name||r.category)),'All activities');opt('fCon',u(all.map(r=>r.contractor)),'All contractors')}
-function filtered(){const q=$('#q').value.trim().toLowerCase(),st=$('#fSt').value,ca=$('#fCat').value,co=$('#fCon').value,mi=$('#fMiss').checked,fo=$('#fForce').checked;
+ opt('fCat',u(all.map(r=>actOf(r)?.name||r.category)),'All activities');opt('fCon',u(all.map(r=>r.contractor)),'All contractors');opt('fBy',u(all.map(r=>r.raisedBy)),'All engineers');
+ opt('dCat',u(dp.map(d=>d.category)),'All categories');opt('dEng',u(dp.map(d=>d.engineer)),'All engineers')}
+/* shared list filter/sort helpers */
+const SORT={r:'date:d',d:'date:d'};
+function dateOk(pfx,d){const v=$('#'+pfx+'D').value;if(!v)return true;if(!d)return false;const t=today();
+ if(v==='today')return d===t;if(v==='yest')return d===addDays(t,-1);if(v==='7')return d>=addDays(t,-6)&&d<=t;if(v==='30')return d>=addDays(t,-29)&&d<=t;if(v==='month')return d.slice(0,7)===t.slice(0,7);
+ const f=$('#'+pfx+'From').value,to=$('#'+pfx+'To').value;return(!f||d>=f)&&(!to||d<=to)}
+const cmpS=(a,b)=>String(a??'').localeCompare(String(b??''),undefined,{numeric:true,sensitivity:'base'});
+function sortBy(rows,pfx,keyFn){const [k,dir]=SORT[pfx].split(':');const m=dir==='d'?-1:1;const K=new Map(rows.map(r=>[r,keyFn(r,k)]));
+ return rows.sort((a,b)=>{const x=K.get(a),y=K.get(b);const ex=x===''||x==null,ey=y===''||y==null;if(ex!==ey)return ex?1:-1;return m*(typeof x==='number'&&typeof y==='number'?x-y:cmpS(x,y))})}
+function sortHead(tbl,pfx){const [k,dir]=SORT[pfx].split(':');$$(tbl+' th[data-sk]').forEach(th=>th.className=th.dataset.sk===k?(dir==='a'?'sa':'sd'):'')}
+function wireSort(tbl,pfx,sel,render){$(tbl+' thead').addEventListener('click',e=>{const th=e.target.closest('th[data-sk]');if(!th)return;const k=th.dataset.sk,[ck,cd]=SORT[pfx].split(':');
+  const def=['date','major','minor','nc','days','prog'].includes(k)?'d':'a';SORT[pfx]=k+':'+(ck===k?(cd==='a'?'d':'a'):def);const o=[...$(sel).options].find(x=>x.value===SORT[pfx]);$(sel).value=o?SORT[pfx]:'';render()});
+ $(sel).addEventListener('change',()=>{if($(sel).value)SORT[pfx]=$(sel).value;render()});
+ $('#'+pfx+'D').addEventListener('change',()=>{const c=$('#'+pfx+'D').value==='custom';$('#'+pfx+'From').hidden=$('#'+pfx+'To').hidden=!c;render()});
+ [pfx+'From',pfx+'To'].forEach(i=>$('#'+i).addEventListener('change',render))}
+const firstPlot=d=>Math.min(...(d.plots||[]).map(Number).filter(n=>!isNaN(n)),1e9);
+function filtered(){const q=$('#q').value.trim().toLowerCase(),st=$('#fSt').value,ca=$('#fCat').value,co=$('#fCon').value,mi=$('#fMiss').checked,fo=$('#fForce').checked,by=$('#fBy').value,vl=$('#fVil').value.trim();
  return [...RFIS.values()].filter(r=>(!st||(st==='open')!==isClosed(r.status))&&(!ca||(actOf(r)?.name||r.category)===ca)&&(!co||r.contractor===co)&&(!mi||missing(r).length)&&(!fo||r.forced?.on)&&
+ (!by||r.raisedBy===by)&&(!vl||String(r.plot??r.plotRaw??'')===vl)&&dateOk('r',rDate(r))&&
  (!q||[r.rfiNo,r.plot,r.plotRaw,r.activity,r.contractor,r.raisedBy,r.category,actOf(r)?.name,SUB[r.subId]?.name,r.stage,r.inspector,r.remarks].join(' ').toLowerCase().includes(q))).sort((a,b)=>rDate(b).localeCompare(rDate(a))||String(b.rfiNo).localeCompare(String(a.rfiNo)))}
-function renderReg(){const rows=filtered();$('#rBody').innerHTML=rows.slice(0,rLim).map(r=>{const t=ttk(r),m=missing(r);return`<tr data-edit="${esc(r._id)}"${rSel?.has(r._id)?' class="on"':''}><td class="selc"><input type="checkbox" tabindex="-1" aria-label="Select ${esc(r.rfiNo||'RFI')}"${rSel?.has(r._id)?' checked':''}></td><td class="nw"><b>${esc(r.rfiNo||'—')}</b></td><td class="nw">${fmtD(rDate(r))}</td><td class="n">${esc(r.plot??r.plotRaw??'')}</td><td>${esc([actOf(r)?.name||r.category,SUB[r.subId]?.name,r.stage].filter(Boolean).join(' · '))}</td><td>${esc(r.prePost||'')}</td><td>${esc(r.activity||'')}</td><td>${esc(r.contractor||'')}</td><td>${esc(r.raisedBy||'')}</td><td class="n">${cnt(r,'Major')||''}</td><td class="n">${cnt(r,'Minor')||''}</td><td class="n">${(r.checklist||[]).filter(c=>resNC(c.res)).length||''}</td><td><span class="tag ${isClosed(r.status)?'c':'o'}">${esc(r.status||'Open')}</span></td><td class="n">${t?t.n+(t.open?' open':''):''}</td><td>${r.forced?.on?`<span class="tag f">Forced${r.forced.by?' · '+esc(r.forced.by):''}</span> `:''}${m.length?`<span class="tag o" title="${esc(m.map(k=>LBL[k]).join(', '))}">${m.length} missing</span>`:''}</td></tr>`}).join('')||`<tr><td colspan="15" class="empty">${RFIS.size?'No RFIs match these filters.':'No RFIs yet. Use Import to load the daily Excel, or + Raise RFI.'}</td></tr>`;
+function rKey(r,k){switch(k){case'id':return r.rfiNo||'';case'date':return rDate(r)||'';case'villa':{const n=+(r.plot??r.plotRaw);return isNaN(n)?String(r.plot??r.plotRaw??''):n}
+ case'act':return[actOf(r)?.name||r.category,SUB[r.subId]?.name,r.stage].filter(Boolean).join(' · ');case'pp':return r.prePost||'';case'ins':return r.activity||'';case'con':return r.contractor||'';case'by':return r.raisedBy||'';
+ case'major':return cnt(r,'Major');case'minor':return cnt(r,'Minor');case'nc':return(r.checklist||[]).filter(c=>resNC(c.res)).length;case'status':return(isClosed(r.status)?'1':'0')+(r.status||'Open');case'days':return ttk(r)?.n??''}}
+function renderReg(){const rows=SORT.r==='date:d'?filtered():sortBy(filtered(),'r',rKey);sortHead('#v-register table','r');$('#rBody').innerHTML=rows.slice(0,rLim).map(r=>{const t=ttk(r),m=missing(r);return`<tr data-edit="${esc(r._id)}"${rSel?.has(r._id)?' class="on"':''}><td class="selc"><input type="checkbox" tabindex="-1" aria-label="Select ${esc(r.rfiNo||'RFI')}"${rSel?.has(r._id)?' checked':''}></td><td class="nw"><b>${esc(r.rfiNo||'—')}</b></td><td class="nw">${fmtD(rDate(r))}</td><td class="n">${esc(r.plot??r.plotRaw??'')}</td><td>${esc([actOf(r)?.name||r.category,SUB[r.subId]?.name,r.stage].filter(Boolean).join(' · '))}</td><td>${esc(r.prePost||'')}</td><td>${esc(r.activity||'')}</td><td>${esc(r.contractor||'')}</td><td>${esc(r.raisedBy||'')}</td><td class="n">${cnt(r,'Major')||''}</td><td class="n">${cnt(r,'Minor')||''}</td><td class="n">${(r.checklist||[]).filter(c=>resNC(c.res)).length||''}</td><td><span class="tag ${isClosed(r.status)?'c':'o'}">${esc(r.status||'Open')}</span></td><td class="n">${t?t.n+(t.open?' open':''):''}</td><td>${r.forced?.on?`<span class="tag f">Forced${r.forced.by?' · '+esc(r.forced.by):''}</span> `:''}${m.length?`<span class="tag o" title="${esc(m.map(k=>LBL[k]).join(', '))}">${m.length} missing</span>`:''}</td></tr>`}).join('')||`<tr><td colspan="15" class="empty">${RFIS.size?'No RFIs match these filters.':'No RFIs yet. Use Import to load the daily Excel, or + Raise RFI.'}</td></tr>`;
  $('#rCards').innerHTML=rows.slice(0,rLim).map(rfiCard).join('')||`<p class="empty2">${RFIS.size?'No RFIs match these filters.':'No RFIs yet. Use Import to load the daily Excel, or + Raise RFI.'}</p>`;
  const fx=futureDM().length,rn=$('#rNote');rn.hidden=!fx;if(fx)rn.innerHTML=`<span><b>${fx} RFI${fx==1?' has a date':'s have dates'} in the future.</b> The Excel probably stored day and month the other way round (12/10 read as 10 Dec).</span><button class="btn sm pri" id="fixDM">Fix dates</button>`;
  $('#rMore').hidden=rows.length<=rLim;selUI(rows)}
@@ -1594,7 +1693,7 @@ function rfiCard(r){const t=ttk(r),m=missing(r),st=V[r.plot]?.state||'none',a=[a
  ${M||mi||nc||r.forced?.on||m.length?`<span class="rch">${M?`<span class="sev Major">${M} major</span>`:''}${mi?`<span class="sev Minor">${mi} minor</span>`:''}${nc?`<span class="sev NC">${nc} NC</span>`:''}${r.forced?.on?`<span class="tag f">Forced</span>`:''}${m.length?`<span class="tag o" title="${esc(m.map(k=>LBL[k]).join(', '))}">${m.length} missing</span>`:''}</span>`:''}</span></button>`}
 $('#rCards').onclick=e=>{const b=e.target.closest('[data-edit]');if(!b)return;if(rSel)selToggle(b.dataset.edit,e);else openRFI(b.dataset.edit)};
 $('#rNote').onclick=async e=>{if(!e.target.closest('#fixDM'))return;e.target.disabled=true;e.target.textContent='Fixing…';await repairDates();renderReg()};
-['q','fSt','fCat','fCon','fMiss','fForce'].forEach(id=>$('#'+id).addEventListener('input',()=>{rLim=150;renderReg()}));
+['q','fSt','fCat','fCon','fMiss','fForce','fBy','fVil'].forEach(id=>$('#'+id).addEventListener('input',()=>{rLim=150;renderReg()}));wireSort('#v-register table','r','#rSort',()=>{rLim=150;renderReg()});
 $('#rMore').onclick=()=>{rLim+=150;renderReg()};
 $('#rBody').onclick=e=>{const tr=e.target.closest('tr[data-edit]');if(!tr)return;if(rSel)selToggle(tr.dataset.edit,e);else openRFI(tr.dataset.edit)};
 /* bulk select + delete for RFIs */
@@ -1624,11 +1723,21 @@ function snack(msg,act,fn){const el=$('#snack');el.innerHTML=`<span>${esc(msg)}<
  if(act)el.querySelector('button').onclick=()=>{el.hidden=true;clearTimeout(snack.h);fn()};snack.h=setTimeout(()=>{el.hidden=true;rUndo=null},15000)}
 
 /* ---------- DPR list ---------- */
-function renderDpr(){const q=$('#dq').value.trim().toLowerCase();const rows=[...DPRS.values()].filter(d=>!q||[d.plots?.join(' '),d.activity,d.engineer,d.category,d.stage,d.remarks].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- $('#dBody').innerHTML=rows.slice(0,300).map(d=>{const pend=(d.plots||[]).some(p=>V[p]?.pend.includes(d));return`<tr data-dpr="${esc(d._id)}"><td class="nw">${fmtD(d.date)}</td><td>${esc(rangeStr(d.plots||[]))}</td><td>${esc([d.category,d.stage].filter(Boolean).join(' · '))}</td><td>${esc(d.activity||'')}</td><td>${esc(d.engineer||'')}</td><td class="n">${d.progress!==''&&d.progress!=null?esc(d.progress)+'%':''}</td><td>${d.reviewed?'<span class="tag c">Reviewed</span>':pend?'<span class="tag f">Awaiting QC</span>':'<span class="tag">RFI raised</span>'}</td><td class="n">${d.photos?.length||''}</td></tr>`}).join('')||`<tr><td colspan="8" class="empty">No DPR updates yet. Use + DPR update.</td></tr>`;
- $('#dCards').innerHTML=rows.slice(0,300).map(d=>{const pend=(d.plots||[]).some(p=>V[p]?.pend.includes(d));const pr=d.progress!==''&&d.progress!=null?Math.max(0,Math.min(100,+d.progress||0)):null;
-  return`<button class="rc glass" data-dpr="${esc(d._id)}"><span class="rv s-${pend?'yellow':'none'}"><small>${(d.plots||[]).length>1?'Villas':'Villa'}</small><b>${esc(rangeStr(d.plots||[])||'–')}</b></span><span class="rm"><span class="rt"><b class="rid">${fmtD(d.date)}</b><span class="rdt">${esc(d.engineer||'')}</span>${d.reviewed?'<span class="tag c">Reviewed</span>':pend?'<span class="tag f">Awaiting QC</span>':'<span class="tag">RFI raised</span>'}</span><span class="ra">${esc([d.category,d.stage].filter(Boolean).join(' · ')||'Category not set')}</span>${d.activity?`<span class="rs">${esc(d.activity)}</span>`:''}${pr!=null||d.photos?.length?`<span class="rf">${pr!=null?`<span class="rp"><i style="width:${pr}%"></i></span><span>${pr}%</span>`:''}${d.photos?.length?`<span>${d.photos.length} photo${d.photos.length==1?'':'s'}</span>`:''}</span>`:''}</span></button>`}).join('')||'<p class="empty2">No DPR updates yet. Use + DPR update.</p>'}
-$('#dq').oninput=renderDpr;$('#dCards').onclick=e=>{const b=e.target.closest('[data-dpr]');if(b)openDPR(b.dataset.dpr)};$('#dBody').onclick=e=>{const tr=e.target.closest('tr[data-dpr]');if(tr)openDPR(tr.dataset.dpr)};
+const dQc=d=>d.reviewed?'rev':(d.plots||[]).some(p=>V[p]?.pend.includes(d))?'pend':'rfi';
+function dKey(d,k){switch(k){case'date':return d.date||'';case'villa':return firstPlot(d);case'cat':return[d.category,d.stage].filter(Boolean).join(' · ');case'act':return d.activity||'';case'eng':return d.engineer||'';case'prog':return d.progress===''||d.progress==null?'':+d.progress;case'qc':return{pend:0,rfi:1,rev:2}[dQc(d)]}}
+function renderDpr(){const q=$('#dq').value.trim().toLowerCase(),vl=+$('#dVil').value||0,ca=$('#dCat').value,en=$('#dEng').value,qc=$('#dQc').value;
+ let rows=[...DPRS.values()].filter(d=>(!q||[d.plots?.join(' '),d.activity,d.engineer,d.category,d.stage,d.remarks].join(' ').toLowerCase().includes(q))&&(!vl||(d.plots||[]).map(Number).includes(vl))&&(!ca||d.category===ca)&&(!en||d.engineer===en)&&(!qc||dQc(d)===qc)&&dateOk('d',d.date));
+ rows=sortBy(rows,'d',dKey);if(SORT.d.startsWith('date')){const m=SORT.d.endsWith('d')?-1:1;rows.sort((a,b)=>m*cmpS(a.date,b.date)||(b.updatedAt||'').localeCompare(a.updatedAt||''))}
+ sortHead('#v-dpr table','d');$('#dCount').textContent=rows.length===DPRS.size?`${rows.length} entries`:`${rows.length} of ${DPRS.size} entries`;
+ const qcTag=d=>({rev:'<span class="tag c">Reviewed</span>',pend:'<span class="tag f">Awaiting QC</span>',rfi:'<span class="tag">RFI raised</span>'})[dQc(d)];
+ const repB=d=>canWrite?`<button class="rep" type="button" data-rep="${esc(d._id)}" title="Log the same activity for today">↻ Today</button>`:'';
+ $('#dBody').innerHTML=rows.slice(0,300).map(d=>`<tr data-dpr="${esc(d._id)}"><td class="nw">${fmtD(d.date)}</td><td>${esc(rangeStr(d.plots||[]))}</td><td>${esc([d.category,d.stage].filter(Boolean).join(' · '))}</td><td>${esc(d.activity||'')}</td><td>${esc(d.engineer||'')}</td><td class="n">${d.progress!==''&&d.progress!=null?esc(d.progress)+'%':''}</td><td>${qcTag(d)}</td><td class="n">${d.photos?.length||''}</td><td class="nw">${repB(d)}</td></tr>`).join('')||`<tr><td colspan="9" class="empty">${DPRS.size?'No DPR entries match these filters.':'No DPR updates yet. Use + DPR update.'}</td></tr>`;
+ $('#dCards').innerHTML=rows.slice(0,300).map(d=>{const pend=dQc(d)==='pend';const pr=d.progress!==''&&d.progress!=null?Math.max(0,Math.min(100,+d.progress||0)):null;
+  return`<div class="rc glass" role="button" tabindex="0" data-dpr="${esc(d._id)}"><span class="rv s-${pend?'yellow':'none'}"><small>${(d.plots||[]).length>1?'Villas':'Villa'}</small><b>${esc(rangeStr(d.plots||[])||'–')}</b></span><span class="rm"><span class="rt"><b class="rid">${fmtD(d.date)}</b><span class="rdt">${esc(d.engineer||'')}</span>${qcTag(d)}</span><span class="ra">${esc([d.category,d.stage].filter(Boolean).join(' · ')||'Category not set')}</span>${d.activity?`<span class="rs">${esc(d.activity)}</span>`:''}<span class="rf">${pr!=null?`<span class="rp"><i style="width:${pr}%"></i></span><span>${pr}%</span>`:''}${d.photos?.length?`<span>${d.photos.length} photo${d.photos.length==1?'':'s'}</span>`:''}${repB(d)}</span></span></div>`}).join('')||`<p class="empty2">${DPRS.size?'No DPR entries match these filters.':'No DPR updates yet. Use + DPR update.'}</p>`}
+['dVil','dCat','dEng','dQc'].forEach(i=>$('#'+i).addEventListener('input',renderDpr));wireSort('#v-dpr table','d','#dSort',renderDpr);
+$('#dq').oninput=renderDpr;$('#dCards').onclick=e=>{const r=e.target.closest('[data-rep]');if(r){repeatDPR(r.dataset.rep);return}const b=e.target.closest('[data-dpr]');if(b)openDPR(b.dataset.dpr)};$('#dCards').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.dpr)openDPR(e.target.dataset.dpr)};
+$('#dBody').onclick=e=>{const r=e.target.closest('[data-rep]');if(r){repeatDPR(r.dataset.rep);return}const tr=e.target.closest('tr[data-dpr]');if(tr)openDPR(tr.dataset.dpr)};
+$('#dRep').onclick=()=>openRepeat();
 function rangeStr(a){a=[...a].sort((x,y)=>x-y);const o=[];for(let i=0;i<a.length;){let j=i;while(a[j+1]===a[j]+1)j++;o.push(j>i?a[i]+'–'+a[j]:''+a[i]);i=j+1}return o.join(', ')}
 function parsePlots(s){const o=new Set();for(const part of String(s).split(/[,;\s]+/)){const m=part.match(/^(\d+)(?:[-–](\d+))?$/);if(!m)continue;const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b)&&i-Math.min(a,b)<100;i++)if(i>=1&&i<=N)o.add(i)}return[...o]}
 
@@ -2307,7 +2416,41 @@ $('#pins').addEventListener('pointerout',e=>{const b=e.target.closest('.pin');if
 let DE=null;const DF=$('#dprF');
 function openDPR(id,plots){if(!canWrite&&!id)return;const d=id?DPRS.get(id):null;DE=d?structuredClone(strip(d)):{date:today(),plots:plots?parsePlots(plots):[],category:'',stage:'',engineer:'',progress:'',activity:'',remarks:'',photos:[]};DE._id=id||null;DE.photos??=[];
  for(const el of DF.elements){if(!el.name)continue;el.value=el.name==='plots'?rangeStr(DE.plots||[]):(DE[el.name]??'')}
- $('#dprDel').hidden=!id||!canWrite;$('#dprSave').hidden=!canWrite;renderDph();$('#dprM').classList.add('on');$('#scrim').classList.add('on')}
+ $('#dprDel').hidden=!id||!canWrite;$('#dprSave').hidden=!canWrite;renderDph();renderPrev();$('#dprM').classList.add('on');$('#scrim').classList.add('on')}
+const DCOPY=['category','stage','engineer','activity','progress'];
+function repeatDPR(id){const d=DPRS.get(id);if(!d||!canWrite)return;openDPR(null,rangeStr(d.plots||[]));for(const k of DCOPY)DF.elements[k].value=d[k]??'';DE._from=id;renderPrev();toast('Same activity copied for today. Update progress if it moved, then Save.');DF.elements.progress.focus()}
+/* previous entries for the villas typed in, so the engineer can repeat yesterday's activity in one tap */
+function renderPrev(){const box=$('#dprPrev');if(!DE||DE._id||!canWrite){box.hidden=true;return}const pl=parsePlots(DF.elements.plots.value);if(!pl.length){box.hidden=true;return}
+ const set=new Set(pl.map(Number)),dt=DF.elements.date.value||today();const seen=new Set();
+ const L=[...DPRS.values()].filter(d=>d.date<=dt&&(d.plots||[]).some(p=>set.has(+p))).sort((a,b)=>cmpS(b.date,a.date)||(b.updatedAt||'').localeCompare(a.updatedAt||'')).filter(d=>{const k=[d.category,d.stage,d.activity].join('|').toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,4);
+ if(!L.length){box.hidden=true;return}
+ box.hidden=false;box.innerHTML=`<h4>Last logged for villa${pl.length>1?'s':''} ${esc(rangeStr(pl))}</h4>`+L.map(d=>`<div class="pi"><div><b>${esc([d.category,d.stage].filter(Boolean).join(' · ')||'—')}</b>${d.progress!==''&&d.progress!=null?' · '+esc(d.progress)+'%':''}<br>${esc(d.activity||'')}<br><small>${fmtD(d.date)}${d.engineer?' · '+esc(d.engineer):''}</small></div><button class="btn sm" type="button" data-use="${esc(d._id)}">Same as this</button></div>`).join('')}
+DF.elements.plots.addEventListener('input',()=>{clearTimeout(renderPrev.t);renderPrev.t=setTimeout(renderPrev,250)});DF.elements.date.addEventListener('change',renderPrev);
+$('#dprPrev').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;const d=DPRS.get(b.dataset.use);if(!d)return;for(const k of DCOPY)DF.elements[k].value=d[k]??'';toast('Filled from '+fmtD(d.date)+'. Update progress if needed, then Save.');DF.elements.progress.focus();DF.elements.progress.select?.()});
+/* repeat a whole previous day for one engineer */
+let REP=null;
+function openRepeat(){if(!canWrite)return;const all=[...DPRS.values()];if(!all.length){toast('No DPR entries yet to repeat.');return}
+ const engs=[...new Set(all.map(d=>(d.engineer||'').trim()).filter(Boolean))].sort(cmpS);let last='';try{last=localStorage.getItem('akq-dpr-eng')||''}catch{}
+ const ef=$('#dEng').value||(engs.includes(last)?last:'')||(all.sort((a,b)=>cmpS(b.date,a.date))[0]?.engineer||'');
+ $('#repEng').innerHTML='<option value="">All engineers</option>'+engs.map(e=>`<option${e===ef?' selected':''}>${esc(e)}</option>`).join('');$('#repTo').value=today();fillRepFrom();$('#repM').classList.add('on');$('#scrim').classList.add('on')}
+function fillRepFrom(){const e=$('#repEng').value,to=$('#repTo').value||today();const ds=[...new Set([...DPRS.values()].filter(d=>(!e||d.engineer===e)&&d.date&&d.date<to).map(d=>d.date))].sort().reverse().slice(0,14);
+ $('#repFrom').innerHTML=ds.map(d=>`<option value="${d}">${fmtD(d)}${d===addDays(to,-1)?' (yesterday)':''}</option>`).join('')||'<option value="">No earlier entries</option>';renderRep()}
+function renderRep(){const e=$('#repEng').value,f=$('#repFrom').value,to=$('#repTo').value||today();
+ const done=new Set([...DPRS.values()].filter(d=>d.date===to).map(d=>[rangeStr(d.plots||[]),d.category,d.stage,d.activity].join('|').toLowerCase()));
+ REP=[...DPRS.values()].filter(d=>d.date===f&&(!e||d.engineer===e)).sort((a,b)=>firstPlot(a)-firstPlot(b)).map(d=>({d,on:!done.has([rangeStr(d.plots||[]),d.category,d.stage,d.activity].join('|').toLowerCase()),dup:done.has([rangeStr(d.plots||[]),d.category,d.stage,d.activity].join('|').toLowerCase()),prog:d.progress??''}));
+ $('#repList').innerHTML=REP.map((x,i)=>`<label class="ri${x.on?'':' off'}"><input type="checkbox" data-ri="${i}"${x.on?' checked':''}><div><b>Villa ${esc(rangeStr(x.d.plots||[]))}</b> · ${esc([x.d.category,x.d.stage].filter(Boolean).join(' · '))}<br>${esc(x.d.activity||'')}${x.d.engineer&&!e?` · <small>${esc(x.d.engineer)}</small>`:''}${x.dup?'<br><small>Already logged for this date</small>':''}</div><input type="number" min="0" max="100" inputmode="numeric" placeholder="%" data-rp="${i}" value="${esc(x.prog)}" title="Progress %"></label>`).join('')||'<p class="note">Nothing logged on that day.</p>';
+ const n=REP.filter(x=>x.on).length;$('#repSave').textContent=n?`Log ${n} for ${to===today()?'today':fmtD(to)}`:'Log for today';$('#repSave').disabled=!n;$('#repAll').checked=REP.length&&REP.every(x=>x.on)}
+$('#repEng').onchange=fillRepFrom;$('#repTo').onchange=fillRepFrom;$('#repFrom').onchange=renderRep;
+$('#repAll').onchange=e=>{REP?.forEach(x=>x.on=e.target.checked);const v=$('#repList').scrollTop;renderRep();$('#repList').scrollTop=v};
+$('#repList').addEventListener('change',e=>{const i=e.target.dataset.ri;if(i!=null){REP[i].on=e.target.checked;e.target.closest('.ri').classList.toggle('off',!e.target.checked);const n=REP.filter(x=>x.on).length;const to=$('#repTo').value||today();$('#repSave').textContent=n?`Log ${n} for ${to===today()?'today':fmtD(to)}`:'Log for today';$('#repSave').disabled=!n;$('#repAll').checked=REP.every(x=>x.on)}
+ const j=e.target.dataset.rp;if(j!=null)REP[j].prog=e.target.value.trim()});
+$('#repList').addEventListener('input',e=>{const j=e.target.dataset.rp;if(j!=null)REP[j].prog=e.target.value.trim()});
+$('#repSave').onclick=async()=>{const to=$('#repTo').value||today();const L=REP.filter(x=>x.on);if(!L.length)return;const b=$('#repSave');b.disabled=true;let ok=0;
+ for(const x of L){const id='d-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const now=new Date().toISOString();
+  const data={date:to,plots:[...(x.d.plots||[])],category:x.d.category||'',stage:x.d.stage||'',engineer:x.d.engineer||'',progress:x.prog,activity:x.d.activity||'',remarks:'',photos:[],reviewed:false,createdAt:now,updatedAt:now,repeatOf:x.d._id};
+  try{await write('dpr',id,data);ok++}catch(err){toast('Could not save: '+(err?.message||err?.code));break}}
+ try{if($('#repEng').value)localStorage.setItem('akq-dpr-eng',$('#repEng').value)}catch{}
+ b.disabled=false;if(ok){closeAll();toast(`${ok} DPR entr${ok==1?'y':'ies'} logged for ${to===today()?'today':fmtD(to)}.`)}};
 function renderDph(){$('#dph').innerHTML=DE.photos.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmd="${j}" aria-label="Remove photo">×</button></span>`).join('')+(assets&&canWrite?`<label class="addph">+ Site photos<input type="file" accept="image/*" multiple hidden id="dIn"></label>`:'')}
 $('#dph').addEventListener('click',e=>{if(e.target.dataset.rmd){DE.photos.splice(+e.target.dataset.rmd,1);renderDph()}});
 $('#dph').addEventListener('change',async e=>{if(e.target.id==='dIn'){await uploadInto(e.target.files,DE.photos);renderDph()}});
@@ -2316,7 +2459,7 @@ $('#dprSave').onclick=async()=>{if(busy){toast('Wait for the photo upload to fin
  if(!DE.plots.length){toast('Enter at least one villa number (1–489).');DF.elements.plots.focus();return}
  const id=DE._id||'d-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const prev=DPRS.get(id);
  const data={...strip(DE),reviewed:prev?.reviewed||false,createdAt:prev?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
- const b=$('#dprSave');b.disabled=true;try{await write('dpr',id,data);closeAll();toast('DPR saved for '+rangeStr(data.plots)+'.')}catch(e){toast('Could not save: '+(e?.message||e?.code))}b.disabled=false};
+ try{if(data.engineer)localStorage.setItem('akq-dpr-eng',data.engineer)}catch{}const b=$('#dprSave');b.disabled=true;try{await write('dpr',id,data);closeAll();toast('DPR saved for '+rangeStr(data.plots)+'.')}catch(e){toast('Could not save: '+(e?.message||e?.code))}b.disabled=false};
 $('#dprDel').onclick=async e=>{const b=e.currentTarget;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';b.classList.add('red');setTimeout(()=>{b.dataset.arm='';b.textContent='Delete';b.classList.remove('red')},3500);return}
  try{await db.collection('dpr').doc(DE._id).delete();closeAll();toast('DPR deleted.')}catch(err){toast('Could not delete: '+(err?.message||err?.code))}};
 
@@ -2404,7 +2547,7 @@ $('#mLayers').onclick=()=>{const p=$('#lpop');if(p.hidden){p.hidden=false;p.anim
 $('#mFit').onclick=()=>mode==='3d'?S3?.home():fit();
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#lpop,#mLayers'))$('#lpop').hidden=true;if(!e.target.closest('#fabm,#fab'))closeFab()});
 // modal sheets: slide up on open, follow the finger down, dismiss on a flick or past 35 %
-const SHEETS=['#drawer','#dprM','#impM','#insp'].map(s=>$(s));
+const SHEETS=['#drawer','#dprM','#repM','#impM','#insp'].map(s=>$(s));
 const setY=el=>x=>el.style.transform=`translate3d(0,${x.toFixed(2)}px,0)`;
 new MutationObserver(ms=>{for(const m of ms){const el=m.target;const on=el.classList.contains('on');if(on&&!el._wasOn&&isM()){el._st={x:el.offsetHeight||innerHeight,raf:0,v:0};setY(el)(el._st.x);springTo(el._st,0,{response:.36,apply:setY(el)})}if(!on)el.style.transform='';el._wasOn=on}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 function exitSheets(list,cb){if(!isM()||!list.length||RM.matches){cb();return}let n=list.length;for(const el of list){el._st??={x:0,raf:0,v:0};springTo(el._st,el.offsetHeight+40,{v:Math.max(0,el._st.v||0),response:.28,apply:setY(el),done:()=>{if(--n===0)cb()}})}}
@@ -2676,5 +2819,6 @@ compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requ
  const sub=(col,map,k)=>db.collection(col).onSnapshot(s=>{map.clear();s.docs.forEach(d=>map.set(d.id,{...d.data(),_id:d.id}));syncData();if(!s.metadata.fromCache){got[k]=1;ok()}refresh()},e=>{clearTimeout(tmr);banner('Live updates stopped ('+(e?.code||'error')+'). Reload the page to reconnect.')});
  sub('rfis',REAL.r,'r');sub('dpr',REAL.d,'d');sub('defects',REAL.f,'f');sub('progress',REAL.pg,'pg');sub('progmap',REAL.pm,'pm');sub('rules',REAL.rl,'rl')})();
 }
+
 </script>
 </body></html>
