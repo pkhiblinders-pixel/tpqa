@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-13.1">
+<meta name="akq-build" content="2026-12-14.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -965,6 +965,9 @@ th[data-sk].sa::after{content:' ▲';font-size:.8em;color:var(--acc,#e08a3c)}th[
 .acdet{font-size:13px;line-height:1.5}.acdet summary{cursor:pointer;font-weight:600}.acdet ol{padding-left:18px;margin:8px 0 0}
 #spAcc{margin-bottom:6px}
 .viewer #fab,.viewer #bRfi,.viewer #bDpr,.viewer #bDef,.viewer #dRep,.viewer .rep,.viewer [data-rep]{display:none!important}
+.gor{display:flex;align-items:center;gap:10px;margin:14px 0 10px;opacity:.65;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.gor::before,.gor::after{content:'';flex:1;height:1px;background:currentColor;opacity:.35}
+.gem label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}.gem>div{display:flex;gap:8px}.gem input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid rgba(128,100,80,.4);background:rgba(128,100,80,.1);color:inherit;padding:0 12px;font:inherit;font-size:15px}
+.gem input::placeholder{color:currentColor;opacity:.45}.gem .btn{height:44px;flex:none}.gem .gnote{margin-top:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -2623,7 +2626,7 @@ async function spInit(cfg){
  const app=new msal.PublicClientApplication({auth:{clientId:cfg.clientId,authority:'https://login.microsoftonline.com/'+(cfg.tenantId||'organizations'),redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
  await app.initialize?.();const red=await app.handleRedirectPromise().catch(e=>{console.warn(e);return null});
  let acct=red?.account||app.getAllAccounts()[0];
- if(!acct){return{signIn:()=>app.loginRedirect({scopes:SCOPES,prompt:'select_account'})}}
+ if(!acct){return{signIn:hint=>app.loginRedirect(hint?{scopes:SCOPES,loginHint:hint,prompt:'login'}:{scopes:SCOPES,prompt:'select_account'})}}
  /* roles: editors = allowedUsers / allowedDomains (or everyone in the tenant if both are empty);
     clients = "viewers" in config.js or added in the app under Client access — they can open everything but change nothing */
  const lc=x=>String(x).toLowerCase().trim(),em=lc(acct.username||''),au=(cfg.allowedUsers||[]).map(lc).filter(Boolean),ad=(cfg.allowedDomains||[]).map(s=>lc(s).replace(/^@/,'')).filter(Boolean),vw=(cfg.viewers||[]).map(lc).filter(Boolean);
@@ -2731,11 +2734,14 @@ $('#gbg').setAttribute('viewBox',`${SB.x-30} ${SB.y-30} ${SB.w+60} ${SB.h+60}`);
 const MSL='<svg class="msl" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>';
 function gate(state,o={}){document.documentElement.classList.add('locked');const b=$('#gbody');
  b.innerHTML=state==='loading'?`<p class="gs"><i class="spin"></i>${esc(o.msg||'Checking your sign-in…')}</p>`
- :state==='signin'?`<p>Sign in with your Microsoft work account to open the site map, RFIs and DPR log.</p><button class="msbtn" id="gIn">${MSL}<span>Sign in with Microsoft</span></button>`
+ :state==='signin'?`<p>Sign in to open the site map, RFIs and DPR log.</p><button class="msbtn" id="gIn">${MSL}<span>Team — sign in with Microsoft</span></button>
+  <div class="gor"><span>or</span></div>
+  <form class="gem" id="gEm"><label for="gEmI">Client — sign in with your email</label><div><input id="gEmI" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com / you@company.com" required><button class="btn pri" type="submit">Continue</button></div>
+  <p class="gnote">Use the email the AK Quality team invited. You'll get a one-time code by email (or enter your own password if it's a work / Microsoft account). View-only access.</p></form>`
  :state==='denied'?`<p><b>${esc(o.email||'This account')}</b> does not have access to AK Quality.</p><p class="gnote">Ask the owner to add your account, or sign in with a different one.</p><button class="msbtn" id="gOut">${MSL}<span>Use a different account</span></button>`
  :state==='config'?`<p>This copy is not connected to SharePoint yet. Fill in <code>config.js</code> in the GitHub repository and reload.</p><p class="gnote">The steps are in README.md.</p>`
  :`<p class="gerr">${esc(o.msg||'Something went wrong.')}</p><button class="btn" id="gRetry">Try again</button>`;
- $('#gIn')?.addEventListener('click',()=>{gate('loading',{msg:'Opening Microsoft sign-in…'});o.signIn()});$('#gOut')?.addEventListener('click',o.signOut);$('#gRetry')?.addEventListener('click',()=>location.reload());renderInstall()}
+ $('#gIn')?.addEventListener('click',()=>{gate('loading',{msg:'Opening Microsoft sign-in…'});o.signIn()});$('#gEm')?.addEventListener('submit',e=>{e.preventDefault();const em=$('#gEmI').value.trim();if(!em)return;try{localStorage.setItem('akq-hint',em)}catch{}gate('loading',{msg:'Opening sign-in for '+em+'…'});o.signIn(em)});$('#gOut')?.addEventListener('click',o.signOut);$('#gRetry')?.addEventListener('click',()=>location.reload());renderInstall()}
 function unlock(){document.documentElement.classList.remove('locked');requestAnimationFrame(()=>{layoutPhone();introSheet();fit();renderDash()})}
 let dInst=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isStandalone=()=>!!window.AKQNative||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
