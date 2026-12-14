@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-10.2">
+<meta name="akq-build" content="2026-12-13.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -960,6 +960,11 @@ th[data-sk].sa::after{content:' ▲';font-size:.8em;color:var(--acc,#e08a3c)}th[
 #lbx .lc{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.8);font-size:13px;padding:0 60px}
 #lbx .lo{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;color:#fff;font-size:13px;text-decoration:none;background:rgba(255,255,255,.12);padding:0 14px;height:46px;line-height:46px;border-radius:23px}
 .err img,.tph img,.oc4 img,.atp img,.rc img,#insp img,.cl img{cursor:zoom-in}
+.acadd{display:flex;gap:8px}.acadd input{flex:1;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);padding:0 12px;font:inherit}
+.aclist{margin:12px 0;display:flex;flex-direction:column;gap:6px}.acr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.acr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.acr small{opacity:.6}
+.acdet{font-size:13px;line-height:1.5}.acdet summary{cursor:pointer;font-weight:600}.acdet ol{padding-left:18px;margin:8px 0 0}
+#spAcc{margin-bottom:6px}
+.viewer #fab,.viewer #bRfi,.viewer #bDpr,.viewer #bDef,.viewer #dRep,.viewer .rep,.viewer [data-rep]{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -1004,7 +1009,7 @@ th[data-sk].sa::after{content:' ▲';font-size:.8em;color:var(--acc,#e08a3c)}th[
  <button class="nav" id="navImport" aria-label="Import RFI Excel" title="Import RFI Excel"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button>
 </nav>
 <div class="banner glass" id="banner" hidden></div>
-<div class="spm glass lg" id="spm" hidden><b id="spWho">Signed in</b><span class="gnote">Records are stored in SharePoint.</span><a href="#" target="_blank" rel="noopener">Open the SharePoint site</a><div id="spInst"></div><button class="btn sm" id="spOut">Sign out</button></div>
+<div class="spm glass lg" id="spm" hidden><b id="spWho">Signed in</b><span class="gnote">Records are stored in SharePoint.</span><a href="#" target="_blank" rel="noopener">Open the SharePoint site</a><div id="spInst"></div><button class="btn sm" id="spAcc" type="button" hidden>Client access (view only)</button><button class="btn sm" id="spOut">Sign out</button></div>
 <button class="fab" id="fab" aria-label="New RFI, defect, DPR or import"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
  <div class="lpop glass" id="lpop" hidden><h4>Map view</h4><div class="seg2"><button class="lp" data-mode="2d" aria-pressed="true">Flat plan</button><button class="lp" data-mode="3d" aria-pressed="false">3D site</button></div>
   <div class="row2"><span>Alerts</span><button class="lp" data-layer="pins" aria-pressed="true">On</button></div><div class="row2"><span>Villa numbers</span><button class="lp" data-layer="nos" aria-pressed="true">On</button></div><h4>Appearance</h4><div class="seg3t" id="thSeg"><button class="lp" data-th="auto">Auto</button><button class="lp" data-th="light">Light</button><button class="lp" data-th="dark">Dark</button></div></div>
@@ -1173,7 +1178,18 @@ th[data-sk].sa::after{content:' ▲';font-size:.8em;color:var(--acc,#e08a3c)}th[
  <div class="df"><button class="btn" id="pvOpen" type="button">Open villa</button><span class="sp"></span><button class="btn" data-close type="button">Close</button><button class="btn pri" id="pvSave" type="button">Save</button></div></div>
 <datalist id="dlPgSt"></datalist><datalist id="dlInc"></datalist>
 
-<div id="lbx" role="dialog" aria-modal="true" aria-label="Photo"><img alt=""><button class="lx" type="button" aria-label="Close">×</button><button class="lp" type="button" aria-label="Previous photo">‹</button><button class="ln" type="button" aria-label="Next photo">›</button><a class="lo" target="_blank" rel="noopener">Open full size</a><div class="lc"></div></div>
+<div id="lbx" role="dialog" aria-modal="true" aria-label="Photo"><img alt=""><button class="lx" type="button" aria-label="Close">×</button><button class="lp" type="button" aria-label="Previous photo">‹</button><button class="ln" type="button" aria-label="Next photo">›</button><div class="lc"></div></div>
+<div class="modal glass" id="accM" role="dialog" aria-modal="true" aria-labelledby="accT">
+ <div class="dh"><h2 id="accT">Client access</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="db"><p class="note" style="margin:0 0 10px">People added here can sign in and see the map, RFIs, DPRs, defects, progress and reports — but cannot add, edit or delete anything.</p>
+  <div class="acadd"><input type="email" id="accIn" placeholder="client@company.com" autocomplete="off"><button class="btn pri" id="accAdd" type="button">Add</button></div>
+  <div class="aclist" id="accList"></div>
+  <details class="acdet"><summary>How clients sign in</summary><ol>
+   <li>In SharePoint, share the site with the client's email as a <b>Visitor (Read)</b> — this keeps it view-only even outside the app. A client from outside your company receives an invitation email and accepts it once.</li>
+   <li>Send them the app link. They tap <b>Sign in with Microsoft</b> and enter their email, then their own password (work or Microsoft account) or the one-time code Microsoft emails them.</li>
+   <li>They land in the app in view-only mode; their name shows "Client · view only".</li></ol></details></div>
+ <div class="df"><span class="note" id="accNote"></span><span class="sp"></span><button class="btn" data-close type="button">Close</button></div>
+</div>
 <div class="modal glass" id="repM" role="dialog" aria-modal="true" aria-labelledby="repT">
  <div class="dh"><h2 id="repT">Repeat a previous day</h2><button class="x" data-close aria-label="Close">×</button></div>
  <div class="db"><div class="fg">
@@ -1555,7 +1571,7 @@ const elsOf=(actId,v)=>{const a=ACT[actId];if(!a)return[];const s=new Set(a.el);
 function errCard(e){return`<button class="err" ${e.def?`data-def="${esc(e.def._id)}"`:`data-edit="${esc(e.r._id)}"`}><span class="sev ${e.sev}">${e.sev}</span><span>${esc(e.text)}${e.h?' <span class="hold">HOLD</span>':''}</span>${e.rm||e.ref?`<span class="m">${esc([e.rm,e.ref].filter(Boolean).join(' · '))}</span>`:''}${e.photos?.length?`<span class="thumbs">${e.photos.map(id=>`<img src="${blob(id)}" alt="">`).join('')}</span>`:''}</button>`}
 /* ---------- photo viewer: tapping any photo opens it full screen (instead of opening the RFI / defect behind it) ---------- */
 const LB={L:[],i:0,cap:''};
-function lbShow(){const el=$('#lbx'),u=LB.L[LB.i];el.querySelector('img').src=u;el.querySelector('.lo').href=u;el.querySelector('.lo').hidden=!!window.claude;const n=LB.L.length;el.querySelector('.lp').hidden=el.querySelector('.ln').hidden=n<2;el.querySelector('.lc').textContent=(n>1?`${LB.i+1} / ${n}`:'')+(LB.cap?(n>1?' · ':'')+LB.cap:'')}
+function lbShow(){const el=$('#lbx'),u=LB.L[LB.i];el.querySelector('img').src=u;const n=LB.L.length;el.querySelector('.lp').hidden=el.querySelector('.ln').hidden=n<2;el.querySelector('.lc').textContent=(n>1?`${LB.i+1} / ${n}`:'')+(LB.cap?(n>1?' · ':'')+LB.cap:'')}
 function openLB(list,i,cap){LB.L=list;LB.i=i;LB.cap=cap||'';lbShow();$('#lbx').classList.add('on')}
 function closeLB(){$('#lbx').classList.remove('on');$('#lbx img').removeAttribute('src')}
 const lbStep=d=>{if(LB.L.length<2)return;LB.i=(LB.i+d+LB.L.length)%LB.L.length;lbShow()};
@@ -1565,7 +1581,7 @@ document.addEventListener('click',e=>{const img=e.target.closest?.('img');if(!im
  const box=['.tph','.oc4','.thumbs','.err','.atp','.cl','.rc','.isx'].map(q=>img.closest(q)).find(Boolean)||img.parentElement.parentElement||img.parentElement;const L=[...box.querySelectorAll('img')].filter(x=>x.src&&!x.closest('.av'));
  const cap=(img.closest('.err,.atp,.cl,.rc')?.querySelector('.et,.att span:not(.sev),.ct,.ra,span:not(.sev)')?.textContent||'').trim().slice(0,140);
  openLB(L.map(x=>x.src),Math.max(0,L.indexOf(img)),cap)},true);
-$('#lbx').addEventListener('click',e=>{if(e.target.closest('.lp'))lbStep(-1);else if(e.target.closest('.ln'))lbStep(1);else if(e.target.closest('.lo'))return;else if(e.target.closest('.lx')||e.target.id==='lbx')closeLB()});
+$('#lbx').addEventListener('click',e=>{if(e.target.closest('.lp'))lbStep(-1);else if(e.target.closest('.ln'))lbStep(1);else if(e.target.closest('.lx')||e.target.id==='lbx')closeLB()});
 document.addEventListener('keydown',e=>{if(!$('#lbx').classList.contains('on'))return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();closeLB()}else if(e.key==='ArrowLeft')lbStep(-1);else if(e.key==='ArrowRight')lbStep(1)},true);
 {let sx=null;$('#lbx').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('#lbx').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)lbStep(dx<0?1:-1)},{passive:true})}
 function rfiErrBlock(r){const E=errs(r);if(!E.length)return'';const s=SUB[r.subId];E.sort((a,b)=>RANK[a.sev]-RANK[b.sev]);
@@ -2427,6 +2443,15 @@ function renderPrev(){const box=$('#dprPrev');if(!DE||DE._id||!canWrite){box.hid
  box.hidden=false;box.innerHTML=`<h4>Last logged for villa${pl.length>1?'s':''} ${esc(rangeStr(pl))}</h4>`+L.map(d=>`<div class="pi"><div><b>${esc([d.category,d.stage].filter(Boolean).join(' · ')||'—')}</b>${d.progress!==''&&d.progress!=null?' · '+esc(d.progress)+'%':''}<br>${esc(d.activity||'')}<br><small>${fmtD(d.date)}${d.engineer?' · '+esc(d.engineer):''}</small></div><button class="btn sm" type="button" data-use="${esc(d._id)}">Same as this</button></div>`).join('')}
 DF.elements.plots.addEventListener('input',()=>{clearTimeout(renderPrev.t);renderPrev.t=setTimeout(renderPrev,250)});DF.elements.date.addEventListener('change',renderPrev);
 $('#dprPrev').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;const d=DPRS.get(b.dataset.use);if(!d)return;for(const k of DCOPY)DF.elements[k].value=d[k]??'';toast('Filled from '+fmtD(d.date)+'. Update progress if needed, then Save.');DF.elements.progress.focus();DF.elements.progress.select?.()});
+/* client (view-only) access list — stored in the AKQ Settings list as "access" */
+const CFGV=()=>((window.AKQ_CONFIG||window.CONFIG||{}).viewers||[]).map(x=>String(x).toLowerCase());
+function accList(){return[...((REAL.rl.get('access')?.viewers)||[])]}
+function renderAccess(){const L=accList(),C=CFGV();$('#accList').innerHTML=(L.length||C.length)?[...C.filter(e=>!L.includes(e)).map(e=>`<div class="acr"><span>${esc(e)}</span><small>in config.js</small></div>`),...L.map(e=>`<div class="acr"><span>${esc(e)}</span><button class="btn sm" type="button" data-accdel="${esc(e)}">Remove</button></div>`)].join(''):'<p class="note">No clients yet.</p>'}
+function openAccess(){renderAccess();$('#accIn').value='';$('#accNote').textContent='';$('#accM').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#accIn').focus(),50)}
+async function saveAccess(L,msg){try{await write('rules','access',{viewers:L,updatedAt:new Date().toISOString()});renderAccess();toast(msg)}catch(e){toast('Could not save: '+(e?.message||e?.code))}}
+$('#accAdd').onclick=()=>{const e=$('#accIn').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('#accNote').textContent='Enter a valid email address.';return}const L=accList();if(L.includes(e)){$('#accNote').textContent='Already added.';return}L.push(e);$('#accIn').value='';$('#accNote').textContent='';saveAccess(L,e+' can now view the app.')};
+$('#accIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#accAdd').click()}});
+$('#accList').addEventListener('click',e=>{const b=e.target.closest('[data-accdel]');if(!b)return;saveAccess(accList().filter(x=>x!==b.dataset.accdel),b.dataset.accdel+' removed.')});
 /* repeat a whole previous day for one engineer */
 let REP=null;
 function openRepeat(){if(!canWrite)return;const all=[...DPRS.values()];if(!all.length){toast('No DPR entries yet to repeat.');return}
@@ -2547,7 +2572,7 @@ $('#mLayers').onclick=()=>{const p=$('#lpop');if(p.hidden){p.hidden=false;p.anim
 $('#mFit').onclick=()=>mode==='3d'?S3?.home():fit();
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#lpop,#mLayers'))$('#lpop').hidden=true;if(!e.target.closest('#fabm,#fab'))closeFab()});
 // modal sheets: slide up on open, follow the finger down, dismiss on a flick or past 35 %
-const SHEETS=['#drawer','#dprM','#repM','#impM','#insp'].map(s=>$(s));
+const SHEETS=['#drawer','#dprM','#accM','#repM','#impM','#insp'].map(s=>$(s));
 const setY=el=>x=>el.style.transform=`translate3d(0,${x.toFixed(2)}px,0)`;
 new MutationObserver(ms=>{for(const m of ms){const el=m.target;const on=el.classList.contains('on');if(on&&!el._wasOn&&isM()){el._st={x:el.offsetHeight||innerHeight,raf:0,v:0};setY(el)(el._st.x);springTo(el._st,0,{response:.36,apply:setY(el)})}if(!on)el.style.transform='';el._wasOn=on}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 function exitSheets(list,cb){if(!isM()||!list.length||RM.matches){cb();return}let n=list.length;for(const el of list){el._st??={x:0,raf:0,v:0};springTo(el._st,el.offsetHeight+40,{v:Math.max(0,el._st.v||0),response:.28,apply:setY(el),done:()=>{if(--n===0)cb()}})}}
@@ -2599,9 +2624,14 @@ async function spInit(cfg){
  await app.initialize?.();const red=await app.handleRedirectPromise().catch(e=>{console.warn(e);return null});
  let acct=red?.account||app.getAllAccounts()[0];
  if(!acct){return{signIn:()=>app.loginRedirect({scopes:SCOPES,prompt:'select_account'})}}
- {const em=String(acct.username||'').toLowerCase(),au=(cfg.allowedUsers||[]).map(s=>String(s).toLowerCase().trim()).filter(Boolean),ad=(cfg.allowedDomains||[]).map(s=>String(s).toLowerCase().replace(/^@/,'').trim()).filter(Boolean);
-  const wrongTenant=cfg.tenantId&&acct.tenantId&&acct.tenantId!==cfg.tenantId;
-  if(wrongTenant||((au.length||ad.length)&&!au.includes(em)&&!ad.includes(em.split('@')[1])))return{denied:true,email:em,signOut:()=>app.logoutRedirect({account:acct})}}
+ /* roles: editors = allowedUsers / allowedDomains (or everyone in the tenant if both are empty);
+    clients = "viewers" in config.js or added in the app under Client access — they can open everything but change nothing */
+ const lc=x=>String(x).toLowerCase().trim(),em=lc(acct.username||''),au=(cfg.allowedUsers||[]).map(lc).filter(Boolean),ad=(cfg.allowedDomains||[]).map(s=>lc(s).replace(/^@/,'')).filter(Boolean),vw=(cfg.viewers||[]).map(lc).filter(Boolean);
+ let role='editor',viewerCheck=false;
+ {const wrongTenant=cfg.tenantId&&acct.tenantId&&acct.tenantId!==cfg.tenantId&&!vw.includes(em);
+  if(wrongTenant)return{denied:true,email:em,signOut:()=>app.logoutRedirect({account:acct})};
+  const isEd=au.includes(em)||(!au.length&&!ad.length)||ad.includes(em.split('@')[1]);
+  if(vw.includes(em)&&!au.includes(em))role='viewer';else if(!isEd){role='viewer';viewerCheck=true}}
  app.setActiveAccount(acct);
  const token=async()=>{try{return(await app.acquireTokenSilent({scopes:SCOPES,account:acct})).accessToken}catch(e){if(netErr(e)){const x=new Error('offline');x.offline=true;throw x}
   if(navigator.onLine&&(e instanceof msal.InteractionRequiredAuthError||/interaction_required|login_required|consent_required|no_tokens_found|token_refresh_required/i.test(e.errorCode||''))){await app.acquireTokenRedirect({scopes:SCOPES,account:acct})}throw e}};
@@ -2675,7 +2705,10 @@ async function spInit(cfg){
  const put=async(path,blob,type)=>gx(`${S}/drive/root:/${enc(base+'/'+path)}:/content?@microsoft.graph.conflictBehavior=rename`,{method:'PUT',body:blob,headers:{'Content-Type':type||blob.type||'application/octet-stream'}});
  const assets={async upload(blob){if(navigator.onLine&&!SYNC.off){try{const m=today().slice(0,7);const it=await put(`Photos/${m}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}.jpg`,blob,'image/jpeg');const id='sp:'+it.id;SPURL.set(id,URL.createObjectURL(blob));keepPhoto(id,blob);return{id,url:SPURL.get(id)}}catch(e){if(!netErr(e))throw e;SYNC.off=true;syncUI()}}
   const id='local:'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await IDB.put('photos',blob,id);SPURL.set(id,URL.createObjectURL(blob));return{id,url:SPURL.get(id)}}};
- const user={can:async()=>true,id:async()=>me.id||acct.localAccountId,me:async()=>({name:me.displayName||acct.name||''})};
+ {let acc=null;try{if(navigator.onLine&&!SYNC.off)await load('rules')}catch(e){}acc=DATA.rules?.get('access');const av=(acc?.viewers||[]).map(lc);
+  if(av.includes(em)&&!au.includes(em))role='viewer';
+  if(viewerCheck&&!av.includes(em))return{denied:true,email:em,signOut:()=>app.logoutRedirect({account:acct})}}
+ const user={can:async()=>role!=='viewer',role:()=>role,email:em,id:async()=>me.id||acct.localAccountId,me:async()=>({name:me.displayName||acct.name||''})};
  const dls={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data]);await saveBlob(filename,b);
   if(/\.xlsx$/i.test(filename)&&!/template/i.test(filename)&&navigator.onLine&&!SYNC.off)put('Exports/'+filename,b,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').then(()=>toast('Saved to SharePoint › '+base+' › Exports')).catch(e=>toast('Download saved; SharePoint copy failed: '+e.message));return{status:'saved'}}};
  let rT=0;const reRender=()=>{clearTimeout(rT);rT=setTimeout(()=>{refresh();if(ED){renderPts();renderG();renderCl()}if(DE)renderDph();if(FE&&$('#defM').classList.contains('on'))renderDefPh()},150)};
@@ -2692,7 +2725,7 @@ async function spInit(cfg){
  async function photoBlob(id){if(id.startsWith('sp:')){const b=await IDB.get('photos',id).catch(()=>null);if(b)return b}if(id.startsWith('local:')){const b=await IDB.get('photos',id);if(b)return b}try{const u=await itemUrl(id);if(u){const r=await fetch(u);if(r.ok)return r.blob()}}catch(e){}return photoBlobG(id)}
  const photoBlobG=async id=>{const t=await token();const r=await fetch(`${G}${S}/drive/items/${id.slice(3)}/content`,{headers:{Authorization:'Bearer '+t}});if(!r.ok)throw new Error('photo '+r.status);return r.blob()};
  if(!SYNC.off)setTimeout(flush,1500);
- return{db,assets,user,dls,resolve,photoBlob,flush,site,signOut:()=>app.logoutRedirect({account:acct}),webUrl:site.webUrl}}
+ return{db,assets,user,dls,resolve,photoBlob,flush,site,role,email:em,signOut:()=>app.logoutRedirect({account:acct}),webUrl:site.webUrl}}
 /* ---------- sign-in gate (Microsoft only) + install as an app ---------- */
 $('#gbg').setAttribute('viewBox',`${SB.x-30} ${SB.y-30} ${SB.w+60} ${SB.h+60}`);$('#gbg').innerHTML=`<path class="gs1" d="${ring(GEO.site)}"/><path class="gr" fill-rule="evenodd" d="${GEO.roads.map(r=>ring(r.o)+r.h.map(ring).join('')).join('')}"/>`+[120,198,356,7,3,378].map((p,i)=>{const g=GP[p];return g?`<circle class="${i>3?'y':''}" cx="${g[0]+g[2]/2}" cy="${g[1]+g[3]/2}" r="9" style="animation-delay:${i*.35}s"/>`:''}).join('');
 const MSL='<svg class="msl" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>';
@@ -2812,6 +2845,8 @@ compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requ
   SP=r;db=r.db;assets=r.assets;user=r.user;dls=r.dls;banner('');unlock();r.user.me().then(m=>$('#spWho').textContent=m.name||'Signed in');
   $('#who').title='SharePoint · '+(r.webUrl||'');$('#who').style.cursor='pointer';$('#who').onclick=()=>{const m=$('#spm');m.hidden=!m.hidden};
   $('#spm a').href=r.webUrl||'#';$('#spOut').onclick=()=>r.signOut();
+   if(r.role==='viewer'){canWrite=false;document.documentElement.classList.add('viewer');$('#who small').textContent='Client · view only';$('#spm a').hidden=true;$('#spm .gnote').textContent='You have view-only access.';applyWrite()}
+   else{$('#spAcc').hidden=false;$('#spAcc').onclick=()=>{$('#spm').hidden=true;openAccess()}}
  }else [db,assets,user,dls]=await Promise.all(['db','assets','user','downloads'].map(n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):null));
  if(!db){clearTimeout(tmr);banner('Shared records are unavailable in this view. Open the page signed in on claude.ai to see and update RFIs.');canWrite=false;applyWrite();return}
  if(user){const c=await user.can('data.write').catch(()=>null);if(c===false){canWrite=false;applyWrite()}Promise.resolve(user.me?.()).then(me=>{const n=me?.name||'';if(n){$('#whoN').textContent=n;$('#whoAv').textContent=initials(n)}}).catch(()=>{})}
