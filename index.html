@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="akq-build" content="2026-12-17.2">
+<meta name="akq-build" content="2026-12-17.3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AK Quality · Site Map</title>
 <meta name="theme-color" content="#150e0a">
@@ -968,6 +968,16 @@ th[data-sk].sa::after{content:' ▲';font-size:.8em;color:var(--acc,#e08a3c)}th[
 .gor{display:flex;align-items:center;gap:10px;margin:14px 0 10px;opacity:.65;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.gor::before,.gor::after{content:'';flex:1;height:1px;background:currentColor;opacity:.35}
 .gem label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}.gem>div{display:flex;gap:8px}.gem input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid rgba(128,100,80,.4);background:rgba(128,100,80,.1);color:inherit;padding:0 12px;font:inherit;font-size:15px}
 .gem input::placeholder{color:currentColor;opacity:.45}.gem .btn{height:44px;flex:none}.gem .gnote{margin-top:8px}
+.noadmin #rDel{display:none!important}
+.ach{font-size:14px;margin:18px 0 6px}
+#ipops{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.ipop{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:12px;border:1.5px solid var(--c);background:rgba(255,252,247,.96);color:#2a1d14;box-shadow:0 8px 24px rgba(40,20,5,.28);font:inherit;font-size:12px;text-align:left;cursor:pointer;max-width:220px;animation:ipin .25s ease-out}
+.ipop img{width:40px;height:40px;object-fit:cover;border-radius:8px;flex:none;background:#eee}
+.ipop .ipt{display:flex;flex-direction:column;min-width:0;line-height:1.25}.ipop .ipt b{font-size:13px}.ipop .ipt span{color:var(--c);font-weight:600;white-space:nowrap}.ipop .ipt small{color:#7a6656;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ipop .ipst{position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:rgba(255,252,247,.96);border-right:1.5px solid var(--c);border-bottom:1.5px solid var(--c);transform:translateX(-50%) rotate(45deg)}
+.ipop.off{display:none}.ipop:hover{z-index:2;box-shadow:0 10px 30px rgba(40,20,5,.4)}
+@keyframes ipin{from{opacity:0;margin-top:8px}to{opacity:1;margin-top:0}}
+[data-theme=dark] .ipop,[data-theme=dark] .ipop .ipst{background:rgba(32,22,14,.96);color:#f5e9dc}[data-theme=dark] .ipop .ipt small{color:#c9b29c}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -979,6 +989,7 @@ th[data-sk].sa::after{content:' ▲';font-size:.8em;color:var(--acc,#e08a3c)}th[
  <svg id="map" role="img" aria-label="Site layout plan with villa status" preserveAspectRatio="xMidYMid meet"></svg>
  <div id="map3d" aria-label="3D site view"></div>
  <div id="pins"></div>
+ <div id="ipops"></div>
  <div class="chiprow" id="legend"></div>
  <div class="layers" id="layers">
   <button class="lp" data-mode="2d" aria-pressed="true">Flat plan</button>
@@ -1012,7 +1023,7 @@ th[data-sk].sa::after{content:' ▲';font-size:.8em;color:var(--acc,#e08a3c)}th[
  <button class="nav" id="navImport" aria-label="Import RFI Excel" title="Import RFI Excel"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg></button>
 </nav>
 <div class="banner glass" id="banner" hidden></div>
-<div class="spm glass lg" id="spm" hidden><b id="spWho">Signed in</b><span class="gnote">Records are stored in SharePoint.</span><a href="#" target="_blank" rel="noopener">Open the SharePoint site</a><div id="spInst"></div><button class="btn sm" id="spAcc" type="button" hidden>Client access (view only)</button><button class="btn sm" id="spOut">Sign out</button></div>
+<div class="spm glass lg" id="spm" hidden><b id="spWho">Signed in</b><span class="gnote">Records are stored in SharePoint.</span><a href="#" target="_blank" rel="noopener">Open the SharePoint site</a><div id="spInst"></div><button class="btn sm" id="spAcc" type="button" hidden>Access &amp; admins</button><button class="btn sm" id="spOut">Sign out</button></div>
 <button class="fab" id="fab" aria-label="New RFI, defect, DPR or import"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
  <div class="lpop glass" id="lpop" hidden><h4>Map view</h4><div class="seg2"><button class="lp" data-mode="2d" aria-pressed="true">Flat plan</button><button class="lp" data-mode="3d" aria-pressed="false">3D site</button></div>
   <div class="row2"><span>Alerts</span><button class="lp" data-layer="pins" aria-pressed="true">On</button></div><div class="row2"><span>Villa numbers</span><button class="lp" data-layer="nos" aria-pressed="true">On</button></div><h4>Appearance</h4><div class="seg3t" id="thSeg"><button class="lp" data-th="auto">Auto</button><button class="lp" data-th="light">Light</button><button class="lp" data-th="dark">Dark</button></div></div>
@@ -1183,10 +1194,14 @@ th[data-sk].sa::after{content:' ▲';font-size:.8em;color:var(--acc,#e08a3c)}th[
 
 <div id="lbx" role="dialog" aria-modal="true" aria-label="Photo"><img alt=""><button class="lx" type="button" aria-label="Close">×</button><button class="lp" type="button" aria-label="Previous photo">‹</button><button class="ln" type="button" aria-label="Next photo">›</button><div class="lc"></div></div>
 <div class="modal glass" id="accM" role="dialog" aria-modal="true" aria-labelledby="accT">
- <div class="dh"><h2 id="accT">Client access</h2><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="dh"><h2 id="accT">Access &amp; admins</h2><button class="x" data-close aria-label="Close">×</button></div>
  <div class="db"><p class="note" style="margin:0 0 10px">People added here can sign in and see the map, RFIs, DPRs, defects, progress and reports — but cannot add, edit or delete anything.</p>
   <div class="acadd"><input type="email" id="accIn" placeholder="client@company.com" autocomplete="off"><button class="btn pri" id="accAdd" type="button">Add</button></div>
   <div class="aclist" id="accList"></div>
+  <h3 class="ach">Admins (can delete)</h3>
+  <p class="note" style="margin:0 0 10px">Only admins can delete RFIs, defects, DPRs and saved photos or points. Everyone else on the team can add and edit, and remove only what they added before saving. While this list is empty, every team member is an admin.</p>
+  <div class="acadd"><input type="email" id="admIn" placeholder="admin@company.com" autocomplete="off"><button class="btn pri" id="admAdd" type="button">Add</button></div>
+  <div class="aclist" id="admList"></div>
   <details class="acdet"><summary>How clients sign in</summary><ol>
    <li>In SharePoint, share the site with the client's email as a <b>Visitor (Read)</b> — this keeps it view-only even outside the app. A client from outside your company receives an invitation email and accepts it once.</li>
    <li>Send them the app link. They tap <b>Sign in with Microsoft</b> and enter their email, then their own password (work or Microsoft account) or the one-time code Microsoft emails them.</li>
@@ -1362,7 +1377,7 @@ function buildPins(){if(PM()||IM()){$('#pins').innerHTML='';PINS=[];return}const
  const yel=Object.values(V).filter(v=>v.state==='yellow').sort((a,b)=>(b.pend[0]?.date||'').localeCompare(a.pend[0]?.date||'')).slice(0,3);
  PINS=[...red.map(({v,c})=>({p:v.p,cls:'r',html:`${ALERT}Villa ${v.p} <i>· ${c.M?c.M+' major':c.nc?c.nc+' NC':c.m?c.m+' minor':'RFI open'}</i>`})),...yel.map(v=>({p:v.p,cls:'y',html:`Villa ${v.p} <i>· DPR to inspect</i>`}))];
  $('#pins').innerHTML=PINS.map((x,i)=>`<button class="pin ${x.cls}" data-i="${i}" data-go="${x.p}"><span class="pl">${x.html}</span><i class="stem"></i><i class="pt"></i></button>`).join('');placePins()}
-function placePins(){const els=$('#pins').children;if(!els.length)return;const r=svg.getBoundingClientRect();
+function placePins(){placePops();const els=$('#pins').children;if(!els.length)return;const r=svg.getBoundingClientRect();
  for(const el of els){const x=PINS[+el.dataset.i];if(!x)continue;const g=GP[x.p];let sx,sy,vis=layer.pins&&show[V[x.p].state];
   if(mode==='3d'){const q=S3?.project(x.p);if(!q){vis=false}else{sx=q.x;sy=q.y}}else{sx=(g[0]+g[2]/2-vb.x)/vb.w*r.width;sy=(g[1]+g[3]/2-vb.y)/vb.h*r.height}
   el.classList.toggle('off',!vis);if(vis)el.style.transform=`translate(${sx.toFixed(1)}px,${(sy+4).toFixed(1)}px) translate(-50%,-100%)`}}
@@ -1896,16 +1911,22 @@ document.addEventListener('click',e=>{const t=e.target.closest('#rcol [data-team
  const q=$('#q');location.hash='register';if(q){q.value=t.dataset.who;q.dispatchEvent(new Event('input',{bubbles:true}))}});
 /* ---------- RFI editor ---------- */
 let ED=null,busy=0;const F=$('#edF');
+/* only admins delete: RFIs, defects, DPRs, and anything already saved (photos, points, checklist items). Engineers can still remove what they added in this session. */
+let isAdmin=true;const SAVED={ph:new Set(),obj:new WeakSet()};
+function markSaved(o){SAVED.ph=new Set();SAVED.obj=new WeakSet();if(!o)return;const add=L=>(L||[]).forEach(id=>SAVED.ph.add(id));add(o.photos);for(const x of [...(o.points||[]),...(o.checklist||[])]){SAVED.obj.add(x);add(x.photos)}}
+const rmOK=(id,o)=>isAdmin||(o?!SAVED.obj.has(o):!SAVED.ph.has(id));
+const rmBtn=(attr,j,id)=>rmOK(id)?`<button type="button" ${attr}="${j}" aria-label="Remove photo">×</button>`:'';
+function applyAdmin(){document.documentElement.classList.toggle('noadmin',!isAdmin)}
 $('#actSel').innerHTML='<option value="">Choose activity</option>'+QC.groups.map(g=>`<optgroup label="${esc(g)}">${QC.acts.filter(a=>a.g===g).map(a=>`<option value="${a.id}">${a.id} · ${esc(a.name)}</option>`).join('')}</optgroup>`).join('');
 function fillSubSel(){const a=ACT[F.elements.actId.value];$('#subSel').innerHTML='<option value="">'+(a?'Choose sub-stage':'Choose activity first')+'</option>'+(a?a.subs.map(s=>`<option value="${s.id}">${s.id} · ${esc(s.name)}</option>`).join(''):'')}
 function renderSpec(){const s=SUB[F.elements.subId.value];$('#spec').innerHTML=s?`<b>${s.id} · ${esc(s.name)}.</b> ${esc(s.method)}<br><b>Tolerance:</b> ${esc(s.tol)}<br><b>Code:</b> ${esc(s.code)}`:''}
 const blank=(p,act)=>({rfiNo:'',date:today(),plot:p||'',block:'',department:'',actId:act&&ACT[act]?act:'',subId:'',category:'',stage:'',prePost:'',checkType:'',activity:'',contractor:'',raisedBy:'',inspector:'',dprRaised:'',dprRef:'',inspDate:'',reinspection:'',status:'Open',closedDate:'',tat:'',remarks:'',points:[],checklist:[],photos:[],forced:{on:false,by:'',name:'',reason:''}});
-function openRFI(id,plot,act){if(!canWrite&&!id)return;const r=id?RFIS.get(id):null;ED=structuredClone(r?strip(r):blank(plot,act));ED._id=id||null;ED.forced??={on:false};ED.points??=[];ED.checklist??=[];ED.photos??=[];
+function openRFI(id,plot,act){if(!canWrite&&!id)return;const r=id?RFIS.get(id):null;ED=structuredClone(r?strip(r):blank(plot,act));ED._id=id||null;ED.forced??={on:false};ED.points??=[];ED.checklist??=[];ED.photos??=[];markSaved(r?ED:null);
  if(!ACT[ED.actId])ED.actId=actOf(ED)?.id||'';ED.clKey=ED.checklist.length?(ED.clKey||ED.subId+'|'+ED.prePost):'';
  for(const el of F.elements){if(!el.name||el.name==='ttk')continue;if(el.name==='forced')el.checked=!!ED.forced.on;else if(el.name==='subId')continue;else{setVal(el,el.name.startsWith('forced')?ED.forced[{forcedBy:'by',forcedName:'name',forcedReason:'reason'}[el.name]]:ED[el.name]);if(el.name==='actId')fillSubSel()}}
  setVal(F.elements.subId,SUB[ED.subId]?ED.subId:'');
  const ic=$('#impCat');ic.hidden=!(r&&r.category&&(!r.actId||!r.subId));ic.textContent=r?.category?`Imported as “${r.category}”${r.actId?'':' — activity matched automatically, please confirm'}. Pick Pre or Post to load its checklist.`:'';
- $('#edT').textContent=id?rfiLabel(ED.rfiNo||''):'Raise RFI';$('#edPdf').hidden=!id;$('#edPdf').classList.toggle('pri2',isClosed(ED.status));$('#edDel').hidden=!id||!canWrite;$('#edSave').hidden=!canWrite;
+ $('#edT').textContent=id?rfiLabel(ED.rfiNo||''):'Raise RFI';$('#edPdf').hidden=!id;$('#edPdf').classList.toggle('pri2',isClosed(ED.status));$('#edDel').hidden=!id||!canWrite||!isAdmin;$('#edSave').hidden=!canWrite;
  $('#edMeta').textContent=r?`Created ${fmtD((r.createdAt||'').slice(0,10))}${r.updatedAt?' · last saved '+new Date(r.updatedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):''}${r.source==='excel'?' · from Excel':''}`:'';
  syncEd();renderSpec();renderPts();renderCl();renderG();$('#drawer').classList.add('on');$('#scrim').classList.add('on');F.scrollTop=0;setTimeout(()=>F.elements[id?'activity':'rfiNo'].focus(),50)}
 function readF(){for(const el of F.elements){if(!el.name||el.name==='ttk')continue;if(el.name==='forced')ED.forced.on=el.checked;else if(el.name.startsWith('forced'))ED.forced[{forcedBy:'by',forcedName:'name',forcedReason:'reason'}[el.name]]=el.value.trim();else ED[el.name]=el.type==='textarea'?el.value:el.value.trim()}
@@ -1919,7 +1940,7 @@ function maybeLoad(force){const a=F.elements.actId.value,s=F.elements.subId.valu
  else if(ED.clKey!==key)toast('The checklist already has results, so it was kept. Tap “Load checklist” to add the '+ph+' items as well.');renderCl()}
 F.addEventListener('change',e=>{const n=e.target.name;if(n==='status'&&isClosed(e.target.value)&&!F.elements.closedDate.value){F.elements.closedDate.value=today();syncEd()}
  if(n==='actId'){fillSubSel();syncEd();renderSpec();maybeLoad(false)}if(n==='subId'||n==='prePost'){syncEd();renderSpec();maybeLoad(false)}});
-function renderPts(){$('#pts').innerHTML=ED.points.map((p,i)=>`<div class="pt" data-i="${i}"><select data-k="sev" aria-label="Severity"><option${p.sev==='Major'?' selected':''}>Major</option><option${p.sev==='Minor'?' selected':''}>Minor</option></select><input data-k="text" value="${esc(p.text)}" placeholder="Observation / point given" aria-label="Point"><label class="ck"><input type="checkbox" data-k="done"${p.done?' checked':''}> Resolved</label><button type="button" class="x" data-rm aria-label="Remove point">×</button><div class="th">${(p.photos||[]).map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmph="${j}" aria-label="Remove photo">×</button></span>`).join('')}${assets&&canWrite?`<label class="addph">+ Photo<input type="file" accept="image/*" multiple hidden data-addph></label>`:''}</div></div>`).join('')||'<p class="empty">No points yet.</p>'}
+function renderPts(){$('#pts').innerHTML=ED.points.map((p,i)=>`<div class="pt" data-i="${i}"><select data-k="sev" aria-label="Severity"><option${p.sev==='Major'?' selected':''}>Major</option><option${p.sev==='Minor'?' selected':''}>Minor</option></select><input data-k="text" value="${esc(p.text)}" placeholder="Observation / point given" aria-label="Point"><label class="ck"><input type="checkbox" data-k="done"${p.done?' checked':''}> Resolved</label>${rmOK(null,p)?'<button type="button" class="x" data-rm aria-label="Remove point">×</button>':''}<div class="th">${(p.photos||[]).map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt="">${rmBtn('data-rmph',j,id)}</span>`).join('')}${assets&&canWrite?`<label class="addph">+ Photo<input type="file" accept="image/*" multiple hidden data-addph></label>`:''}</div></div>`).join('')||'<p class="empty">No points yet.</p>'}
 $('#pts').addEventListener('input',e=>{const row=e.target.closest('.pt');if(!row||!e.target.dataset.k)return;const p=ED.points[+row.dataset.i];p[e.target.dataset.k]=e.target.type==='checkbox'?e.target.checked:e.target.value});
 $('#pts').addEventListener('click',e=>{const row=e.target.closest('.pt');if(!row)return;const p=ED.points[+row.dataset.i];if(e.target.closest('[data-rm]')){ED.points.splice(+row.dataset.i,1);renderPts()}else if(e.target.dataset.rmph){p.photos.splice(+e.target.dataset.rmph,1);renderPts()}});
 $('#pts').addEventListener('change',async e=>{if(!e.target.matches('[data-addph]'))return;const p=ED.points[+e.target.closest('.pt').dataset.i];p.photos??=[];await uploadInto(e.target.files,p.photos);renderPts()});
@@ -1929,7 +1950,7 @@ function renderCl(){const s=SUB[F.elements.subId.value],a=ACT[F.elements.actId.v
  let g=null;const multi=new Set(ED.checklist.map(c=>c.sg).filter(Boolean)).size>1;
  $('#cls').innerHTML=ED.checklist.map((c,i)=>{const r=normRes(c.res);let head='';if(multi&&c.sg&&c.sg!==g){g=c.sg;const S=SUB[g],its=ED.checklist.filter(x=>x.sg===g);head=`<div class="clg"><b>${esc(S?S.id+' · '+S.name:g)}</b><span>${its.filter(x=>x.res).length}/${its.length}${its.some(x=>resNC(x.res))?` · <em>${its.filter(x=>resNC(x.res)).length} NC</em>`:''}</span></div>`}
   const ph=c.photos||[],showPh=r==='NC'||ph.length;
-  return head+`<div class="cl${r==='NC'?' nc':''}" data-i="${i}"><div class="clt"><input data-k="text" value="${esc(c.text)}" aria-label="Checklist item">${c.h?'<span class="hold" title="Work must not proceed until this point is signed">HOLD</span>':''}${c.ref?`<span class="ref">${esc(c.ref)}</span>`:''}</div><span class="seg3" role="group" aria-label="Result">${['OK','NC','N/A'].map(o=>`<button type="button" data-res="${o}" aria-pressed="${r===o}">${o}</button>`).join('')}</span><button type="button" class="x" data-rm aria-label="Remove item">×</button>${r==='NC'||c.rm?`<input class="rm" data-k="rm" value="${esc(c.rm||'')}" placeholder="Remark: location, observation, corrective action">`:''}${showPh?`<div class="th clph">${ph.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmclph="${j}" aria-label="Remove photo">×</button></span>`).join('')}${assets&&canWrite?`<label class="addph"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${ph.length?'Add':'Photo of NC'}<input type="file" accept="image/*" capture="environment" multiple hidden data-addclph></label>`:''}</div>`:''}</div>`}).join('')||`<p class="empty">${(s||a)&&ph?'No '+ph+' checks listed — add custom items.':'Pick the activity and Pre / Post to load the checklist.'}</p>`;
+  return head+`<div class="cl${r==='NC'?' nc':''}" data-i="${i}"><div class="clt"><input data-k="text" value="${esc(c.text)}" aria-label="Checklist item">${c.h?'<span class="hold" title="Work must not proceed until this point is signed">HOLD</span>':''}${c.ref?`<span class="ref">${esc(c.ref)}</span>`:''}</div><span class="seg3" role="group" aria-label="Result">${['OK','NC','N/A'].map(o=>`<button type="button" data-res="${o}" aria-pressed="${r===o}">${o}</button>`).join('')}</span>${rmOK(null,c)?'<button type="button" class="x" data-rm aria-label="Remove item">×</button>':''}${r==='NC'||c.rm?`<input class="rm" data-k="rm" value="${esc(c.rm||'')}" placeholder="Remark: location, observation, corrective action">`:''}${showPh?`<div class="th clph">${ph.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt="">${rmBtn('data-rmclph',j,id)}</span>`).join('')}${assets&&canWrite?`<label class="addph"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${ph.length?'Add':'Photo of NC'}<input type="file" accept="image/*" capture="environment" multiple hidden data-addclph></label>`:''}</div>`:''}</div>`}).join('')||`<p class="empty">${(s||a)&&ph?'No '+ph+' checks listed — add custom items.':'Pick the activity and Pre / Post to load the checklist.'}</p>`;
  const n=ED.checklist.filter(c=>resNC(c.res)).length,d=ED.checklist.filter(c=>c.res).length,h=ED.checklist.filter(c=>c.h&&normRes(c.res)!=='OK'&&normRes(c.res)!=='N/A').length,np=ED.checklist.filter(c=>resNC(c.res)&&!c.photos?.length).length;
  $('#clSum').textContent=ED.checklist.length?`${d}/${ED.checklist.length} checked · ${n} NC${n&&np?` (${np} without photo)`:''}${h?' · '+h+' hold open':''}`:''}
 $('#cls').addEventListener('change',async e=>{if(!e.target.matches('[data-addclph]'))return;const c=ED.checklist[+e.target.closest('.cl').dataset.i];c.photos??=[];await uploadInto(e.target.files,c.photos);renderCl()});
@@ -1940,7 +1961,7 @@ $('#cls').addEventListener('click',e=>{const row=e.target.closest('.cl');if(!row
 $('#addCl').onclick=()=>{ED.checklist.push({text:'',ref:'',h:false,res:'',rm:''});renderCl();$('#cls .cl:last-child input').focus()};
 $('#loadCl').onclick=()=>{if(!F.elements.actId.value&&!F.elements.subId.value||!F.elements.prePost.value){toast('Choose the activity and Pre / Post first.');return}maybeLoad(true)};
 $('#allOk').onclick=()=>{ED.checklist.forEach(c=>{if(!c.res)c.res='OK'});renderCl()};
-function renderG(){$('#gph').innerHTML=ED.photos.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmg="${j}" aria-label="Remove photo">×</button></span>`).join('')+(assets&&canWrite?`<label class="addph">+ Photos<input type="file" accept="image/*" multiple hidden id="gIn"></label>`:assets?'':'<span class="note">Photo upload needs Contributor access.</span>')}
+function renderG(){$('#gph').innerHTML=ED.photos.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt="">${rmBtn('data-rmg',j,id)}</span>`).join('')+(assets&&canWrite?`<label class="addph">+ Photos<input type="file" accept="image/*" multiple hidden id="gIn"></label>`:assets?'':'<span class="note">Photo upload needs Contributor access.</span>')}
 $('#gph').addEventListener('click',e=>{if(e.target.dataset.rmg){ED.photos.splice(+e.target.dataset.rmg,1);renderG()}});
 $('#gph').addEventListener('change',async e=>{if(e.target.id==='gIn'){await uploadInto(e.target.files,ED.photos);renderG()}});
 async function shrink(file){try{const bm=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.82))}catch{return file}}
@@ -1966,13 +1987,13 @@ $('#edDel').onclick=async e=>{const b=e.currentTarget;if(b.dataset.arm!=='1'){b.
 let FE=null;const FF=$('#defF');
 $('#defAct').innerHTML='<option value="">Activity (optional)</option>'+QC.groups.map(g=>`<optgroup label="${esc(g)}">${QC.acts.filter(a=>a.g===g).map(a=>`<option value="${a.id}">${a.id} · ${esc(a.name)}</option>`).join('')}</optgroup>`).join('');
 const blankDef=(plot,act,keep)=>({plot:plot||'',date:today(),actId:act&&ACT[act]?act:'',sev:'Minor',desc:'',floor:'',area:'',contractor:'',raisedBy:'',status:'Open',closedDate:'',remarks:'',photos:[],...(keep||{})});
-function openDef(id,plot,act,keep){if(!canWrite&&!id)return;const d=id?DEFS.get(id):null;FE=structuredClone(d?strip(d):blankDef(plot,act,keep));FE._id=id||null;FE.photos??=[];
+function openDef(id,plot,act,keep){if(!canWrite&&!id)return;const d=id?DEFS.get(id):null;FE=structuredClone(d?strip(d):blankDef(plot,act,keep));FE._id=id||null;FE.photos??=[];markSaved(d?FE:null);
  for(const el of FF.elements)if(el.name)el.value=FE[el.name]??'';
- $('#defT').textContent=id?'Defect · Villa '+(FE.plot||''):'Log defect';$('#defDel').hidden=!id||!canWrite;$('#defSave').hidden=$('#defMore').hidden=!canWrite;$('#defMore').hidden=!canWrite||!!id;
+ $('#defT').textContent=id?'Defect · Villa '+(FE.plot||''):'Log defect';$('#defDel').hidden=!id||!canWrite||!isAdmin;$('#defSave').hidden=$('#defMore').hidden=!canWrite;$('#defMore').hidden=!canWrite||!!id;
  $('#defMeta').textContent=d?`Logged ${fmtD((d.createdAt||'').slice(0,10))}${d.updatedAt?' · last saved '+new Date(d.updatedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):''}${d.source==='excel'?' · from Excel':''}`:'';
  syncDefF();renderDefPh();$('#defM').classList.add('on');$('#scrim').classList.add('on');FF.scrollTop=0;setTimeout(()=>FF.elements[FE.plot?'desc':'plot'].focus(),60)}
 function syncDefF(){$$('#defSev [data-sev]').forEach(b=>b.setAttribute('aria-checked',b.dataset.sev===FE.sev));$('#lDefClosed').hidden=FF.elements.status.value!=='Verified'}
-function renderDefPh(){$('#defPh').innerHTML=FE.photos.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmf="${j}" aria-label="Remove photo">×</button></span>`).join('')+(assets&&canWrite?`<label class="addph"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add photos<input type="file" accept="image/*" multiple hidden id="fIn"></label>`:'')}
+function renderDefPh(){$('#defPh').innerHTML=FE.photos.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt="">${rmBtn('data-rmf',j,id)}</span>`).join('')+(assets&&canWrite?`<label class="addph"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add photos<input type="file" accept="image/*" multiple hidden id="fIn"></label>`:'')}
 $('#defSev').onclick=e=>{const b=e.target.closest('[data-sev]');if(b){FE.sev=b.dataset.sev;syncDefF()}};
 FF.addEventListener('change',e=>{if(e.target.name==='status'){if(e.target.value==='Verified'&&!FF.elements.closedDate.value)FF.elements.closedDate.value=today();syncDefF()}});
 $('#defPh').addEventListener('click',e=>{if(e.target.dataset.rmf){FE.photos.splice(+e.target.dataset.rmf,1);renderDefPh()}});
@@ -2300,7 +2321,7 @@ function pFill(p){const v=PV[p];if(!v||v.o.pct==null)return null;return PCOL==='
 function pMatch(p){const v=PV[p];if(!v)return false;if(PF.inc&&v.inc!==PF.inc)return false;if(PF.act&&!(v.o.acts.includes(PF.act)||PF.next&&v.o.nextAct===PF.act))return false;if(PF.grp&&v.o.label!==PF.grp)return false;if(!PSHOW[v.o.stage||'none'])return false;return true}
 const lum=c=>{const m=c.match(/\d+/g)||[];let r,g,b;if(c[0]==='#'){const n=parseInt(c.slice(1),16);r=n>>16;g=n>>8&255;b=n&255}else [r,g,b]=m.map(Number);return(.299*r+.587*g+.114*b)/255};
 function paintP(){for(const [p,el] of Object.entries(RE)){const f=pFill(p),m=pMatch(p);el.setAttribute('class','p pm'+(sel==p?' sel':'')+(m?'':' dim')+(PV[p]?.prio?' prio':''));el.style.fill=f||'';TX[p].setAttribute('class',f&&m?(lum(f)<.5?'wh':'dk'):'')}$('#glows').innerHTML='';$('#ihlay')?.replaceChildren()}
-function setMapMode(m){if(m==='p'&&!PCUR){toast('Upload a monthly status Excel in the Progress tab first.');m='q'}if(MAPMODE===m)return;MAPMODE=m;IF.hover=null;document.body.classList.toggle('pmode',PM());document.body.classList.toggle('imode',IM());hideTip();paint();legend();buildPins();if(location.hash==='#progress')renderProg();if(location.hash==='#issues')renderIssues()}
+function setMapMode(m){setTimeout(()=>{try{buildPops()}catch(e){}},0);if(m==='p'&&!PCUR){toast('Upload a monthly status Excel in the Progress tab first.');m='q'}if(MAPMODE===m)return;MAPMODE=m;IF.hover=null;document.body.classList.toggle('pmode',PM());document.body.classList.toggle('imode',IM());hideTip();paint();legend();buildPins();if(location.hash==='#progress')renderProg();if(location.hash==='#issues')renderIssues()}
 function pLegend(){const c={};for(const k in PV){const s=PV[k].o.stage||'none';c[s]=(c[s]||0)+1}const none=N-Object.keys(PV).length;
  return`<span class="pleg">${PSTAGES.filter(s=>c[s.k]).map(s=>`<button data-ps="${s.k}" aria-pressed="${!!PSHOW[s.k]}" title="${s.n}: ${c[s.k]} villas"><i style="background:${s.c}"></i>${s.s} <b>${c[s.k]}</b></button>`).join('')}${c.none||none?`<button data-ps="none" aria-pressed="${!!PSHOW.none}"><i class="nd"></i>No status <b>${(c.none||0)+none}</b></button>`:''}</span>`}
 const modeSeg=()=>`<span class="mseg" role="group" aria-label="Map shows"><button data-mm="q" aria-pressed="${MAPMODE==='q'}">Quality</button><button data-mm="i" aria-pressed="${MAPMODE==='i'}">Issues</button>${PCUR?`<button data-mm="p" aria-pressed="${MAPMODE==='p'}">Progress</button>`:''}</span>`;
@@ -2418,7 +2439,21 @@ function paintI(){const h=issHL(),cnt=h?null:issCounts();for(const [p,el] of Obj
   el.setAttribute('class','p im'+(sel==p?' sel':'')+(dim?' dim':'')+(h&&!dim?' hl':''));el.style.fill=f||'';TX[p].setAttribute('class',dim?'xd':f?(lum(f)<.5?'wh':'dk'):'')}
  let g='';if(h)for(const p of h.set){const r=GP[p];if(!r)continue;const [x,y,w,hh]=r;const c=ISC[h.c.sev],R=Math.max(w,hh)*1.1+14;g+=`<circle class="ihr" cx="${x+w/2}" cy="${y+hh/2}" r="${R}" style="stroke:${c}"/><circle class="ihd" cx="${x+w/2}" cy="${y+hh/2}" r="${R*.6}" style="fill:${c}"/><rect class="gl ihl" x="${x-4}" y="${y-4}" width="${w+8}" height="${hh+8}" rx="5" style="stroke:${c}"/>`}
  let L=$('#ihlay');if(!L){L=document.createElementNS('http://www.w3.org/2000/svg','g');L.id='ihlay';L.style.pointerEvents='none'}$('#glows').parentNode.appendChild(L);L.innerHTML=g;$('#glows').innerHTML=''}
-let iRaf=0;const iRepaint=()=>{cancelAnimationFrame(iRaf);iRaf=requestAnimationFrame(()=>{paint();const b=$('#isHint');if(b)b.innerHTML=issHint()})};
+let iRaf=0;const iRepaint=()=>{cancelAnimationFrame(iRaf);iRaf=requestAnimationFrame(()=>{paint();buildPops();const b=$('#isHint');if(b)b.innerHTML=issHint()})};
+/* tapped issue: a callout over each affected villa (3D and flat), nearest ones win when they would overlap */
+let POPS=[];
+function buildPops(){const box=$('#ipops');if(!box)return;const h=(IM()&&IF.lock!=null)?issHL():null;if(!h){POPS=[];box.innerHTML='';return}
+ const items=h.c.items.filter(p=>!IF.open||p.open),byV=new Map();for(const p of items){const v=+p.villa;if(!v)continue;(byV.get(v)||byV.set(v,[]).get(v)).push(p)}
+ POPS=[...byV.entries()].map(([v,L])=>({v,L}));const col=ISC[h.c.sev];
+ box.innerHTML=POPS.map((o,i)=>{const ph=o.L.flatMap(p=>p.photos||[])[0],op=o.L.filter(p=>p.open).length,r=o.L.find(p=>p.r)?.r,sev=h.c.sev==='R'?'Remark':h.c.sev;
+  return`<button class="ipop" type="button" data-i="${i}" data-go="${o.v}" style="--c:${col}">${ph?`<img src="${blob(ph)}" alt="">`:''}<span class="ipt"><b>Villa ${o.v}</b><span>${esc(sev)}${o.L.length>1?' ×'+o.L.length:''} · ${op?op+' open':'closed'}</span>${r?.rfiNo?`<small>${esc(rfiLabel(r.rfiNo))}</small>`:''}</span><i class="ipst"></i></button>`}).join('');placePops()}
+function placePops(){const els=$('#ipops')?.children;if(!els||!els.length)return;const R0=svg.getBoundingClientRect(),RB=$('#ipops').getBoundingClientRect(),acc=[],L=[];
+ for(const el of els){const o=POPS[+el.dataset.i];if(!o)continue;const g=GP[o.v];let sx,sy,ok=!!g;if(ok){if(mode==='3d'){const q=S3?.project(o.v);if(!q)ok=false;else{sx=q.x;sy=q.y}}else{sx=(g[0]+g[2]/2-vb.x)/vb.w*R0.width;sy=(g[1]+g[3]/2-vb.y)/vb.h*R0.height}}
+  if(ok&&(sx<-60||sx>RB.width+60||sy<0||sy>RB.height+40))ok=false;L.push({el,sx,sy,ok})}
+ L.sort((a,b)=>(b.sy||0)-(a.sy||0));
+ for(const x of L){if(!x.ok){x.el.classList.add('off');continue}const w=x.el.offsetWidth||150,hh=x.el.offsetHeight||48,r={x0:x.sx-w/2,x1:x.sx+w/2,y0:x.sy-hh-14,y1:x.sy-6};
+  const hit=acc.some(a=>a.x0<r.x1&&a.x1>r.x0&&a.y0<r.y1&&a.y1>r.y0);x.el.classList.toggle('off',hit);if(!hit){acc.push(r);x.el.style.transform=`translate(${x.sx.toFixed(1)}px,${(x.sy-6).toFixed(1)}px) translate(-50%,-100%)`}}}
+$('#ipops').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.stopPropagation();focusVilla(+b.dataset.go);selectVilla(+b.dataset.go)});
 function issHint(){const h=issHL();if(!h)return`<span class="note">Colour = number of ${IF.open?'open ':''}points on each villa. Hover an issue to see where it happens; tap to keep it on the map.</span>`;
  return`<span class="sevd" style="background:${ISC[h.c.sev]}"></span><span><b>${esc(h.c.text)}</b> · ${h.c.vil.size} villa${h.c.vil.size==1?'':'s'}</span>${IF.lock!=null?'<button class="btn sm" type="button" id="isClr">Clear</button>':''}`}
 const iLegend=()=>`<span class="pleg ileg">${[['1–2','#f6d27a'],['3–5','#f0a45a'],['6–10','#e5673a'],['11+','#c23a24']].map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}<span class="note">${IF.open?'open ':''}points per villa</span></span>`;
@@ -2460,9 +2495,9 @@ $('#pins').addEventListener('pointermove',e=>{if(e.target.closest('.pin')&&tip.s
 $('#pins').addEventListener('pointerout',e=>{const b=e.target.closest('.pin');if(b&&!b.contains(e.relatedTarget)){hideTip();tip.classList.remove('wide')}});
 /* ---------- DPR editor ---------- */
 let DE=null;const DF=$('#dprF');
-function openDPR(id,plots){if(!canWrite&&!id)return;const d=id?DPRS.get(id):null;DE=d?structuredClone(strip(d)):{date:today(),plots:plots?parsePlots(plots):[],category:'',stage:'',engineer:'',progress:'',activity:'',remarks:'',photos:[]};DE._id=id||null;DE.photos??=[];
+function openDPR(id,plots){if(!canWrite&&!id)return;const d=id?DPRS.get(id):null;DE=d?structuredClone(strip(d)):{date:today(),plots:plots?parsePlots(plots):[],category:'',stage:'',engineer:'',progress:'',activity:'',remarks:'',photos:[]};DE._id=id||null;DE.photos??=[];markSaved(d?DE:null);
  for(const el of DF.elements){if(!el.name)continue;el.value=el.name==='plots'?rangeStr(DE.plots||[]):(DE[el.name]??'')}
- $('#dprDel').hidden=!id||!canWrite;$('#dprSave').hidden=!canWrite;renderDph();renderPrev();$('#dprM').classList.add('on');$('#scrim').classList.add('on')}
+ $('#dprDel').hidden=!id||!canWrite||!isAdmin;$('#dprSave').hidden=!canWrite;renderDph();renderPrev();$('#dprM').classList.add('on');$('#scrim').classList.add('on')}
 const DCOPY=['category','stage','engineer','activity','progress'];
 function repeatDPR(id){const d=DPRS.get(id);if(!d||!canWrite)return;openDPR(null,rangeStr(d.plots||[]));for(const k of DCOPY)DF.elements[k].value=d[k]??'';DE._from=id;renderPrev();toast('Same activity copied for today. Update progress if it moved, then Save.');DF.elements.progress.focus()}
 /* previous entries for the villas typed in, so the engineer can repeat yesterday's activity in one tap */
@@ -2476,9 +2511,16 @@ $('#dprPrev').addEventListener('click',e=>{const b=e.target.closest('[data-use]'
 /* client (view-only) access list — stored in the AKQ Settings list as "access" */
 const CFGV=()=>((window.AKQ_CONFIG||window.CONFIG||{}).viewers||[]).map(x=>String(x).toLowerCase());
 function accList(){return[...((REAL.rl.get('access')?.viewers)||[])]}
+function admList(){return[...((REAL.rl.get('access')?.admins)||[])]}
+const CFGA=()=>((window.AKQ_CONFIG||window.CONFIG||{}).admins||[]).map(x=>String(x).toLowerCase());
+function renderAdmins(){const L=admList(),C=CFGA(),me=String(SP?.email||'').toLowerCase();$('#admList').innerHTML=(L.length||C.length)?[...C.filter(e=>!L.includes(e)).map(e=>`<div class="acr"><span>${esc(e)}</span><small>in config.js</small></div>`),...L.map(e=>`<div class="acr"><span>${esc(e)}${e===me?' <small>(you)</small>':''}</span>${e===me?'':`<button class="btn sm" type="button" data-admdel="${esc(e)}">Remove</button>`}</div>`)].join(''):'<p class="note">No admins set — everyone on the team can delete.</p>'}
+async function saveAdmins(L,msg){try{await write('rules','access',{viewers:accList(),admins:L,updatedAt:new Date().toISOString()});renderAdmins();toast(msg)}catch(e){toast('Could not save: '+(e?.message||e?.code))}}
+$('#admAdd').onclick=()=>{const e=$('#admIn').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('#accNote').textContent='Enter a valid admin email.';return}const L=admList(),me=String(SP?.email||'').toLowerCase();if(L.includes(e)){$('#accNote').textContent='Already an admin.';return}if(!L.length&&me&&e!==me)L.push(me);L.push(e);$('#admIn').value='';$('#accNote').textContent='';saveAdmins(L,e+' is now an admin.'+(L.includes(me)&&e!==me?' You were added too.':''))};
+$('#admIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#admAdd').click()}});
+$('#admList').addEventListener('click',e=>{const b=e.target.closest('[data-admdel]');if(!b)return;saveAdmins(admList().filter(x=>x!==b.dataset.admdel),b.dataset.admdel+' is no longer an admin.')});
 function renderAccess(){const L=accList(),C=CFGV();$('#accList').innerHTML=(L.length||C.length)?[...C.filter(e=>!L.includes(e)).map(e=>`<div class="acr"><span>${esc(e)}</span><small>in config.js</small></div>`),...L.map(e=>`<div class="acr"><span>${esc(e)}</span><button class="btn sm" type="button" data-accdel="${esc(e)}">Remove</button></div>`)].join(''):'<p class="note">No clients yet.</p>'}
-function openAccess(){renderAccess();$('#accIn').value='';$('#accNote').textContent='';$('#accM').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#accIn').focus(),50)}
-async function saveAccess(L,msg){try{await write('rules','access',{viewers:L,updatedAt:new Date().toISOString()});renderAccess();toast(msg)}catch(e){toast('Could not save: '+(e?.message||e?.code))}}
+function openAccess(){renderAccess();renderAdmins();$('#accIn').value='';$('#accNote').textContent='';$('#accM').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#accIn').focus(),50)}
+async function saveAccess(L,msg){try{await write('rules','access',{viewers:L,admins:admList(),updatedAt:new Date().toISOString()});renderAccess();toast(msg)}catch(e){toast('Could not save: '+(e?.message||e?.code))}}
 $('#accAdd').onclick=()=>{const e=$('#accIn').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('#accNote').textContent='Enter a valid email address.';return}const L=accList();if(L.includes(e)){$('#accNote').textContent='Already added.';return}L.push(e);$('#accIn').value='';$('#accNote').textContent='';saveAccess(L,e+' can now view the app.')};
 $('#accIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#accAdd').click()}});
 $('#accList').addEventListener('click',e=>{const b=e.target.closest('[data-accdel]');if(!b)return;saveAccess(accList().filter(x=>x!==b.dataset.accdel),b.dataset.accdel+' removed.')});
@@ -2506,7 +2548,7 @@ $('#repSave').onclick=async()=>{const to=$('#repTo').value||today();const L=REP.
   try{await write('dpr',id,data);ok++}catch(err){toast('Could not save: '+(err?.message||err?.code));break}}
  try{if($('#repEng').value)localStorage.setItem('akq-dpr-eng',$('#repEng').value)}catch{}
  b.disabled=false;if(ok){closeAll();toast(`${ok} DPR entr${ok==1?'y':'ies'} logged for ${to===today()?'today':fmtD(to)}.`)}};
-function renderDph(){$('#dph').innerHTML=DE.photos.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt=""><button type="button" data-rmd="${j}" aria-label="Remove photo">×</button></span>`).join('')+(assets&&canWrite?`<label class="addph">+ Site photos<input type="file" accept="image/*" multiple hidden id="dIn"></label>`:'')}
+function renderDph(){$('#dph').innerHTML=DE.photos.map((id,j)=>`<span class="ph"><img src="${blob(id)}" alt="">${rmBtn('data-rmd',j,id)}</span>`).join('')+(assets&&canWrite?`<label class="addph">+ Site photos<input type="file" accept="image/*" multiple hidden id="dIn"></label>`:'')}
 $('#dph').addEventListener('click',e=>{if(e.target.dataset.rmd){DE.photos.splice(+e.target.dataset.rmd,1);renderDph()}});
 $('#dph').addEventListener('change',async e=>{if(e.target.id==='dIn'){await uploadInto(e.target.files,DE.photos);renderDph()}});
 $('#dprSave').onclick=async()=>{if(busy){toast('Wait for the photo upload to finish.');return}
@@ -2737,8 +2779,10 @@ async function spInit(cfg){
   const id='local:'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await IDB.put('photos',blob,id);SPURL.set(id,URL.createObjectURL(blob));return{id,url:SPURL.get(id)}}};
  {let acc=null;try{if(navigator.onLine&&!SYNC.off)await load('rules')}catch(e){}acc=DATA.rules?.get('access');const av=(acc?.viewers||[]).map(lc);
   if(av.includes(em)&&!au.includes(em))role='viewer';
-  if(viewerCheck&&!av.includes(em))return{denied:true,email:em,signOut:()=>app.logoutRedirect({account:acct})}}
- const user={can:async()=>role!=='viewer',role:()=>role,email:em,id:async()=>me.id||acct.localAccountId,me:async()=>({name:me.displayName||acct.name||''})};
+  if(viewerCheck&&!av.includes(em))return{denied:true,email:em,signOut:()=>app.logoutRedirect({account:acct})}
+  /* admins (may delete): config.js "admins" + the Admins list in the app; while both are empty every editor is an admin */
+  const adm=[...(cfg.admins||[]),...(acc?.admins||[])].map(lc).filter(Boolean);if(role==='editor'&&(!adm.length||adm.includes(em)))role='admin'}
+ const user={can:async()=>role!=='viewer',isAdmin:()=>role==='admin',role:()=>role,email:em,id:async()=>me.id||acct.localAccountId,me:async()=>({name:me.displayName||acct.name||''})};
  const dls={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data]);await saveBlob(filename,b);
   if(/\.xlsx$/i.test(filename)&&!/template/i.test(filename)&&navigator.onLine&&!SYNC.off)put('Exports/'+filename,b,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').then(()=>toast('Saved to SharePoint › '+base+' › Exports')).catch(e=>toast('Download saved; SharePoint copy failed: '+e.message));return{status:'saved'}}};
  let rT=0;const reRender=()=>{clearTimeout(rT);rT=setTimeout(()=>{refresh();if(ED){renderPts();renderG();renderCl()}if(DE)renderDph();if(FE&&$('#defM').classList.contains('on'))renderDefPh()},150)};
@@ -2879,7 +2923,7 @@ compute();paint();legend();renderVilla();route();layoutPhone();introSheet();requ
   $('#who').title='SharePoint · '+(r.webUrl||'');$('#who').style.cursor='pointer';$('#who').onclick=()=>{const m=$('#spm');m.hidden=!m.hidden};
   $('#spm a').href=r.webUrl||'#';$('#spOut').onclick=()=>r.signOut();
    if(r.role==='viewer'){canWrite=false;document.documentElement.classList.add('viewer');$('#who small').textContent='Client · view only';$('#spm a').hidden=true;$('#spm .gnote').textContent='You have view-only access.';applyWrite()}
-   else{$('#spAcc').hidden=false;$('#spAcc').onclick=()=>{$('#spm').hidden=true;openAccess()}}
+   else{isAdmin=r.role==='admin';applyAdmin();if(!isAdmin)$('#who small').textContent='Engineer';$('#spAcc').hidden=!isAdmin;$('#spAcc').onclick=()=>{$('#spm').hidden=true;openAccess()}}
  }else [db,assets,user,dls]=await Promise.all(['db','assets','user','downloads'].map(n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):null));
  if(!db){clearTimeout(tmr);banner('Shared records are unavailable in this view. Open the page signed in on claude.ai to see and update RFIs.');canWrite=false;applyWrite();return}
  if(user){const c=await user.can('data.write').catch(()=>null);if(c===false){canWrite=false;applyWrite()}Promise.resolve(user.me?.()).then(me=>{const n=me?.name||'';if(n){$('#whoN').textContent=n;$('#whoAv').textContent=initials(n)}}).catch(()=>{})}
